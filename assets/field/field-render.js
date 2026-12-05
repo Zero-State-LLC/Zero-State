@@ -37,7 +37,10 @@ void main() {
   float lane = (abs((xy.x + xy.y) * 0.70710678) < uLane && r < uR0 * 1.35) ? 0.0 : 1.0;
   float ringW = fwidth(r * uUnit);
   float ring = (1.0 - smoothstep(0.6 * ringW, 1.6 * ringW, abs(r - uR0) * uUnit)) * 0.62;
-  float a = max(minor, major) * lane;
+  // a soft lens under the pointer brightens the world it bends; it never reaches the reference
+  vec2 dp = xy - uPush.xy;
+  float lens = exp(-dot(dp, dp) / 0.5) * clamp(uPush.z, 0.0, 1.0) * smoothstep(uR0, uR1, r);
+  float a = max(minor, major) * lane * (1.0 + 1.6 * lens);
   float ra = ring * lane;
   vec3 col = mix(uInk, uAccent, ra > a ? 1.0 : 0.0);
   float alpha = max(a, ra) * uAlpha;

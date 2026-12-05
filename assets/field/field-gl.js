@@ -76,7 +76,7 @@ export function mountField(host, opts = {}) {
   const onMove = (e) => {
     if (e.pointerType === 'touch' || still) return;
     const hr = host.getBoundingClientRect();
-    send({ push: { tx: ((e.clientX - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((e.clientY - hr.top) * geom.k - geom.oy) / geom.unit, ts: 0.95 } });
+    send({ push: { tx: ((e.clientX - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((e.clientY - hr.top) * geom.k - geom.oy) / geom.unit, ts: 1.3 } });
   };
   const io = new IntersectionObserver(([e]) => send({ visible: e.isIntersecting }), { rootMargin: '80px' });
   const ro = new ResizeObserver(() => send({ geom: measure() }));
