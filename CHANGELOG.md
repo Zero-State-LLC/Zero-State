@@ -10,6 +10,7 @@ All notable changes to the Zero State public website are documented here.
 - **Steps draw.** The Local intelligence steps draw their rule and light their numbers as they scroll in.
 - **Work spotlight.** While nobody points at a tile, the visible tiles take the live field in turn, with a clock; on phones too.
 - **Performance.** The per-entry signatures load only where they are drawn, never on the home (1.2 KB less JS there).
+- **Analytics timing.** Google Analytics 4 (production host only, as before) now loads its 180 KB tag after the page has loaded and the browser is idle, instead of during the first render.
 
 ### The reference field (2026-12-04, proposed: needs brand review)
 
