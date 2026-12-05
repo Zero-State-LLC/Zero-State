@@ -10,11 +10,11 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
 
-**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9 → 7.6 (within reviewer spread), against a 9.5 target; the round-5 defects are fixed and not yet re-scored. Details and the latest round: `docs/redesign/scorecard.md`.
+**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9 → 7.6 → 7.7 (rounds 4–6 within reviewer spread), against a 9.5 target; the round-6 defects and levers are acted on and not yet re-scored. Details and the latest round: `docs/redesign/scorecard.md`.
 
 **Owner's dynamism benchmark.** openrouter.ai (2026-12-04): a hero that never stops, live-feeling numbers, a working interface in each section — matched here with true material only (`design.md` § Dynamism benchmark).
 
-**Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review (done: full-stop hero, method chapter, drift, numbers, request trace, docked walkthrough, tile art). OpenRouter as the dynamism benchmark.
+**Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review, then keep iterating (done: full-stop hero, method chapter and its phone flow, drift, numbers, status rail, request trace, docked walkthrough, tile art, closing bookend, the map's own field, About pull, dossier reading lines). OpenRouter as the dynamism benchmark.
 
 **What the owner decides on the PR.**
 1. Brand review: the field as the hero (full-bleed, its origin on the full stop of “The reference remains.”; it replaces the perspective grid and the orbit rings), the method chapter, and the per-entry signatures.
@@ -30,3 +30,5 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 2. Evidence art: the dossier key art varies in style and quality (owner-supplied concept art). A consistent art-direction pass needs the owner's source material; do not generate replacements.
 3. `.github/PULL_REQUEST_TEMPLATE.md` vs `.github/pull_request_template.md`: two tracked files differing only by case; pick one (repo housekeeping).
 4. `privacy.html` §12 still says no first-party analytics (legal copy; owner).
+5. `roost.html` (the standalone game page, untouched by this branch) fails three axe rules: a 3.4:1 red label (`#new-case`), a heading-order skip in `#clues-panel`, and a scrollable grid without focusable content on phones. Fix in its own change.
+6. A live data source for dynamism (release events or build status from the repositories) is the remaining lever against the OpenRouter benchmark; it needs the owner's choice of what to publish.

@@ -183,16 +183,17 @@
   root.querySelector('[data-walk-controls]').hidden = false;
   root.querySelector('[data-walk-logbox]').hidden = false;
   narration.tabIndex = -1;
-  // On phones the step buttons are docked over the bottom of the screen: bring the step's active node
-  // into the visible part of the diagram after each step the visitor takes.
+  // On phones the step buttons are docked over the bottom of the screen: after each step the visitor
+  // takes, the diagram scrolls so the step's active node sits in the middle of the visible part.
   const reveal = () => {
     if (!narrow.matches) return;
     const lits = svg.querySelectorAll('.wm__node.is-lit');
     const lit = svg.querySelector('.wm__node.is-warn') || lits[lits.length - 1];
     if (!lit) return;
+    // like a camera on the request: centre the active node between the nav (96 px) and the dock
     const r = lit.getBoundingClientRect(), dock = root.querySelector('[data-walk-live]').getBoundingClientRect().top;
-    const delta = r.bottom > dock - 16 ? r.bottom - dock + 48 : r.top < 72 ? r.top - 96 : 0;
-    if (delta) window.scrollBy({ top: delta, behavior: motionStill() ? 'auto' : 'smooth' });
+    const delta = Math.round((r.top + r.bottom) / 2 - (96 + dock) / 2);
+    if (Math.abs(delta) > 24) window.scrollBy({ top: delta, behavior: motionStill() ? 'auto' : 'smooth' });
   };
   prev.addEventListener('click', () => { state.at = Math.max(0, state.at - 1); render(); reveal(); });
   next.addEventListener('click', () => { state.at = Math.min(6, state.at + 1); render(); reveal(); });
