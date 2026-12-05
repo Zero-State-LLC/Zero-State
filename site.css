@@ -71,9 +71,11 @@ a { color: inherit; }
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-pill);
   color: var(--color-ink);
+  font: inherit;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 .button:active { transform: translateY(1px); }
@@ -247,11 +249,15 @@ a { color: inherit; }
 .foot__meta { display: grid; gap: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); }
 .foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
 /* every footer link is at least a 24 px target (WCAG 2.5.8), "X" included */
-.foot__links a { min-width: 24px; padding-block: 1px; color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.foot__links a { min-width: 24px; padding-block: 1px; text-align: center; color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .foot__links a:hover { color: var(--color-accent); }
 /* grouped by kind without new markup: the site's pages, then elsewhere (external), then legal */
 .foot__links a[href^="http"] { order: 2; color: var(--color-muted); }
 .foot__links a[href*="privacy"], .foot__links a[href*="terms"] { order: 3; color: var(--color-muted); }
+/* line breaks between the kinds (pages · elsewhere · legal), so narrow screens keep the rows wide ones have */
+.foot__links::before, .foot__links::after { content: ""; flex-basis: 100%; height: 0; }
+.foot__links::before { order: 1; }
+.foot__links::after { order: 2; }
 .foot__legal { color: var(--color-muted); font: 400 var(--text-xs)/1.4 var(--font-mono); }
 /* Trademark notices sit on their own full-width row under the meta line. */
 .foot__legal + .foot__legal { grid-column: 1 / -1; max-width: 72ch; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); font-size: var(--text-2xs); }
@@ -259,7 +265,8 @@ a { color: inherit; }
   .foot__meta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-xl); }
   /* an even table, not a ragged cloud: one row per kind (pages, elsewhere, legal), columns shared */
   .foot__links { display: grid; grid-template-columns: repeat(7, max-content); justify-content: start; gap: var(--space-xs) var(--space-lg); }
-  .foot__links a { grid-row: 1; }
+  .foot__links a { grid-row: 1; justify-self: start; }
+  .foot__links::before, .foot__links::after { display: none; }
   .foot__links a[href^="http"] { grid-row: 2; }
   .foot__links a[href*="privacy"], .foot__links a[href*="terms"] { grid-row: 3; }
   .foot__legal { white-space: nowrap; }

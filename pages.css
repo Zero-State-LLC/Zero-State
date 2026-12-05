@@ -332,6 +332,7 @@
 .walk__map { width: 100%; height: auto; overflow: visible; }
 .walk__map text { fill: var(--color-ink-2); font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; }
 .walk__map .wm__note { fill: var(--color-muted); font-size: 9px; }
+.walk__map--tall .wm__note { font-size: 11px; }
 .wm__frame path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
 .wm__zone { fill: var(--color-ink-2) !important; }
 .wm__zone--out { fill: var(--color-muted) !important; }
