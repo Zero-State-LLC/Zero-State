@@ -18,6 +18,7 @@ All notable changes to the Zero State public website are documented here.
 - **Dynamism** (benchmark: openrouter.ai, owner's choice), from true material only: drifting portfolio glyphs, a numbers row counted from the portfolio, a status rail of real postures, a self-walking map readout, and a self-running request trace (illustrative) in Local intelligence.
 - **Phones and tablets.** The hero leads with the claim, so the full stop and its field are in the first view; the method becomes a flow (the field wakes round the mark, each line lights as it is reached) where the pinned chapter does not fit.
 - **The map's field.** On wide screens the portfolio map stands on its own field, its reference the zero at the centre; the world bends round whichever entry the readout shows.
+- **Work and dossiers.** Tile art reads at rest and at full strength on hover or focus, the field kept to the rim; wide key art is no longer cropped. Dossier headings stay beside their sections, with a reading line.
 - **Closing bookend.** “Return to zero. Begin again.” carries its own field, which drains to the bare reference as the visitor arrives.
 - **About.** One line of the page's own copy pulled onto a live field, its origin on the full stop.
 - **Budgets.** Every script the home runs is counted (boot path ≤ 64 KB, ambient modules ≤ 10 KB, uncompressed).

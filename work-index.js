@@ -60,7 +60,7 @@
       }
       const head = document.createElement('span'); head.className = 'idx__headline'; head.append(name, type);
       text.append(head, status);
-      // the entry's own evidence art, dimmed under its field (decorative here; the catalogue carries its alt text)
+      // the entry's own evidence art under its field (decorative here; the catalogue carries its alt text)
       const src = a.querySelector('.entry__evidence picture, .entry__evidence img');
       if (src) {
         const art = document.createElement('span');
@@ -70,6 +70,9 @@
         copy.querySelectorAll('img').forEach((im) => { im.alt = ''; im.loading = 'lazy'; });
         if (copy.tagName === 'IMG') { copy.alt = ''; copy.loading = 'lazy'; }
         art.append(copy);
+        // wide key art (16:9 wordmarks) sits whole in the band between title and status, never cropped
+        const im = copy.tagName === 'IMG' ? copy : copy.querySelector('img');
+        if (im && +im.getAttribute('width') / +im.getAttribute('height') > 1.5) art.classList.add('idx__art--wide');
         tile.append(art);
       }
       tile.append(field, glyph, text);
