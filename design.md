@@ -10,7 +10,7 @@ Atmospheric. Dark-first; the field carries the mood, type carries the meaning, o
 
 The site is built on its own headline: **“The world moves. The reference remains.”**
 
-- **The reference** is a fixed origin: concentric contour circles split once on the mark's 45° axis (`brand-tokens.json` `splitAngleDegrees: 45`), with a clear lane where the axis crosses, and one ember ring at the reference radius `R0`. On the home it sits on the mark's zero; on an entry's page, on the entry's glyph.
+- **The reference** is a fixed origin: concentric contour circles split once on the mark's 45° axis (`brand-tokens.json` `splitAngleDegrees: 45`), with a clear lane where the axis crosses, and one ember ring at the reference radius `R0`. On the home it sits on the **full stop of “The reference remains.”** (the sentence's own period is the reference; `VARIANTS.reference` keeps the zone small against the world); in the Method chapter, on the method glyph's zero; on an entry's page, on the entry's glyph.
 - **The world** is everything else: contour lines of a slowly evolving field. Past `R0` the world takes over, fully by `R1`. Nothing the visitor does, and no amount of time, moves the reference: the maths weights every disturbance by the distance from the origin, and a test proves it (`scripts/field/field.test.mjs`).
 - **Interaction.** On fine pointers the world bends under the pointer and settles when it rests. Touch never bends it (scrolling must not smear the page).
 - **Signatures.** Every portfolio entry has its own world inside the parent field (`SIGNATURES` in `assets/field/field-core.js`): same reference, same line weight and palette, a different mode. HexWire is a board of hex cells; Pawl, ratchet teeth that only advance; BlackDog, stacked oscilloscope traces; PatchHive and PsyFi, interfering oscillators; Noema, a deep folding terrain; Kubrick, a horizon; Waykin, a walked path; J-Chain and SUAS, linked cells; Surveillance Survivor and Neon Genie, a sweeping beam; Marigold Market and Hollersports, sorted terraces; zzThis and Sigil-Forge, coded hex lattices.
@@ -23,7 +23,7 @@ Graphics are symbolic, never literal. `assets/glyphs.svg` holds one symbol per p
 
 ## Macrostructure family
 
-- **Home**: Map / Diagram. Hero: editorial headline on quiet paper, the studio field around the mark (origin on its zero), the mark in 3D where the device allows; nav N10 floating-on-scroll morph; footer Ft5 statement. Rhythm: field (intense) → method, a pinned three-beat chapter on wide screens (calm → turbulent → settled) → orbital map (dense) → local intelligence (practical) → supported by (quiet) → principles (a static field frame, still) → closing (quiet).
+- **Home**: Map / Diagram. Hero: the field *is* the hero — full-bleed, origin on the headline's full stop, a soft paper veil under the lede and doors, a vignette and a fade into the next section; the mark stands in the world, in 3D where the device allows; nav N10 floating-on-scroll morph; footer Ft5 statement. Rhythm: field (intense) → method, a pinned three-beat chapter on wide screens (calm → turbulent → settled) → orbital map (dense) → local intelligence (practical) → supported by (quiet) → principles (a static field frame, still) → closing (quiet).
 - **Product, skill, client, community, media kit**: a dossier — the entry's signature field around its glyph beside the title, the evidence image framed by rules beneath, then the story.
 - **Work**: the field index (every entry as its field, built from the catalogue by `work-index.js`), then the plain catalogue (symbol, posture, evidence for every entry, grouped with a sticky group head on desktop). Products, clients, community and skills stay in separate groups; inside a group every entry has the same tile size (no featured claim).
 - **Local intelligence**: an illustrative walkthrough of one request (diagram + stepper), then a Long Document with a quiet rail.
@@ -56,7 +56,7 @@ Shapes: frames are near-square (`--radius-card: 4px`, `--radius-tag: 2px`); the 
 - Body: Geist 400
 - Mono: Geist Mono 400/500 — labels, status, readouts, the walkthrough's log. Not for prose.
 
-Headings are roman, never italic. Two families on the page. Display line-height 1.0–1.08, `overflow-wrap: anywhere` on headings. Faces are self-hosted (OFL 1.1, `assets/fonts/`). The headline is always readable: no field line crosses it at more than 22 % mask.
+Headings are roman, never italic. Two families on the page. Display line-height 1.0–1.08, `overflow-wrap: anywhere` on headings. Faces are self-hosted (OFL 1.1, `assets/fonts/`). The headline is always readable: the hero field draws at 80 % of its usual strength, and the lede and doors sit on a paper veil (86 % paper at the centre) so contours pass behind the reading quietly.
 
 ## Spacing
 

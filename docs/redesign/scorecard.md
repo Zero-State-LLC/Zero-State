@@ -23,6 +23,8 @@ References named in every score: Active Theory, Resn, Locomotive, Antinomy (expr
 | Commercial clarity | 7.0 | 7.0 | Copy and offer out of scope. |
 | **Overall** | **6.9** | **7.4** | “Clearly tighter and more consistent, but still short of 9.5.” |
 
+**Round 3 (a fresh reviewer instance, not shown rounds 1–2): 7.4.** Highest: brand coherence 8.5 (“the line is literally enacted: the ring stays, the field changes”), commercial clarity 8. Lowest: composition 6.5 (“the hero is composed exactly like production, so the redesign reads as a skin”), assets 6.5. Its single biggest lever: make the hero itself the field. Acted on after round 3: the hero is now the field, full-bleed, with its origin pinned to the headline's full stop; field edges fade instead of stopping; the hex lattice bug (banding) is fixed; the phone walkthrough docks its controls; the work tiles show full posture lines and the index starts above the fold. Not yet re-scored by a reviewer after these changes.
+
 Round-1 problems: nav overlap fixed; work tiles and duplicate catalogue fixed; map readout mostly fixed; walkthrough partly fixed (the failure state was not reached in the reviewer's scripted run; see the verification below); evidence-art mismatch, footer and document pages partly fixed; dead zones and partner-logo mismatch not fixed (the logos follow each partner's brand rules).
 
 ## Measured (lab), before → after
