@@ -448,6 +448,12 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
 @media (max-width: 39.99rem) { .idx__tile { aspect-ratio: 16 / 10; } }
 .idx__tile:hover .idx__name { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .idx__tile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+/* the spotlight's clock (work-index.js): while the tiles take turns, a hairline along the lit tile's top
+   fills over the 4.2 s until the next one */
+.idx__tile.is-spot::before { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 2px; background: var(--g, var(--color-accent));
+  transform-origin: left; animation: walk-clock 4.2s linear both; pointer-events: none; }
+@keyframes walk-clock { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html[data-motion="still"] .idx__tile.is-spot::before { display: none; }
 .idx__group--clients { --ratio: 16 / 9; }
 .idx__group--community { --ratio: 21 / 8; }
 .idx__group--skills { --ratio: 1; }
