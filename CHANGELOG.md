@@ -4,6 +4,14 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Mobile QA, second pass (2026-12-05)
+
+- Buttons take the site's font: the solid "Take the two-minute tour" button fell back to the browser's 13 px Arial at every width; it now matches "Talk about a deployment" beside it.
+- Diagram labels read at about 10 px on phones instead of 7–8 px: the request trace's stages, the Local intelligence enclosure (flat and in 3D) and the walkthrough map's OPTIONAL note.
+- The footer keeps one row per kind on phones too (pages, elsewhere, legal), as on wide screens.
+- Wrapped bullet lines start under their text, not under the bullet (the enclosure's three promises, the request log).
+- The method mark sits in from the edge on narrow screens, so its copper passage line is no longer cut off at the left.
+
 ### Mobile QA: larger marks, 3D enclosure on phones (2026-12-05)
 
 - The monolith is larger: the home hero mark grows from 178 to 240 px wide on a 375 px phone and from 455 to 528 px at 1440 px (it may now reach a little past its column), and the nav mark from 20 to 24 px wide on every page.

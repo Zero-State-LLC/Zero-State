@@ -162,7 +162,7 @@ html[data-motion="on"] .hero :is(.hero__copy, .stage, .hero__foot) { cursor: aut
 /* in the chapter the world reaches the copy too, under a soft paper veil */
 .method__copy { position: relative; }
 .method.is-chapter .method__copy::before { content: ""; position: absolute; z-index: -1; inset: -2rem -3rem; pointer-events: none; background: radial-gradient(farthest-side, rgb(18 16 14 / 0.82) 60%, transparent); }
-.method__mark { width: min(44vw, 14rem); }
+.method__mark { width: min(44vw, 14rem); margin-inline-start: calc(min(44vw, 14rem) / 8); }
 .method__zero { width: 100%; height: auto; overflow: visible; }
 .method__zero path { fill: none; }
 .mz__frame { stroke: var(--color-muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -181,7 +181,7 @@ html[data-motion="on"] .hero :is(.hero__copy, .stage, .hero__foot) { cursor: aut
 .method__prose { display: grid; gap: var(--space-md); max-width: 60ch; color: var(--color-ink-2); }
 @media (min-width: 60rem) {
   .method__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
-  .method__mark { width: 100%; max-width: 22rem; position: sticky; top: 120px; }
+  .method__mark { width: 100%; max-width: 22rem; margin-inline-start: 0; position: sticky; top: 120px; }
 }
 
 /* ---------- the method as a chapter (home.js adds .is-chapter: wide, tall enough, motion on) ----------
@@ -512,6 +512,7 @@ html[data-motion="on"] .hero :is(.hero__copy, .stage, .hero__foot) { cursor: aut
 [data-reveal] .enc__corner--bl { transform: translate(-34px, 34px); transition-delay: 180ms; }
 [data-reveal].is-revealed .enc__corner { opacity: 1; transform: none; }
 .enclosure__why { display: grid; gap: var(--space-2xs); color: var(--color-ink-2); font: 400 var(--text-xs)/1.5 var(--font-mono); }
+.enclosure__why li { padding-inline-start: 2ch; text-indent: -2ch; }
 .enclosure__why li::before { content: "◦ "; color: var(--color-accent); }
 .local__uses { display: grid; gap: 0; border-top: 1px solid var(--color-rule); }
 .local__uses li { display: grid; align-content: start; gap: var(--space-2xs); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule-2); }
@@ -744,6 +745,11 @@ html[data-motion="still"] .drift__node::after { animation: none; }
 .trace__rail text { fill: var(--color-ink-2); font: 500 12.5px/1 var(--font-mono); letter-spacing: 0.1em; text-anchor: middle; }
 .trace__rail .tr__zone { fill: var(--color-muted); text-anchor: start; }
 .trace__rail .tr__zone[text-anchor="end"] { text-anchor: end; }
+/* phones: the diagrams scale down to about half, which left their labels at 7–8 px */
+@media (max-width: 34rem) {
+  .trace__rail text { font-size: 18px; }
+  .enclosure__art text { font-size: 15px; }
+}
 .tr__line { fill: none; stroke: var(--color-muted); stroke-width: 1.25; }
 .tr__line--out { stroke-dasharray: 4 6; }
 .tr__wall { fill: none; stroke: var(--color-rule); stroke-dasharray: 2 5; }
@@ -756,6 +762,7 @@ html[data-motion="still"] .drift__node::after { animation: none; }
 .trace__cap { display: grid; gap: var(--space-xs); }
 .trace__case { color: var(--color-ink); font: 300 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .trace__log { display: grid; gap: var(--space-3xs); margin: 0; padding: 0; list-style: none; color: var(--color-ink-2); font: 400 var(--text-sm)/1.55 var(--font-mono); }
+.trace__log li { padding-inline-start: 2ch; text-indent: -2ch; }
 .trace__log li::before { content: "› "; color: var(--color-accent); }
 .trace--live .trace__log li { animation: trace-in var(--dur-long) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 520ms); }
 @keyframes trace-in { from { opacity: 0; translate: 0 6px; } }
