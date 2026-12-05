@@ -53,6 +53,6 @@ Best practices reads 96 locally only because the Ask widget probes its local dev
 
 1. **No single signature moment beyond the hero.** The reviewer wants one more set piece that proves “the reference remains” (for example a pinned, scroll-driven chapter where the field is disturbed and the reference visibly holds). Not built: it needs the owner's brand review of the field first.
 2. **Evidence art** is owner-supplied concept art of uneven style (HexWire's portrait poster, Pawl's photoreal render). A consistent art-direction pass needs source material from the owner; generating replacements would fabricate evidence.
-3. **Home map** nodes are small and evenly weighted; colour-coding groups would break the one-warm-signal palette in `design.md`, so it was declined. A stronger option (scale by group, field pull on focus) is a design decision for the owner.
+3. **Home map** nodes were small and evenly weighted. After round 2 the owner chose to colour-code the groups (four category hues, `design.md` § Theme); the active entry's group stays bright and the others step back.
 4. **Partner logos** on the supported-by wall follow each partner's brand rules; a uniform treatment needs their permission.
 5. **Copy and offer** were out of scope; the reviewer's storytelling and commercial-clarity scores did not move.

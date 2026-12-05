@@ -136,11 +136,15 @@
 
 /* ---------- method ---------- */
 .method {
-  display: grid;
-  gap: var(--space-xl);
+  position: relative;
   padding: var(--space-3xl) var(--page-pad);
   border-top: 1px solid var(--color-rule-2);
 }
+.method__stage { position: relative; isolation: isolate; display: grid; gap: var(--space-xl); }
+/* the chapter's field: origin on the method glyph's zero, fading before the copy */
+.method__field { --fx: 22cqw; --fy: 30cqh; --fu: 4rem; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 28%, transparent 52%);
+  mask-image: linear-gradient(90deg, #000 0, #000 28%, transparent 52%); }
 .method__mark { width: min(44vw, 14rem); }
 .method__zero { width: 100%; height: auto; overflow: visible; }
 .method__zero path { fill: none; }
@@ -159,9 +163,26 @@
 .method__doctrine { max-width: 34ch; font-size: var(--text-lg); line-height: 1.4; }
 .method__prose { display: grid; gap: var(--space-md); max-width: 60ch; color: var(--color-ink-2); }
 @media (min-width: 60rem) {
-  .method { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+  .method__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
   .method__mark { width: 100%; max-width: 22rem; position: sticky; top: 120px; }
 }
+
+/* ---------- the method as a chapter (home.js adds .is-chapter: wide, tall enough, motion on) ----------
+   The section becomes a scroll track; its stage pins for the length of three beats. Scrolling stays the
+   visitor's own (no hijack): each beat is a third of the track. Beat 1 calm, beat 2 turbulent, beat 3
+   settled; the reference around the glyph never moves. Without JS, paused or narrow: the plain layout. */
+.method.is-chapter { content-visibility: visible; height: 260svh; padding-block: 0; }
+.method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); }
+.method.is-chapter .method__mark { position: relative; top: auto; }
+.method.is-chapter .method__field { opacity: 1; }
+.method.is-chapter .method__lines li { color: var(--color-muted); transition: color var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
+.method.is-chapter .method__lines li::before { content: "— "; color: var(--color-muted); font-size: 1em; }
+.method.is-chapter[data-beat="1"] .method__lines li:nth-child(1),
+.method.is-chapter[data-beat="2"] .method__lines li:nth-child(2),
+.method.is-chapter[data-beat="3"] .method__lines li:nth-child(3) { color: var(--color-ink); translate: 0.4em 0; }
+.method.is-chapter[data-beat="3"] .method__lines li:nth-child(3)::before { content: "● "; color: var(--color-accent); font-size: 0.7em; vertical-align: 0.15em; }
+.method__beat { display: none; }
+.method.is-chapter .method__beat { display: block; color: var(--color-muted); font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* ---------- evidence · orbital map ---------- */
 .evidence { padding: var(--space-3xl) var(--page-pad); border-top: 1px solid var(--color-rule-2); }
@@ -292,7 +313,7 @@
   .node__meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .node.is-active .node__glyph, .node__link:focus-visible .node__glyph { color: var(--g, var(--color-accent)); box-shadow: 0 0 0 1.5px var(--g, var(--color-accent)), 0 0 0 7px color-mix(in oklch, var(--g, var(--color-accent)) 16%, transparent); }
   /* the active entry's group stays bright; the others step back */
-  .map:has(.node.is-active) .map__group:not(:has(.node.is-active)) .node { opacity: 0.55; transition: opacity var(--dur-short) var(--ease-out); }
+  .map:has(.node.is-active) .map__group:not(:has(.node.is-active)) .node__glyph { opacity: 0.45; transition: opacity var(--dur-short) var(--ease-out); }
   .map__ring--mid { stroke: color-mix(in oklch, var(--color-group-products) 40%, var(--color-rule)); }
   .map__ring--outer { stroke: color-mix(in oklch, var(--color-group-skills) 40%, var(--color-rule)); }
   .node.is-active .node__name { color: var(--color-ink); }

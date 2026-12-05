@@ -55,6 +55,44 @@
     near.observe(principles);
   }
 
+  // The method as a chapter: three beats over a pinned stage (design.md § Motion system, narrative).
+  // Wide and tall enough, with motion on at load or resumed later. Pausing keeps the layout (no jump) and
+  // stills the field; the beats still follow the visitor's own scrolling.
+  const chapter = document.querySelector('[data-chapter]');
+  if (chapter) {
+    const fits = matchMedia('(min-width: 60rem) and (min-height: 44rem)');
+    const field = chapter.querySelector('[data-field]');
+    const copy = chapter.querySelector('.method__copy');
+    const counter = document.createElement('p');
+    counter.className = 'method__beat';
+    counter.setAttribute('aria-hidden', 'true');
+    copy?.prepend(counter);
+    const AMP = [0.55, 1.9, 0.3]; // calm · turbulent · settled
+    let tick = 0, on = false;
+    const update = () => {
+      tick = 0;
+      const r = chapter.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const beat = p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3;
+      if (chapter.dataset.beat !== String(beat)) { chapter.dataset.beat = String(beat); counter.textContent = `0${beat} / 03`; }
+      const x = p * 3, i = Math.min(2, Math.floor(x)), f = x - i, next = AMP[Math.min(2, i + 1)];
+      const amp = f < 0.7 ? AMP[i] : AMP[i] + (next - AMP[i]) * ((f - 0.7) / 0.3);
+      field?.dispatchEvent(new CustomEvent('zs:field', { detail: { amp, t: p * 6 } }));
+    };
+    const onScroll = () => { if (!tick) tick = requestAnimationFrame(update); };
+    const apply = () => {
+      const want = fits.matches && !motion.still;
+      if (want === on || (!want && motion.still && on)) return;
+      on = want;
+      chapter.classList.toggle('is-chapter', on);
+      if (on) { addEventListener('scroll', onScroll, { passive: true }); update(); }
+      else { removeEventListener('scroll', onScroll); delete chapter.dataset.beat; }
+    };
+    apply();
+    fits.addEventListener('change', apply);
+    document.addEventListener('zs:motion', (e) => { if (!e.detail.still) apply(); });
+  }
+
   // Two-minute tour — a full-screen slide player; the Local intelligence button and #tour links open it.
   const deck = document.querySelector('[data-deck]');
   const track = deck?.querySelector('[data-deck-track]');

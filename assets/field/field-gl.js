@@ -83,8 +83,10 @@ export function mountField(host, opts = {}) {
   const onVis = () => send({ hidden: document.hidden });
   // Scroll-linked: leaving the field moves the world on (never the origin). Not a scroll hijack.
   let scrollTick = 0;
+  const driven = host.dataset.fieldScroll === 'driven';
+  const onDrive = (e) => { if (!still) send({ amp: e.detail.amp, scroll: e.detail.t / 2.4 }); };
   const onScroll = () => {
-    if (scrollTick) return;
+    if (driven || scrollTick) return;
     scrollTick = requestAnimationFrame(() => {
       scrollTick = 0;
       const hr = host.getBoundingClientRect();
@@ -97,6 +99,7 @@ export function mountField(host, opts = {}) {
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (driven) host.addEventListener('zs:field', onDrive);
 
   function destroy() {
     if (destroyed) return;
@@ -105,6 +108,7 @@ export function mountField(host, opts = {}) {
     document.removeEventListener('visibilitychange', onVis);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('scroll', onScroll);
+    host.removeEventListener('zs:field', onDrive);
     try { stop?.(); } catch { /* already gone */ }
     if (worker) setTimeout(() => worker.terminate(), 500);
     host.classList.remove('field--live');

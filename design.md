@@ -44,7 +44,9 @@ Graphics are symbolic, never literal. `assets/glyphs.svg` holds one symbol per p
 - `--color-accent-ink` oklch(17% 0.02 50)
 - `--color-focus` oklch(78% 0.17 50)
 
-Neutrals are tinted toward the anchor hue; no pure black or white. The accent stays at or under 5 % of any viewport: in a field it is only the reference ring. At most one bloom per page (home hero: ember; dossiers: bone). The field draws in ink at 15 % (minor contours) and 32 % (every fifth, the index contour) on paper, never brighter.
+Neutrals are tinted toward the anchor hue; no pure black or white. The accent stays at or under 5 % of any viewport: in a field it is only the reference ring.
+
+**Portfolio group colours** (owner decision, 2026-12-04): products `--color-group-products` oklch(72% 0.14 50) (the ember), clients `--color-group-clients` oklch(77% 0.08 185), community `--color-group-community` oklch(83% 0.12 92), agent skills `--color-group-skills` oklch(76% 0.085 265). Teal and yellow descend from `brand-tokens.json` (deepTeal, transitionYellow), lifted for the dark ground. They are category marks only: glyph strokes, legend swatches and thin rings on the home map, the readout's group label, and the field index. Never text blocks, fills or backgrounds. When an entry is active on the map its group stays bright and the other groups' glyphs step back. At most one bloom per page (home hero: ember; dossiers: bone). The field draws in ink at 15 % (minor contours) and 32 % (every fifth, the index contour) on paper, never brighter.
 
 Shapes: frames are near-square (`--radius-card: 4px`, `--radius-tag: 2px`); the pill radius is kept for the CTA voice only. No frosted glass, no drop shadows, no glow filters; chrome is opaque paper with hairline rules.
 

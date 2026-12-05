@@ -132,6 +132,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
       if ('hidden' in patch) S.hidden = patch.hidden;
       if ('still' in patch) { S.still = patch.still; if (S.still) { S.push.ts = 0; S.push.s = 0; } dirty = true; }
       if ('scroll' in patch && !S.still) { scrollT = patch.scroll * 2.4; dirty = true; }
+      if ('amp' in patch && !S.still) { gl.uniform1f(U.uAmp, p.amp * patch.amp); dirty = true; }
       if (patch.push && !S.still) { Object.assign(S.push, patch.push); S.push.at = performance.now(); }
       wake();
     },
