@@ -338,16 +338,16 @@
     height: 50px;
     border-radius: 50%;
     background: var(--color-paper);
-    box-shadow: 0 0 0 1px color-mix(in oklch, var(--g, var(--color-rule)) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--g, var(--color-rule)) 85%, transparent);
   }
   .node__glyph .glyph { width: 32px; height: 32px; }
   .node__name { font-size: 0.78rem; font-weight: 500; white-space: nowrap; color: var(--color-ink-2); }
   .node__meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .node.is-active .node__glyph, .node__link:focus-visible .node__glyph { color: var(--g, var(--color-accent)); box-shadow: 0 0 0 1.5px var(--g, var(--color-accent)), 0 0 0 7px color-mix(in oklch, var(--g, var(--color-accent)) 16%, transparent); }
-  /* the active entry's group stays bright; the others step back */
-  .map:has(.node.is-active) .map__group:not(:has(.node.is-active)) .node__glyph { opacity: 0.45; transition: opacity var(--dur-short) var(--ease-out); }
-  .map__ring--mid { stroke: color-mix(in oklch, var(--color-group-products) 40%, var(--color-rule)); }
-  .map__ring--outer { stroke: color-mix(in oklch, var(--color-group-skills) 40%, var(--color-rule)); }
+  /* every group keeps its own hue at full strength (the walk always has an active entry, so stepping
+     the other groups back left one orange family); the active entry carries the ring and glow */
+  .map__ring--mid { stroke: color-mix(in oklch, var(--color-group-products) 60%, var(--color-rule)); }
+  .map__ring--outer { stroke: color-mix(in oklch, var(--color-group-skills) 65%, var(--color-rule)); }
   .node.is-active .node__name { color: var(--color-ink); }
   .map__readout {
     display: block;
