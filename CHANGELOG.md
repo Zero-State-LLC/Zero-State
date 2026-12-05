@@ -7,6 +7,7 @@ All notable changes to the Zero State public website are documented here.
 ### Dynamism without live data (2026-12-05, stacked on the reference field)
 
 - **Strike the world.** A tap or click on the home hero sends a ripple through the field; the reference never feels it.
+- **Steps draw.** The Local intelligence steps draw their rule and light their numbers as they scroll in.
 - **Work spotlight.** While nobody points at a tile, the visible tiles take the live field in turn, with a clock; on phones too.
 - **Performance.** The per-entry signatures load only where they are drawn, never on the home (1.2 KB less JS there).
 
