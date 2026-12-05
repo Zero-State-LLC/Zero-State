@@ -1,14 +1,6 @@
-// Zero State · the reference field, drawn live — the DOM side.
-//
-// site.js imports this only when a [data-field] element is near the viewport, motion is allowed and the
-// device tier permits it. The static SVG inside the element stays until the first frame is on screen,
-// then cross-fades out, so nothing shifts and no frame is ever blank.
-//
-// The GPU work runs in a Worker on an OffscreenCanvas (field-worker.js → field-render.js), so shader
-// compiles and frames never block the page; browsers without OffscreenCanvas WebGL2 in workers run the
-// same renderer on the main thread. Draws only while visible, the tab is visible and motion is on;
-// resolution and frame rate follow the device tier and step down if frames run late; software GPUs
-// keep the static frame. Everything is released on destroy.
+// Zero State · the reference field, drawn live — the DOM side (design.md § Rendering architecture). The static SVG stays
+// until the first frame is on screen, then cross-fades out. GPU work runs in a Worker on an OffscreenCanvas
+// (field-worker.js → field-render.js), else on the main thread; software GPUs keep the static frame.
 import { createFieldRenderer } from './field-render.js';
 import { preset } from './field-core.js';
 

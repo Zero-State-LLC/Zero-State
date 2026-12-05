@@ -69,9 +69,11 @@
       const group = node?.closest('.map__group')?.className.match(/map__group--([a-z]+)/)?.[1];
       return node ? [k, group] : null;
     }).filter(Boolean);
-    const count = matchMedia('(max-width: 39.99rem)').matches ? 3 : motion.tier >= 3 ? 6 : 5;
+    const phone = matchMedia('(max-width: 39.99rem)').matches;
+    const count = phone ? 3 : motion.tier >= 3 ? 6 : 5;
+    // glyphs may cross the wide mark's frame, never its wordmark; on phones they keep clear of the whole mark
     import('./assets/field/drift.js').then((m) => m.startDrift({
-      hero, host: heroField, ctl, avoid: [...hero.querySelectorAll('.hero__kicker, .hero__title, .hero__lede, .doors, .hero__foot'), ...[...hero.querySelectorAll('.stage picture')].map((el) => ({ el, top: 0.78, bottom: 1 }))], entries, glyphs: 'assets/glyphs.svg', count
+      hero, host: heroField, ctl, avoid: [...hero.querySelectorAll('.hero__kicker, .hero__title, .hero__lede, .doors, .hero__foot'), ...[...hero.querySelectorAll('.stage picture')].map((el) => ({ el, top: phone ? 0 : 0.78, bottom: 1 }))], entries, glyphs: 'assets/glyphs.svg', count
     })).catch(() => {});
   };
   if (heroField) {
@@ -150,24 +152,27 @@
     closingField.addEventListener('zs:field-ready', drive);
   }
 
-  // The method as a chapter: three beats over a pinned stage (design.md § Motion system). Pausing keeps the
-  // layout (no jump) and stills the field; the beats still follow the visitor's scrolling.
+  // The method as a chapter: three beats over a pinned stage (design.md § Motion system). Smaller screens get
+  // the flow: no pin; the field wakes behind the mark and each line lights as it reaches the reading line.
+  // Pausing keeps the layout (no jump) and stills the field; the beats still follow the visitor's scrolling.
   const chapter = document.querySelector('[data-chapter]');
   if (chapter) {
     const fits = matchMedia('(min-width: 60rem) and (min-height: 44rem)');
     const field = chapter.querySelector('[data-field]');
     const copy = chapter.querySelector('.method__copy');
+    const lines = [...chapter.querySelectorAll('.method__lines li')];
     const counter = document.createElement('p');
     counter.className = 'method__beat';
     counter.setAttribute('aria-hidden', 'true');
     copy?.prepend(counter);
     const AMP = [0.55, 1.9, 0.3]; // calm · turbulent · settled
-    let tick = 0, on = false;
+    let tick = 0, mode = '';
     const update = () => {
       tick = 0;
       const r = chapter.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      const beat = p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3;
+      const pinned = mode === 'chapter';
+      const p = Math.min(1, Math.max(0, pinned ? -r.top / Math.max(1, r.height - innerHeight) : (innerHeight - r.top) / Math.max(1, r.height + innerHeight * 0.4)));
+      const beat = pinned ? (p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3) : Math.max(1, lines.filter((li) => li.getBoundingClientRect().top < innerHeight * 0.62).length);
       if (chapter.dataset.beat !== String(beat)) { chapter.dataset.beat = String(beat); counter.textContent = `0${beat} / 03`; }
       const x = p * 3, i = Math.min(2, Math.floor(x)), f = x - i, next = AMP[Math.min(2, i + 1)];
       const amp = f < 0.7 ? AMP[i] : AMP[i] + (next - AMP[i]) * ((f - 0.7) / 0.3);
@@ -175,11 +180,13 @@
     };
     const onScroll = () => { if (!tick) tick = requestAnimationFrame(update); };
     const apply = () => {
-      const want = fits.matches && !motion.still;
-      if (want === on || (!want && motion.still && on)) return;
-      on = want;
-      chapter.classList.toggle('is-chapter', on);
-      if (on) { addEventListener('scroll', onScroll, { passive: true }); update(); }
+      if (motion.still && mode) return;
+      const want = motion.still ? '' : fits.matches ? 'chapter' : 'flow';
+      if (want === mode) return;
+      mode = want;
+      chapter.classList.toggle('is-chapter', mode === 'chapter');
+      chapter.classList.toggle('is-flow', mode === 'flow');
+      if (mode) { addEventListener('scroll', onScroll, { passive: true }); update(); }
       else { removeEventListener('scroll', onScroll); delete chapter.dataset.beat; }
     };
     apply();

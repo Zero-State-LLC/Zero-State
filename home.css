@@ -39,7 +39,7 @@
 /* the reference field is the hero: full-bleed, its origin pinned to the headline's full stop. A soft
    vignette and a fade into the next section, so no edge is ever a hard cut. */
 .hero-grid.field {
-  --fx: 44cqw; --fy: 30rem; --fu: 5rem;
+  --fx: 44cqw; --fy: 15rem; --fu: 5rem;
   -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 86%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 86%, transparent);
@@ -53,12 +53,13 @@
 .hero__copy { position: relative; }
 .hero__copy::before { content: ""; position: absolute; z-index: -1; inset: 44% -4rem -1.5rem -4rem; pointer-events: none;
   background: radial-gradient(farthest-side, rgb(18 16 14 / 0.86) 58%, transparent); }
+/* below 60rem the claim leads: kicker, headline and its full stop open the screen, so the field's origin
+   sits in the first view; the mark follows the doors, as the signature under the claim */
 .stage {
   position: relative;
-  order: -1;
   justify-self: center;
-  width: min(58%, 16rem);
-  margin-block: var(--space-lg) var(--space-xs);
+  width: min(52%, 15rem);
+  margin-block: var(--space-xs) 0;
 }
 .stage { z-index: 0; }
 .stage picture { position: relative; z-index: 1; }
@@ -182,11 +183,11 @@
 .method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); }
 .method.is-chapter .method__mark { position: relative; top: auto; }
 .method.is-chapter .method__field { opacity: 1; }
-.method.is-chapter .method__lines li { color: var(--color-muted); transition: color var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
-.method.is-chapter .method__lines li::before { content: "— "; color: var(--color-muted); font-size: 1em; }
-.method.is-chapter[data-beat="1"] .method__lines li:nth-child(1),
-.method.is-chapter[data-beat="2"] .method__lines li:nth-child(2),
-.method.is-chapter[data-beat="3"] .method__lines li:nth-child(3) { color: var(--color-ink); translate: 0.4em 0; }
+.method:is(.is-chapter, .is-flow) .method__lines li { color: var(--color-muted); transition: color var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
+.method:is(.is-chapter, .is-flow) .method__lines li::before { content: "— "; color: var(--color-muted); font-size: 1em; }
+.method:is(.is-chapter, .is-flow)[data-beat="1"] .method__lines li:nth-child(1),
+.method:is(.is-chapter, .is-flow)[data-beat="2"] .method__lines li:nth-child(2),
+.method:is(.is-chapter, .is-flow)[data-beat="3"] .method__lines li:nth-child(3) { color: var(--color-ink); translate: 0.4em 0; }
 /* each beat brings its own part of the copy forward: the claim, the belief, the doctrine */
 .method.is-chapter .method__copy > * { transition: opacity var(--dur-long) var(--ease-out); }
 .method.is-chapter .method__doctrine, .method.is-chapter .method__prose p { opacity: 0.38; }
@@ -194,8 +195,13 @@
 .method.is-chapter[data-beat="2"] h2, .method.is-chapter[data-beat="3"] h2 { opacity: 0.6; }
 .method.is-chapter[data-beat="2"] .method__prose p:first-child { opacity: 1; }
 .method.is-chapter[data-beat="3"] .method__doctrine, .method.is-chapter[data-beat="3"] .method__prose p:last-child { opacity: 1; }
-.method.is-chapter[data-beat="3"] .method__lines li:nth-child(3)::before { content: "● "; color: var(--color-accent); font-size: 0.7em; vertical-align: 0.15em; }
+.method:is(.is-chapter, .is-flow)[data-beat="3"] .method__lines li:nth-child(3)::before { content: "● "; color: var(--color-accent); font-size: 0.7em; vertical-align: 0.15em; }
 .method__beat { display: none; }
+/* the flow (smaller screens, motion on): no pin; the world wakes round the mark and thins out under the copy */
+.method.is-flow .method__field { opacity: 0.9;
+  -webkit-mask-image: linear-gradient(#000 0, #000 24%, rgb(0 0 0 / 0.3) 46%, rgb(0 0 0 / 0.12) 80%, transparent);
+  mask-image: linear-gradient(#000 0, #000 24%, rgb(0 0 0 / 0.3) 46%, rgb(0 0 0 / 0.12) 80%, transparent); }
+.method.is-flow h2, .method.is-flow .method__lines { text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
 .method.is-chapter .method__beat { display: block; color: var(--color-muted); font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* ---------- evidence · orbital map ---------- */
