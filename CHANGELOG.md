@@ -4,6 +4,10 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Lighter drift (2026-12-05)
+
+- The hero's drifting glyphs use about half the main-thread time: 30 fps, the field's direction sampled ten times a second, styles written only when they change. They look and move the same.
+
 ### Dynamism without live data (deployed 2026-12-05, #99)
 
 - **Strike the world.** A tap or click on the home hero sends a ripple through the field; the reference never feels it.

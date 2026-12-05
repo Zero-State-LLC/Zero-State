@@ -12,7 +12,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Next work order.**
 1. Measure production on a quiet machine, or from real-user data once available; record lab and field numbers separately.
-2. `assets/field/drift.js` is the home's heaviest script by CPU: 0.84–1.1 s of script time in Lighthouse's throttled-phone window at normal load (blocking time stays low because the work is spread across frames). Cap its updates at 30 fps or sample the field less per glyph, and re-measure.
+2. Done (perf/drift-cpu): `assets/field/drift.js` steps at 30 fps, samples the field ten times a second and skips unchanged style writes. Profiler A/B on a 4x-throttled phone, three runs each at load ~8: 190/221/256 → 123/93/122 ms of main-thread time per 8 s (median −45%; the field maths −70%); Lighthouse home mobile median 99, TBT 30 ms.
 3. The owner's Cloudflare settings: whether to keep the managed `robots.txt` (SEO 92 in Lighthouse) and the 4-hour browser cache on scripts (or add cache-busting to asset URLs).
 4. The home's boot-path JS is at 63.99 of its 64 KB budget; free bytes before adding home features.
 5. `roost.html` (standalone game page) fails three axe rules; fix in its own change.
