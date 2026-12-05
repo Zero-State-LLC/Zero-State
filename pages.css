@@ -444,6 +444,17 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
   -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 82%);
   mask-image: linear-gradient(90deg, transparent 38%, #000 82%); }
 @media (max-width: 47.99rem) { .doc__field { --fx: 92cqw; --fy: 30cqh; opacity: 0.45; } }
+/* About: one statement from the page's own copy, pulled onto a live reference field whose origin is its
+   full stop — the single moving moment on a reading page. Decorative for assistive tech (it repeats the
+   paragraph above); pauses with the footer control and under reduced motion. */
+.doc__body > .pull { position: relative; isolation: isolate; overflow: hidden; margin-block: var(--space-2xl);
+  padding: clamp(3rem, 10vw, 6.5rem) clamp(1rem, 4vw, 2.5rem); border-block: 1px solid var(--color-rule); }
+.pull__text { max-width: 20ch; color: var(--color-ink); font: 200 var(--text-2xl)/1.12 var(--font-display); letter-spacing: -0.03em;
+  text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
+.pull__ref { display: inline-block; width: 0.14em; height: 0.14em; margin-inline-start: 0.12em; border-radius: 50%; background: var(--color-accent); vertical-align: 0.12em; }
+.pull__field { --fx: 62cqw; --fy: 62cqh; --fu: 4.5rem; opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 95% 130% at var(--fx) var(--fy), #000 35%, transparent 92%);
+  mask-image: radial-gradient(ellipse 95% 130% at var(--fx) var(--fy), #000 35%, transparent 92%); }
 /* the evidence sits on its own world, so portrait art never floats in an empty box */
 .dossier__evidence { position: relative; isolation: isolate; overflow: hidden; }
 .dossier__evidence > picture, .dossier__evidence > img:not(.evidence__field) { position: relative; z-index: 1; }
