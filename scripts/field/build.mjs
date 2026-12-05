@@ -21,8 +21,8 @@ const ACCENT = '#e28c54';
 
 // Outputs. `span` is the covered area in field units (width, height), `step` the sampling grid.
 export const OUTPUTS = [
-  { file: 'studio.svg', key: 'studio', span: [16, 10], step: 0.05, fade: false },
-  ...Object.keys(SIGNATURES).map((key) => ({ file: `sig-${key}.svg`, key, span: [8, 5], step: 0.04, fade: true }))
+  { file: 'studio.svg', key: 'studio', span: [16, 10], step: 0.05, tol: 0.006, fade: false },
+  ...Object.keys(SIGNATURES).map((key) => ({ file: `sig-${key}.svg`, key, span: [8, 5], step: 0.05, tol: 0.012, fade: true }))
 ];
 
 function contours(p, span, step) {
@@ -116,7 +116,7 @@ const fmt = (n) => (Math.round(n * 1000) / 10).toString(); // field units -> vie
 
 function svgFor(spec) {
   const p = preset(spec.key);
-  const lines = clipLane(p, contours(p, spec.span, spec.step)).map((l) => ({ ...l, pts: simplify(l.pts, 0.006) }));
+  const lines = clipLane(p, contours(p, spec.span, spec.step)).map((l) => ({ ...l, pts: simplify(l.pts, spec.tol) }));
   const minor = [], major = [];
   for (const l of lines) {
     const d = 'M' + l.pts.map((q) => `${fmt(q.x)} ${fmt(q.y)}`).join('L');
