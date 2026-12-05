@@ -33,8 +33,14 @@
       staticLayer.style.setProperty('--clear-x', `${((m.left + m.width / 2 - s.left) / s.width) * 100}%`);
       staticLayer.style.setProperty('--clear-y', `${((m.top + m.height / 2 - s.top) / s.height) * 100}%`);
     };
-    place();
-    new ResizeObserver(place).observe(principles);
+    // measure only once the band nears the viewport, so first paint never lays out the whole page
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      place();
+      new ResizeObserver(place).observe(principles);
+    }, { rootMargin: '400px' });
+    near.observe(principles);
   }
 
   // Two-minute tour — a full-screen slide player; the Local intelligence button and #tour links open it.

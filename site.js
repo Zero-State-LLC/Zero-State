@@ -99,9 +99,15 @@
     host.style.setProperty('--fy', `${or.top + or.height * ay - hr.top}px`);
     host.style.setProperty('--fu', `${unitOf(host)(or)}px`);
   };
-  if (fields.length && 'ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => fields.forEach(place));
-    fields.forEach((host) => { place(host); ro.observe(host); ro.observe(originOf(host)); });
+  if (fields.length && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
+    // measure a field only once it nears the viewport (below-the-fold sections skip layout until then)
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => { const h = e.target.closest('[data-field]') || fields.find((f) => originOf(f) === e.target); if (h) place(h); }));
+    const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      place(e.target); ro.observe(e.target); ro.observe(originOf(e.target));
+    }), { rootMargin: '400px' });
+    fields.forEach((host) => near.observe(host));
   }
   const live = [];
   const idle = (fn) => {

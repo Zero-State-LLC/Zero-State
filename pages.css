@@ -303,7 +303,7 @@
 .walk__figure { display: grid; gap: var(--space-sm); margin: 0; min-width: 0; }
 .walk__map { width: 100%; height: auto; overflow: visible; }
 .walk__map text { fill: var(--color-muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; }
-.walk__map .wm__note { fill: var(--color-muted); opacity: 0.7; font-size: 9px; }
+.walk__map .wm__note { fill: var(--color-muted); font-size: 9px; }
 .wm__frame path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
 .wm__zone { fill: var(--color-ink-2) !important; }
 .wm__zone--out { fill: var(--color-muted) !important; }
@@ -314,7 +314,8 @@
 .wm__links path.is-on { stroke: var(--color-accent); }
 .wm__node circle, .wm__node rect, .wm__node path { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1.25; transition: stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out); }
 .wm__node--out circle, .wm__node--out path { stroke: var(--color-muted); }
-.walk:not(.walk--cloud) .wm__node--out, .walk.walk--live:not(.walk--cloud) .wm__out { opacity: 0.35; }
+/* fully local: the outside node's shapes and link recede; its label keeps full contrast */
+.walk.walk--live:not(.walk--cloud) .wm__node--out circle, .walk.walk--live:not(.walk--cloud) .wm__out { opacity: 0.35; }
 .wm__node.is-lit circle, .wm__node.is-lit rect, .wm__node.is-lit > path { stroke: var(--color-ink); fill: var(--color-paper-3); }
 .wm__node.is-lit text { fill: var(--color-ink); }
 .wm__node.is-warn circle, .wm__node.is-warn rect, .wm__node.is-warn > path { stroke: var(--color-accent); stroke-dasharray: 3 3; }
