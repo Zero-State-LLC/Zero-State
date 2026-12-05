@@ -71,7 +71,7 @@
       const group = node?.closest('.map__group')?.className.match(/map__group--([a-z]+)/)?.[1];
       return node ? [k, group] : null;
     }).filter(Boolean);
-    const count = matchMedia('(max-width: 39.99rem)').matches ? 5 : motion.tier >= 3 ? 10 : 7;
+    const count = matchMedia('(max-width: 39.99rem)').matches ? 3 : motion.tier >= 3 ? 6 : 5;
     import('./assets/field/drift.js').then((m) => m.startDrift({
       hero, host: heroField, ctl, avoid: [...hero.querySelectorAll('.hero__kicker, .hero__title, .hero__lede, .doors, .hero__foot'), ...[...hero.querySelectorAll('.stage picture')].map((el) => ({ el, top: 0.78, bottom: 1 }))], entries, glyphs: 'assets/glyphs.svg', count
     })).catch(() => {});

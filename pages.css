@@ -409,6 +409,12 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
 .idx__type { color: var(--color-ink-2); font-size: var(--text-sm); }
 .idx__status { color: var(--color-ink-2); font: 400 var(--text-xs)/1.45 var(--font-mono); letter-spacing: 0.01em; }
 .idx__tile:hover .idx__field, .idx__tile:focus-visible .idx__field { opacity: 1; }
+.idx__art { position: absolute; inset: 0; z-index: 0; display: block; }
+.idx__art picture, .idx__art img { display: block; width: 100%; height: 100%; }
+.idx__art img { object-fit: cover; opacity: 0.3; filter: saturate(0.85); transition: opacity var(--dur-short) var(--ease-out); }
+.idx__art img[src$=".svg"] { object-fit: contain; padding: 18%; opacity: 0.22; }
+.idx__tile:hover .idx__art img, .idx__tile:focus-visible .idx__art img { opacity: 0.45; }
+@media (max-width: 39.99rem) { .idx__tile { aspect-ratio: 16 / 10; } }
 .idx__tile:hover .idx__name { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .idx__tile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .idx__group--clients { --ratio: 16 / 9; }
@@ -450,6 +456,7 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
   .walk__narration { min-height: 0; max-height: 30svh; overflow-y: auto; }
   .walk__narration h3 { font-size: var(--text-lg); }
   .walk__controls { order: -1; }
+  .walk__figure { padding-bottom: 34svh; }
 }
 .walk__panel > *, .walk__figure { scroll-margin-top: 96px; }
 /* Back is the secondary action: an outline that never reads as a filled, disabled control */

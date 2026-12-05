@@ -60,6 +60,18 @@
       }
       const head = document.createElement('span'); head.className = 'idx__headline'; head.append(name, type);
       text.append(head, status);
+      // the entry's own evidence art, dimmed under its field (decorative here; the catalogue carries its alt text)
+      const src = a.querySelector('.entry__evidence picture, .entry__evidence img');
+      if (src) {
+        const art = document.createElement('span');
+        art.className = 'idx__art';
+        art.setAttribute('aria-hidden', 'true');
+        const copy = src.cloneNode(true);
+        copy.querySelectorAll('img').forEach((im) => { im.alt = ''; im.loading = 'lazy'; });
+        if (copy.tagName === 'IMG') { copy.alt = ''; copy.loading = 'lazy'; }
+        art.append(copy);
+        tile.append(art);
+      }
       tile.append(field, glyph, text);
       li.append(tile);
       list.append(li);

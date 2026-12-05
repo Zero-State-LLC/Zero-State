@@ -47,6 +47,8 @@
 }
 @media (min-width: 60rem) { .hero-grid.field { --fx: 51cqw; --fy: 33cqh; --fu: 9.4rem; } }
 .hero-grid.field { opacity: 0.8; }
+/* a paper halo round the headline's letters: contour lines pass behind the words, never through them */
+.hero__title { text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
 /* a soft veil of paper under the lede and the doors: the world passes behind the reading, quietly */
 .hero__copy { position: relative; }
 .hero__copy::before { content: ""; position: absolute; z-index: -1; inset: 44% -4rem -1.5rem -4rem; pointer-events: none;
@@ -145,8 +147,11 @@
 .method__stage { position: relative; isolation: isolate; display: grid; gap: var(--space-xl); }
 /* the chapter's field: origin on the method glyph's zero, fading before the copy */
 .method__field { --fx: 22cqw; --fy: 30cqh; --fu: 4rem; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out);
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 28%, transparent 52%);
-  mask-image: linear-gradient(90deg, #000 0, #000 28%, transparent 52%); }
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 30%, rgb(0 0 0 / 0.4) 56%, rgb(0 0 0 / 0.25) 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 30%, rgb(0 0 0 / 0.4) 56%, rgb(0 0 0 / 0.25) 100%); }
+/* in the chapter the world reaches the copy too, under a soft paper veil */
+.method__copy { position: relative; }
+.method.is-chapter .method__copy::before { content: ""; position: absolute; z-index: -1; inset: -2rem -3rem; pointer-events: none; background: radial-gradient(farthest-side, rgb(18 16 14 / 0.82) 60%, transparent); }
 .method__mark { width: min(44vw, 14rem); }
 .method__zero { width: 100%; height: auto; overflow: visible; }
 .method__zero path { fill: none; }
@@ -493,11 +498,12 @@
 @media (min-width: 62rem) {
   .local {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "intro art" "uses uses" "steps steps";
+    grid-template-areas: "intro art" "trace trace" "uses uses" "steps steps";
     column-gap: var(--space-2xl);
   }
   .local__intro { grid-area: intro; }
   .enclosure { grid-area: art; }
+  .trace { grid-area: trace; }
   .local__uses { grid-area: uses; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .local__uses li { padding-inline-end: var(--space-lg); border-bottom: 0; }
   .local__uses li + li { padding-inline-start: var(--space-lg); border-inline-start: 1px solid var(--color-rule-2); }
@@ -668,3 +674,29 @@
 .hero__stats dd { order: 1; margin: 0; color: var(--color-ink); font: 200 var(--text-xl)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .hero__stats div:nth-child(2) dd { color: var(--color-live); }
 @media (max-width: 39.99rem) { .hero__stats { order: -1; width: 100%; gap: var(--space-xs) var(--space-lg); } }
+
+/* ---------- the request trace: a self-running miniature of the Local intelligence walkthrough (trace.js) ---------- */
+.trace { grid-column: 1 / -1; display: grid; gap: var(--space-md); margin: 0; padding: var(--space-lg) 0; border-block: 1px solid var(--color-rule-2); }
+.trace__rail { width: 100%; max-width: 46rem; height: auto; overflow: visible; }
+.trace__rail text { fill: var(--color-ink-2); font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-anchor: middle; }
+.trace__rail .tr__zone { fill: var(--color-muted); text-anchor: start; }
+.trace__rail .tr__zone[text-anchor="end"] { text-anchor: end; }
+.tr__line { fill: none; stroke: var(--color-muted); stroke-width: 1.25; }
+.tr__line--out { stroke-dasharray: 4 6; }
+.tr__wall { fill: none; stroke: var(--color-rule); stroke-dasharray: 2 5; }
+.trace [data-tr] circle, .trace [data-tr] rect, .trace [data-tr] path { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: 1.25; transition: stroke var(--dur-short) var(--ease-out); }
+.trace [data-tr].is-lit circle, .trace [data-tr].is-lit rect, .trace [data-tr].is-lit path { stroke: var(--color-accent); }
+.trace [data-tr].is-stop path { stroke: var(--color-accent); stroke-dasharray: 3 3; }
+.trace--cut .tr__line--out { opacity: 0.25; }
+.tr__packet { fill: var(--color-accent); }
+.trace:not(.trace--live) .tr__packet { display: none; }
+.trace__cap { display: grid; gap: var(--space-xs); }
+.trace__case { color: var(--color-ink); font: 300 var(--text-lg)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.trace__log { display: grid; gap: var(--space-3xs); margin: 0; padding: 0; list-style: none; color: var(--color-ink-2); font: 400 var(--text-xs)/1.5 var(--font-mono); }
+.trace__log li::before { content: "› "; color: var(--color-accent); }
+.trace--live .trace__log li { animation: trace-in var(--dur-long) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 520ms); }
+@keyframes trace-in { from { opacity: 0; translate: 0 6px; } }
+.trace__label { color: var(--color-muted); font: 500 var(--text-2xs)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (min-width: 62rem) { .trace { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: var(--space-2xl); } }
+@media (prefers-reduced-motion: reduce) { .trace--live .trace__log li { animation: none; } }
+html[data-motion="still"] .trace--live .trace__log li { animation: none; }

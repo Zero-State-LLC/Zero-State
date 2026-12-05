@@ -142,7 +142,7 @@
   const TALL = {
     viewBox: '0 0 360 680',
     move: { person: [-20, -90], reader: [0, -90], records: [-170, -70], model: [-140, 40], log: [-310, 50], guard: [-270, 350], cloud: [-390, 466] },
-    d: { 'wm-ask': 'M98 110H228', 'wm-docs': 'M98 228L232 126', 'wm-read': 'M250 132V218', 'wm-guard': 'M250 262V450', 'wm-cloud': 'M250 520V562', 'wm-draft': 'M228 238C170 236 116 186 92 128', 'wm-log': 'M228 250L98 350' },
+    d: { 'wm-ask': 'M98 110H228', 'wm-docs': 'M98 228L232 126', 'wm-read': 'M250 132V218', 'wm-guard': 'M250 262V450', 'wm-cloud': 'M250 520V562', 'wm-draft': 'M232 230C200 180 160 112 100 112', 'wm-log': 'M228 250L98 350' },
     frame: 'M20 76V20h56M284 20h56v56M340 414v56h-56M76 470H20v-56',
     boundary: 'M76 470H226M274 470H284',
     cut: 'M240 531l20 20M260 531l-20 20',
