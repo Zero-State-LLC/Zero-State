@@ -145,25 +145,14 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // N10 floating-on-scroll morph: one DOM, one class, boolean-flip guard.
+  // N10 morph: floats past 80 px, told by a marker and an observer (reading scrollY forced a full layout at load)
   const nav = document.querySelector('[data-nav]');
   if (nav) {
-    const THRESHOLD = 80;
-    let floating = false;
-    let ticking = false;
-    const update = () => {
-      const next = window.scrollY > THRESHOLD;
-      if (next !== floating) {
-        floating = next;
-        nav.classList.toggle('is-floating', floating);
-      }
-    };
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => { update(); ticking = false; });
-    }, { passive: true });
-    update();
+    const mark = document.createElement('div');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:80px;visibility:hidden;pointer-events:none';
+    document.body.prepend(mark);
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-floating', !e.isIntersecting)).observe(mark);
 
     const menu = nav.querySelector('[data-menu]');
     const close = () => { nav.classList.remove('is-open'); menu?.setAttribute('aria-expanded', 'false'); };
