@@ -282,26 +282,29 @@
   // the portfolio on its own (every 4.2 s, only while the map is on screen and motion is on) until the
   // visitor points at, focuses or touches the map; from then on it follows them only.
   const first = map.querySelector('.map__group--products .node');
-  let touched = false, onScreen = false, timer = 0, cycled = 0;
+  let touched = false, onScreen = false, timer = 0;
   const quiet = (fn) => { readout.removeAttribute('aria-live'); fn(); setTimeout(() => readout.setAttribute('aria-live', 'polite'), 0); };
   if (first) quiet(() => show(first));
   const cycle = () => {
     clearTimeout(timer);
+    readout.classList.remove('is-walking');
     if (touched || !onScreen || (window.zsMotion && window.zsMotion.still) || document.hidden) return;
+    void readout.offsetWidth; // restarts the walk's clock (home.css)
+    readout.classList.add('is-walking');
     timer = setTimeout(() => {
       const i = nodes.indexOf(active);
       quiet(() => show(nodes[(i + 1) % nodes.length]));
       cycle();
-    }, active === first && !cycled++ ? 3000 : 4200);
+    }, 4200);
   };
   // only the visitor's own act stops the walk: pointing at a node, focusing, or touching the map —
   // not the page scrolling underneath a resting cursor
-  const stop = () => { touched = true; clearTimeout(timer); };
+  const stop = () => { touched = true; cycle(); };
   map.addEventListener('pointerdown', stop);
   map.addEventListener('focusin', stop);
   let scrolledAt = 0;
   addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
-  nodes.forEach((n) => n.addEventListener('pointerenter', () => { if (performance.now() - scrolledAt > 200) stop(); }));
+  nodes.forEach((n) => n.addEventListener('pointerenter', () => { if (performance.now() - scrolledAt > 800) stop(); }));
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; cycle(); }, { threshold: 0.35 }).observe(map);
   document.addEventListener('visibilitychange', cycle);
   document.addEventListener('zs:motion', cycle);
