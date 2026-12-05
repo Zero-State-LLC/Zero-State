@@ -368,6 +368,12 @@
   .walk__figure { position: sticky; top: 96px; }
 }
 
+/* With JS the catalogue waits for the field index (so its images never load behind it); an inline timer in
+   work.html shows it anyway if work-index.js never runs. */
+html[data-portfolio="pending"] .cat__group { display: none; }
+/* reserve the index's space while it builds, so nothing below it moves (CLS) */
+html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-height: 160svh; }
+
 /* ---------- Portfolio · field index (work-index.js) ----------
    Built from the plain catalogue. Each entry is its own field with the glyph on the origin; groups keep
    their own proportions, entries inside a group get equal tiles (no featured claim). Hairline gutters,

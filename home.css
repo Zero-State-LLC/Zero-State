@@ -203,6 +203,7 @@
 .node__meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.4; }
 .node__status { font: 400 var(--text-2xs)/1.6 var(--font-mono); letter-spacing: 0.02em; }
 .node__evidence { display: none; }
+.node__evidence img, img.node__evidence { object-fit: cover; }
 @media (hover: hover) {
   .node__link:hover .node__glyph { color: var(--color-accent); }
 }

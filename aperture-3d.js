@@ -238,6 +238,8 @@ new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); 
 const ASSEMBLE_FROM = 2.6;
 const assembleStart = performance.now();
 let assembling = !reduceMotion && !(window.zs3d && window.zs3d.quiet); // touch wakes it already assembled
+// Pausing motion snaps an assembly in progress to its end; the mark then holds still.
+document.addEventListener('zs:motion', (e) => { if (e.detail.still && assembling) { assembling = false; wake(); } });
 const hover = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
 const drag = { on: false, x: 0, y: 0, yaw: 0, pitch: 0 };
 

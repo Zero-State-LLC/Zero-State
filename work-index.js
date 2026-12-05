@@ -78,6 +78,7 @@
   };
   setView('index');
   fromHash();
+  document.documentElement.dataset.portfolio = 'ready';
   window.addEventListener('hashchange', fromHash);
   document.querySelectorAll('.cat__jump a').forEach((a) => a.addEventListener('click', () => setView('catalogue')));
 

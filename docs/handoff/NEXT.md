@@ -2,4 +2,22 @@
 
 The current hand-off: latest review verdict and the next work order. Whoever finishes a slice or a review overwrites this file. Read it at the start of a session.
 
-Nothing recorded yet.
+## 2026-12-04 · The reference field (branch `feat/redesign-reference-field`)
+
+**State.** Review-ready pull request, not merged, not deployed. Merging to `main` deploys GitHub Pages, needs a code-owner approval, and this PR changes identity motion, so it also needs the owner's brand review (AGENTS.md). Auto-merge is deliberately off.
+
+**Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). See the PR for the end SHA.
+
+**What the owner decides on the PR.**
+1. Brand review: the field as the hero environment (it replaces the perspective grid and the orbit rings) and the per-entry signatures.
+2. 3D marks on phones: static by default, 3D on first touch of the mark (was: always 3D).
+3. The archived specs in `docs/archive/` (restore any you want back).
+4. Whether the supported-by wall's mismatched partner logos can be given one treatment (each partner's brand rules decide).
+
+**Verdicts.** `docs/redesign/scorecard.md` holds the evidence-backed scores, the independent reviews and what still falls short of 9.5.
+
+**Next work order (after the owner's decision).**
+1. If approved: merge, let Pages deploy, then re-run Lighthouse against https://zer0state.com and record field data (INP, LCP, CLS at p75) from analytics separately from lab numbers.
+2. Evidence art: the dossier key art varies in style and quality (owner-supplied concept art). A consistent art-direction pass needs the owner's source material; do not generate replacements.
+3. `.github/PULL_REQUEST_TEMPLATE.md` vs `.github/pull_request_template.md`: two tracked files differing only by case; pick one (repo housekeeping).
+4. `privacy.html` §12 still says no first-party analytics (legal copy; owner).

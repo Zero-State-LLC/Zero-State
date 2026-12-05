@@ -1,25 +1,37 @@
 // Zero State · home — orbital map readout and the principles static (shared chrome lives in site.js).
 (() => {
-  // 3D marks (expressive tier): three.js is ~690 KB, so it never blocks the first view. On a capable
-  // fine-pointer device it loads once the page is idle; on touch or lighter devices the flat marks stay
+  // 3D marks (expressive tier): three.js is ~690 KB, so it never runs before the visitor acts. On a capable
+  // fine-pointer device the hero mark loads on the first pointer move, scroll or key press, and the method
+  // and enclosure marks load as their sections approach. On touch or lighter devices the flat marks stay
   // and the hero mark turns 3D the first time someone reaches for it. Save-Data and tier 0 never load it.
   const stage = document.querySelector('.stage');
   const motion = window.zsMotion || { tier: 2 };
-  let loaded3d = false;
-  const load3d = (opts) => {
-    if (loaded3d || motion.tier === 0 || !('WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window)) return;
-    loaded3d = true;
-    window.zs3d = { quiet: !!opts.quiet };
+  const can3d = motion.tier > 0 && ('WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window);
+  let heroLoaded = false, marksLoaded = false;
+  const loadHero = (quiet) => {
+    if (heroLoaded || !can3d) return;
+    heroLoaded = true;
+    window.zs3d = { quiet: !!quiet };
     import('./aperture-3d.js').catch(() => {});
-    if (opts.marks) import('./marks-3d.js').catch(() => {});
+  };
+  const loadMarks = () => {
+    if (marksLoaded || !can3d) return;
+    marksLoaded = true;
+    import('./marks-3d.js').catch(() => {});
   };
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (stage && fine && motion.tier >= 2) {
-    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => load3d({ marks: true }), { timeout: 3000 }) : setTimeout(() => load3d({ marks: true }), 1200));
-    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    const intents = ['pointermove', 'scroll', 'keydown'];
+    const wake = () => { intents.forEach((t) => removeEventListener(t, wake)); loadHero(false); };
+    intents.forEach((t) => addEventListener(t, wake, { passive: true }));
+    const later = [...document.querySelectorAll('.method__mark, .enclosure')];
+    if (later.length && 'IntersectionObserver' in window) {
+      const near = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { near.disconnect(); loadMarks(); } }, { rootMargin: '600px' });
+      later.forEach((el) => near.observe(el));
+    }
   } else if (stage && motion.tier > 0) {
     stage.classList.add('stage--wakeable');
-    stage.addEventListener('pointerdown', () => { stage.classList.remove('stage--wakeable'); load3d({ quiet: true, marks: false }); }, { once: true });
+    stage.addEventListener('pointerdown', () => { stage.classList.remove('stage--wakeable'); loadHero(true); }, { once: true });
   }
 
   // Centre the static's clear zone on the mark, at every size.
