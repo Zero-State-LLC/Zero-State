@@ -116,6 +116,19 @@
   }
 }
 @keyframes section-read { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+/* The entry's own world stays behind the document's left column (each dossier sets --sig to its signature
+   frame): fixed, so the headings pass over a still world, its origin under them; the reading column stays
+   clean paper. Static and decorative. Under reduced motion it scrolls with the page instead. */
+@media (min-width: 62rem) {
+  .dossier[style*="--sig"] .dossier__section {
+    background: linear-gradient(90deg, rgb(18 16 14 / 0.5) 0, rgb(18 16 14 / 0.5) 16%, var(--color-paper) 38%),
+      var(--sig) calc(22vw - 80vh) 50% / auto 100vh no-repeat fixed;
+  }
+  .dossier[style*="--sig"] .dossier__section h2 { text-shadow: 0 0 0.4em rgb(18 16 14), 0 0 0.12em rgb(18 16 14); }
+}
+@media (min-width: 62rem) and (prefers-reduced-motion: reduce) {
+  .dossier[style*="--sig"] .dossier__section { background-attachment: scroll, scroll; background-position: 0 0, -20vw 50%; }
+}
 
 /* ---------- doc: long document with a quiet rail ---------- */
 .doc__head { display: grid; gap: var(--space-md); padding: var(--space-2xl) var(--page-pad) var(--space-xl); border-bottom: 1px solid var(--color-rule-2); }
