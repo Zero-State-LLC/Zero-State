@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { preset, fieldValue, inLane } from '../../assets/field/field-core.js';
+import '../../assets/field/field-signatures.js'; // registers the per-entry signatures
 
 export function renderRGBA({ key = 'studio', w = 960, h = 600, t = 0, ox = 0.7, oy = 0.45, unit = 150, style = 'contour', overrides = {} }) {
   const p = { ...preset(key), ...overrides };

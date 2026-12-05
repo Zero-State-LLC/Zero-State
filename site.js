@@ -125,7 +125,9 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         io.unobserve(entry.target);
-        fieldModule = fieldModule || import(new URL('assets/field/field-gl.js', self.src).href);
+        // pages with a per-entry field (dossiers, the field index) also load the signatures; the home never does
+        fieldModule = fieldModule || Promise.all([import(new URL('assets/field/field-gl.js', self.src).href),
+          fields.some((f) => !/^(studio|reference)$/.test(f.dataset.field)) && import(new URL('assets/field/field-signatures.js', self.src).href)]).then(([m]) => m);
         fieldModule.then((m) => {
           const c = m.mountField(entry.target, { tier: motion.tier, still: motion.still, origin: originOf(entry.target), at: atOf(entry.target), unit: unitOf(entry.target) });
           if (c) { live.push(c); (window.zsFields = window.zsFields || new Map()).set(entry.target, c); entry.target.dispatchEvent(new CustomEvent('zs:field-ready')); }

@@ -118,7 +118,7 @@
     const field = tile.querySelector('.idx__field');
     // back on a tile within the cross-fade: end the old renderer now, so its late destroy() cannot hide the new one
     finish(field);
-    mod = mod || import(new URL('assets/field/field-gl.js', base).href);
+    mod = mod || Promise.all([import(new URL('assets/field/field-gl.js', base).href), import(new URL('assets/field/field-signatures.js', base).href)]).then(([m]) => m);
     mod.then((m) => {
       if (current !== tile) return;
       ctl = m.mountField(field, { tier: motion.tier, origin: tile.querySelector('.idx__glyph'), unit: (or, hr) => hr.width * 0.12 });
