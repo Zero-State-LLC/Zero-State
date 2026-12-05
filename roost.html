@@ -14,7 +14,7 @@
   --parchment: #d8cfc0;
   --parchment-dim: #8f887b;
   --red: #8a1f1f;
-  --red-bright: #c0392b;
+  --red-bright: #e0574a; /* 5.0:1 on --ink-2, 5.3:1 on --ink (was #c0392b, 3.4:1) */
   --line: #2a241d;
   --font-display: "Georgia", "Times New Roman", serif;
   --font-body: "Georgia", serif;
@@ -200,6 +200,10 @@ table.notebook {
   transition: background 0.12s;
 }
 .notebook td.cell:hover { background: rgba(138, 31, 31, 0.16); }
+/* each cell is a real button, so the grid plays from the keyboard (Tab to a cell, Enter or Space to mark); at
+   least 26 px wide (WCAG 2.5.8), so on phones the grid scrolls sideways in its wrap instead of squeezing */
+.notebook td.cell .cell__btn { all: unset; display: grid; place-items: center; box-sizing: border-box; width: 100%; min-width: 26px; height: 100%; min-height: 34px; cursor: pointer; }
+.notebook td.cell .cell__btn:focus-visible { outline: 2px solid var(--parchment); outline-offset: -3px; }
 
 .notebook td.cell .yes { color: var(--parchment); }
 .notebook td.cell .no  { color: var(--red-bright); }
@@ -224,7 +228,7 @@ table.notebook {
   line-height: 1.5;
 }
 
-.panel h3 {
+.panel h2 {
   margin: 0 0 8px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -234,7 +238,7 @@ table.notebook {
 }
 
 .panel.win { border-left-color: var(--parchment); }
-.panel.win h3 { color: var(--parchment); }
+.panel.win h2 { color: var(--parchment); }
 
 .panel ol { margin: 0; padding-left: 20px; }
 .panel li { margin-bottom: 6px; }
@@ -298,7 +302,7 @@ table.notebook {
     </section>
 
     <section class="panel" id="clues-panel">
-      <h3>The Evidence</h3>
+      <h2>The Evidence</h2>
       <ol id="clue-list"></ol>
     </section>
 
@@ -307,17 +311,17 @@ table.notebook {
     </section>
 
     <section class="panel hidden" id="hint-panel">
-      <h3>Crowe's Deduction</h3>
+      <h2>Crowe's Deduction</h2>
       <p id="hint-text"></p>
     </section>
 
     <section class="panel win hidden" id="win-panel">
-      <h3>Case Closed</h3>
+      <h2>Case Closed</h2>
       <p id="win-text"></p>
     </section>
 
     <section class="panel hidden" id="reveal-panel">
-      <h3>The Cold Trail</h3>
+      <h2>The Cold Trail</h2>
       <p id="reveal-text"></p>
       <table class="solution-table" id="reveal-table"></table>
     </section>
@@ -1084,7 +1088,12 @@ function renderGrid() {
         td.dataset.cat = cc.name;
         td.dataset.value = String(v);
         td.dataset.suspect = String(s);
-        td.addEventListener('click', onCellClick);
+        td.dataset.label = `${suspect}, ${cc.values[v]}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cell__btn';
+        td.appendChild(btn);
+        td.addEventListener('click', onCellClick); // the button's click (and Enter or Space on it) reaches the cell
         tr.appendChild(td);
       }
     }
@@ -1121,7 +1130,9 @@ function refreshGridMarks() {
   document.querySelectorAll('#grid td.cell').forEach((td) => {
     const key = cellKey(td.dataset.suspect, td.dataset.cat, Number(td.dataset.value));
     const mark = state.cells[key] || 0;
-    td.innerHTML = mark === 1 ? '<span class="yes">✓</span>' : mark === 2 ? '<span class="no">✗</span>' : '';
+    const btn = td.querySelector('.cell__btn');
+    btn.innerHTML = mark === 1 ? '<span class="yes" aria-hidden="true">✓</span>' : mark === 2 ? '<span class="no" aria-hidden="true">✗</span>' : '';
+    btn.setAttribute('aria-label', `${td.dataset.label}: ${mark === 1 ? 'yes' : mark === 2 ? 'no' : 'unmarked'}`);
   });
 }
 

@@ -15,7 +15,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 2. Done (perf/drift-cpu): `assets/field/drift.js` steps at 30 fps, samples the field ten times a second and skips unchanged style writes. Profiler A/B on a 4x-throttled phone, three runs each at load ~8: 190/221/256 → 123/93/122 ms of main-thread time per 8 s (median −45%; the field maths −70%); Lighthouse home mobile median 99, TBT 30 ms.
 3. The owner's Cloudflare settings: whether to keep the managed `robots.txt` (SEO 92 in Lighthouse) and the 4-hour browser cache on scripts (or add cache-busting to asset URLs).
 4. The home's boot-path JS is at 63.99 of its 64 KB budget; free bytes before adding home features.
-5. `roost.html` (standalone game page) fails three axe rules; fix in its own change.
+5. Done (fix/roost-a11y): `roost.html` passes axe at 1440 and 390 px. Its grid now plays from the keyboard (each cell is a labelled button: suspect, value, mark), the bright red is 5.0:1 (`#e0574a`), the panel headings follow the `h1`, and cells keep at least 26 px so the grid scrolls in its wrap on phones.
 6. Evidence art consistency needs the owner's source material; `privacy.html` §12 legal copy; the duplicate PR template that differs only by case.
 
 ## 2026-12-05 · Dynamism without live data (branch `feat/field-dynamism`, PR #99)
