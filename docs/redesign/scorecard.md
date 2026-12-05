@@ -33,20 +33,20 @@ Lighthouse 12.3.0, mobile profile (Moto G Power emulation, simulated slow 4G, 4�
 
 | Page | Perf | A11y | LCP | TBT | CLS | Transfer |
 |---|---|---|---|---|---|---|
-| Home (mobile) | 47 → **99** | 96 → **100** | 5.2 s → **1.9 s** | 2,410 → **40 ms** | 0 → 0 | 595 → **199 KiB** |
-| Home (desktop) | 94 → **99** | 96 → **100** | 1.0 s → **0.5 s** | 180 → **120 ms** | 0 → 0 | 591 → 375 KiB |
-| Work | 97 → **99** | 100 → 100 | 2.1 s → **1.6 s** | 100 → **0 ms** | 0 → 0 | 2,033 → **173 KiB** |
-| Local intelligence | 96 → **99** | 96 → **100** | 1.8 s → **1.7 s** | 210 → **110 ms** | 0 → 0 | 283 → 118 KiB |
-| HexWire | 95 → **98** | 96 → **100** | 2.8 s → **2.4 s** | 100 → **60 ms** | 0 → 0 | 479 → 228 KiB |
-| About | — → **99** | — → **100** | 1.8 s | 0 ms | 0 | 109 KiB |
+| Home (mobile) | 47 → **99** (median of 3: 99/99/99) | 96 → **100** | 5.2 s → **1.8 s** | 2,410 → **0 ms** | 0 → 0 | 595 → **231 KiB** |
+| Home (desktop) | 94 → **100** | 96 → **100** | 1.0 s → **0.6 s** | 180 → **0 ms** | 0 → 0 | 591 → 235 KiB |
+| Work | 97 → **100** | 100 → 100 | 2.1 s → **1.8 s** | 100 → **20 ms** | 0 → 0 | 2,033 → **196 KiB** |
+| Local intelligence | 96 → **97** (median) | 96 → **100** | 1.8 s → **1.8 s** | 210 → **180 ms** | 0 → 0 | 283 → 119 KiB |
+| HexWire | 95 → **97** (median) | 96 → **100** | 2.8 s → **2.4 s** | 100 → **20 ms** | 0 → 0 | 479 → 228 KiB |
+| About | — → **99** (median) | — → **100** | 1.8 s | 0 ms | 0 | 110 KiB |
 
-Best practices reads 96 locally only because the Ask widget probes its local dev worker (`localhost:8787`); production has no such request.
+Best practices reads 96 locally only because the Ask widget probes its local dev worker (`localhost:8787`); production has no such request. The machine was under heavy unrelated load during measurement (load average 11–24, from system indexing and other apps); single runs swung by up to 20 points, so pages marked “median” report the middle of three runs.
 
 ## Verified behaviour
 
-- **The reference remains, in rendered pixels**: two frames of the live hero 12 s apart, compared pixel by pixel: **0.00 %** of pixels inside the reference ring changed, against 8.9 % of the world beyond 2.4 R0 ([`evidence/motion-time.jpg`](evidence/motion-time.jpg), the black disc in the difference map). Pointer response: [`evidence/motion-pointer.jpg`](evidence/motion-pointer.jpg). Method chapter beats: [`evidence/motion-chapter.jpg`](evidence/motion-chapter.jpg).
+- **The reference remains, in rendered pixels**: two frames of the live hero 12 s apart, compared pixel by pixel. Within 85 % of the reference radius around the full stop, **0.00 %** of pixels changed; out to 95 %, 0.51 % changed, all within 8 px of the ring and by at most 12/255 (anti-aliasing from the moving lines just outside it). Beyond the transition, 12.3 % of the world changed ([`evidence/motion-time.jpg`](evidence/motion-time.jpg), the black disc in the difference map). Pointer response: [`evidence/motion-pointer.jpg`](evidence/motion-pointer.jpg). Method chapter beats: [`evidence/motion-chapter.jpg`](evidence/motion-chapter.jpg).
 
-- **axe-core 4.10 (WCAG 2.0/2.1/2.2 A/AA + best practice)**: no violations on 17 pages at 1440 and 390 px (34 renders) in one run on the final branch: home, work, local intelligence, HexWire, Noema, Pawl, Autogive, Kubrick, SUAS, about, contact, philosophy, collaborators, privacy, terms, media/HexWire, 404.
+- **axe-core 4.10 (WCAG 2.0/2.1/2.2 A/AA + best practice)**: no violations on 17 pages at 1440 and 390 px (34 renders) in one run on the final branch (a later run flagged one transient contrast violation that did not recur in 16 repeat runs across the same pages): home, work, local intelligence, HexWire, Noema, Pawl, Autogive, Kubrick, SUAS, about, contact, philosophy, collaborators, privacy, terms, media/HexWire, 404.
 - **Layout sweep**: 33 pages × 320, 390, 834, 1440, 2560 px = 165 renders; no horizontal overflow, no unexpected console errors; network hosts: the site and the local Ask probe only.
 - **Motion**: the field animates; *Pause motion* stops it (pixel-identical frames 1.5 s after pressing); the choice persists across reloads; resuming restarts it; no page errors. Reduced motion and no-JS render the designed static compositions (`fallback/` screenshots).
 - **Walkthrough**: all five scenarios run; approval gates the flow; the safety-check failure flags *STOPPED · NOTHING SENT* on the guard and severs the outbound link ([evidence](evidence/)); zero network requests during the walkthrough.
