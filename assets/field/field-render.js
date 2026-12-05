@@ -87,7 +87,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
   const FPS_IDLE = [0, 24, 30, 30][tier] || 30;
   const FPS_ACTIVE = [0, 30, 60, 60][tier] || 60;
   const S = { visible: false, hidden: false, still: false, push: { x: 0, y: 0, s: 0, tx: 0, ty: 0, ts: 0, at: -1e9 } };
-  let id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0;
+  let id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0, ticks = 0;
 
   const frame = (now) => {
     id = 0;
@@ -107,6 +107,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     dirty = false;
     if (!shown) { shown = true; emit('shown'); }
+    if (ticks++ % 20 === 0) emit('time', { t: worldT + scrollT, still: S.still });
     frames++;
     if (dt > interval * 1.6) slow++;
     if (frames === 45) { if (slow > 20) emit('slow'); frames = 0; slow = 0; }

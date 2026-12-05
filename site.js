@@ -125,7 +125,7 @@
         fieldModule = fieldModule || import(new URL('assets/field/field-gl.js', self.src).href);
         fieldModule.then((m) => {
           const c = m.mountField(entry.target, { tier: motion.tier, still: motion.still, origin: originOf(entry.target), at: atOf(entry.target), unit: unitOf(entry.target) });
-          if (c) live.push(c);
+          if (c) { live.push(c); (window.zsFields = window.zsFields || new Map()).set(entry.target, c); entry.target.dispatchEvent(new CustomEvent('zs:field-ready')); }
         }).catch(() => { /* static frame stays */ });
       });
     }, { rootMargin: '200px' });

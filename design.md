@@ -78,6 +78,9 @@ Inventory:
 - **Load** (narrative): kicker, title lines, lede, doors rise 14 px in a 90 ms stagger; the instrument settles from 96.5 %.
 - **Scroll-linked** (narrative, ≥ 40 rem, no-preference, `@supports (animation-timeline: view())`): “The world moves.” drifts 26 % while “The reference remains.” holds still; the orbital map turns ±24° as it crosses the viewport (all rings rigidly); the principles mark turns.
 - **Reveal once** (narrative/expressive): the method glyph's passage; the enclosure's frame corners close in; the principles band clears around its mark.
+- **Drift** (ambient, expressive): on the home hero the portfolio's glyphs (group-coloured) ride the field's contour lines on the renderer's own world clock (`assets/field/drift.js`), keeping out of the reference zone, the text and the wordmark; 10 glyphs on tier 3, 7 on tier 2, 5 on phones; none on tier 0–1 or when paused.
+- **Hero numbers** (narrative, once): products, live now, agent skills and client builds count up from 0 in 900 ms when first seen; the HTML holds the final numbers and `npm test` keeps them equal to the map's own entries.
+- **Map readout** (ambient): walks the portfolio every 4.2 s while the map is on screen and motion is on, without announcing itself; the first point, focus or touch on the map stops it for good.
 - **Method chapter** (narrative, ≥ 60 rem wide and ≥ 44 rem tall, motion on): the section pins for three beats of the visitor's own scrolling (260 svh track, no hijack); its field's world amplitude follows calm 0.55 → turbulent 1.9 → settled 0.3 and its time advances 6 units; the active line lights; the reference around the method glyph never moves. Pausing keeps the layout and stills the field.
 - **Field** (ambient + interaction): world time advances at `speed` (studio 0.018/s); scrolling out of a field moves its world on (2.4 world-time units across the hero; never the origin; off when paused); the pointer push (a well of radius ~1 unit) eases in over ~200 ms and settles in ~1 s, with a soft lens that brightens the contours it bends — both weighted to zero inside the reference; static frame → live cross-fade `--dur-reveal`.
 - **State** (functional): N10 nav morph (520 ms); map readout crossfade; walkthrough packet travel (`360 ms + path length`, ease-out cubic).
@@ -87,6 +90,10 @@ Inventory:
 **Pause control and reduced motion.** `site.js` keeps one preference: it follows `prefers-reduced-motion` until the visitor presses *Pause motion* (hero and every footer), then remembers their choice on this device (`localStorage` `zs-motion`). Paused or reduced, ambient and expressive motion stop and the designed static composition shows: the static field frames, the flat marks, the principles mark at rest. Reduced motion also turns narrative motion into ≤ 150 ms fades. Nothing flashes; nothing loops faster than 3 per second.
 
 **Quality tiers** (`html[data-tier]`, from `site.js`): 0 — Save-Data or 2G: static frames only, no 3D. 1 — under 4 cores or 4 GB: field at half resolution, 24 fps idle, no 3D. 2 — standard: ¾ resolution, DPR ≤ 1.5, 30 fps idle / 60 fps while the pointer moves; 3D on fine pointers after idle, on touch only when the visitor reaches for the mark. 3 — 8+ cores, 8+ GB, fine pointer: full resolution, DPR ≤ 2. Pausing snaps a 3D assembly in progress to its end; pointer tilt (functional) still eases back within about a second. Any tier steps its resolution down (to 0.4) if frames keep arriving late. Software GL (SwiftShader, llvmpipe) keeps the static frame.
+
+## Dynamism benchmark
+
+The owner named OpenRouter's site (2026-12-04) as the benchmark for how alive the experience should feel: a hero that never stops, live-feeling numbers, and a small working interface in every section. Zero State's answer uses only true material: the field and the drifting portfolio glyphs, numbers counted from the portfolio itself, the self-walking map readout, the method chapter, and the Local intelligence walkthrough. Nothing is a fabricated metric.
 
 ## Rendering architecture
 

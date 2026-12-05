@@ -653,6 +653,17 @@ for (const file of [...new Set([...htmlFiles, ...manifestPages])]) {
 if (!/class="hero-grid field" data-field="reference" data-field-origin="\.hero__ref"/.test(index) || !/<span class="hero__ref" aria-hidden="true">/.test(index)) {
   fail('index.html', 'the hero must carry the reference field, pinned to the headline\'s full stop');
 }
+// Hero numbers must equal the map's own entries (they are evidence, not marketing).
+{
+  const groupCount = (g) => ((index.match(new RegExp(`<div class="map__group map__group--${g}">[\\s\\S]*?</ul></div>`)) || [''])[0].match(/<li class="node"/g) || []).length;
+  const mapBlock = (index.match(/<div class="map" data-map>[\s\S]*?<\/section>/) || [''])[0];
+  const want = { products: groupCount('products'), live: (mapBlock.match(/class="live-tag"/g) || []).length, skills: groupCount('skills'), clients: groupCount('clients') };
+  for (const [k, n] of Object.entries(want)) {
+    const shown = (index.match(new RegExp(`<dd data-count="${k}">(\\d+)</dd>`)) || [])[1];
+    if (shown === undefined) fail('index.html', `hero number "${k}" is missing`);
+    else if (Number(shown) !== n) fail('index.html', `hero number "${k}" says ${shown} but the map lists ${n}`);
+  }
+}
 if (!/<button class="motion-toggle"[^>]*data-motion-toggle[^>]*aria-pressed=/.test(index)) fail('index.html', 'the hero needs its pause control beside the field (WCAG 2.2.2)');
 if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-motion: reduce/.test(siteJs) || !/foot__meta/.test(siteJs)) {
   fail('site.js', 'the motion preference must follow the OS, remember the visitor\'s choice, and add the pause control to every footer');

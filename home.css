@@ -58,6 +58,7 @@
   width: min(58%, 16rem);
   margin-block: var(--space-lg) var(--space-xs);
 }
+.stage { z-index: 0; }
 .stage picture { position: relative; z-index: 1; }
 .aperture-mark { width: 100%; height: auto; }
 .hero__copy { display: grid; gap: var(--space-lg); min-width: 0; }
@@ -653,3 +654,17 @@
 .has-3d .svg-3d:active { cursor: grabbing; }
 .mark-3d { position: absolute; z-index: 1; pointer-events: none; }
 
+
+/* ---------- drift: the portfolio's glyphs riding the hero field (assets/field/drift.js) ---------- */
+.drift { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out); }
+.drift.is-on { opacity: 1; }
+.drift__node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--color-paper); box-shadow: 0 0 0 1px color-mix(in oklch, var(--g) 55%, transparent); color: var(--g); will-change: transform; transition: opacity 600ms var(--ease-out); }
+.drift__node .glyph { width: 22px; height: 22px; }
+
+/* ---------- hero numbers: counted from the map's own entries (home.js; npm test keeps them in sync) ---------- */
+.hero__stats { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xl); margin: 0; }
+.hero__stats div { display: flex; align-items: baseline; gap: var(--space-xs); }
+.hero__stats dt { order: 2; color: var(--color-muted); font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.hero__stats dd { order: 1; margin: 0; color: var(--color-ink); font: 200 var(--text-xl)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero__stats div:nth-child(2) dd { color: var(--color-live); }
+@media (max-width: 39.99rem) { .hero__stats { order: -1; width: 100%; gap: var(--space-xs) var(--space-lg); } }

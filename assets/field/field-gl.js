@@ -10,6 +10,7 @@
 // resolution and frame rate follow the device tier and step down if frames run late; software GPUs
 // keep the static frame. Everything is released on destroy.
 import { createFieldRenderer } from './field-render.js';
+import { preset } from './field-core.js';
 
 const canWorker = () => typeof Worker === 'function' && typeof OffscreenCanvas === 'function' && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
 
@@ -27,8 +28,12 @@ export function mountField(host, opts = {}) {
   canvas.setAttribute('aria-hidden', 'true');
   host.append(canvas);
 
-  const onEvent = (type) => {
+  // the world clock, shared so the page can move things with the field (drift.js)
+  const p = preset(key);
+  let clock = { t: 0, at: performance.now(), still: !!opts.still };
+  const onEvent = (type, data) => {
     if (destroyed) return;
+    if (type === 'time') { clock = { t: data.t, at: performance.now(), still: data.still }; return; }
     if (type === 'shown') host.classList.add('field--live');
     else if (type === 'slow' && scale > 0.4) { scale = Math.max(0.4, scale * 0.75); send({ geom: measure() }); }
     else if (type === 'unsupported') destroy();
@@ -41,7 +46,7 @@ export function mountField(host, opts = {}) {
     try {
       worker = new Worker(new URL('./field-worker.js', import.meta.url), { type: 'module' });
       const off = canvas.transferControlToOffscreen();
-      worker.onmessage = (e) => onEvent(e.data.type);
+      worker.onmessage = (e) => onEvent(e.data.type, e.data.data);
       worker.onerror = () => destroy();
       send = (patch) => worker.postMessage({ type: 'set', patch });
       stop = () => { worker.postMessage({ type: 'destroy' }); };
@@ -117,6 +122,8 @@ export function mountField(host, opts = {}) {
 
   return {
     setStill(v) { still = !!v; send({ still }); },
+    worldTime() { return clock.still || still ? clock.t : clock.t + (performance.now() - clock.at) / 1000 * p.speed * 60; },
+    get preset() { return p; },
     destroy,
     get tier() { return tier; },
     get scale() { return scale; }

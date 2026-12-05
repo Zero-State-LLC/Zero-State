@@ -13,7 +13,14 @@ We build thoughtful, adaptable software by returning to first principles—then 
 - For business Local intelligence, deployed on your hardware. → (https://zer0state.com/local-intelligence.html)
 - For players and partners Products, games, and agent skills in motion. →
 zer0state@zer0state.com (mailto:zer0state@zer0state.com)
-Software for a world that keeps changing
+Products
+12
+Live now
+5
+Agent skills
+5
+Client builds
+2
 Pause motion
 
 ### Zero is not emptiness. It is clarity before commitment.

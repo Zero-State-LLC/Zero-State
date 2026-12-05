@@ -59,6 +59,56 @@
     near.observe(principles);
   }
 
+  // Drift (expressive, ambient): the portfolio's glyphs ride the hero field's contours once it is live.
+  const heroField = document.querySelector('.hero-grid.field');
+  const startHeroDrift = () => {
+    const ctl = window.zsFields && window.zsFields.get(heroField);
+    const hero = heroField?.closest('.hero');
+    if (!ctl || !hero || motion.tier < 2) return;
+    const pick = ['hexwire', 'noema', 'jchain', 'pawl', 'autogive', 'patchhive', 'kubrick', 'blackdog', 'suas', 'psyfi'];
+    const entries = pick.map((k) => {
+      const node = document.querySelector(`.map .node[data-key="${k}"]`);
+      const group = node?.closest('.map__group')?.className.match(/map__group--([a-z]+)/)?.[1];
+      return node ? [k, group] : null;
+    }).filter(Boolean);
+    const count = matchMedia('(max-width: 39.99rem)').matches ? 5 : motion.tier >= 3 ? 10 : 7;
+    import('./assets/field/drift.js').then((m) => m.startDrift({
+      hero, host: heroField, ctl, avoid: [...hero.querySelectorAll('.hero__kicker, .hero__title, .hero__lede, .doors, .hero__foot'), ...[...hero.querySelectorAll('.stage picture')].map((el) => ({ el, top: 0.78, bottom: 1 }))], entries, glyphs: 'assets/glyphs.svg', count
+    })).catch(() => {});
+  };
+  if (heroField) {
+    if (window.zsFields && window.zsFields.get(heroField)) startHeroDrift();
+    else heroField.addEventListener('zs:field-ready', startHeroDrift, { once: true });
+  }
+
+  // Hero numbers count up from the map's own entries (narrative, once). The HTML already holds the final
+  // numbers, so without JS, paused or reduced, they simply read as written.
+  const stats = document.querySelector('[data-stats]');
+  if (stats) {
+    const count = {
+      products: document.querySelectorAll('.map__group--products .node').length,
+      live: document.querySelectorAll('.map .node .live-tag').length,
+      skills: document.querySelectorAll('.map__group--skills .node').length,
+      clients: document.querySelectorAll('.map__group--clients .node').length
+    };
+    const cells = [...stats.querySelectorAll('[data-count]')];
+    cells.forEach((dd) => { const n = count[dd.dataset.count]; if (n) dd.textContent = String(n); });
+    if (!(window.zsMotion && window.zsMotion.still) && 'IntersectionObserver' in window) {
+      const run = () => {
+        const t0 = performance.now(), D = 900;
+        cells.forEach((dd) => { dd.dataset.final = dd.textContent; dd.textContent = '0'; });
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+          cells.forEach((dd) => { dd.textContent = String(Math.round(Number(dd.dataset.final) * e)); });
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); run(); } });
+      seen.observe(stats);
+    }
+  }
+
   // The method as a chapter: three beats over a pinned stage (design.md § Motion system, narrative).
   // Wide and tall enough, with motion on at load or resumed later. Pausing keeps the layout (no jump) and
   // stills the field; the beats still follow the visitor's own scrolling.
@@ -194,11 +244,28 @@
     node.addEventListener('pointerenter', () => show(node));
     node.addEventListener('focusin', () => show(node));
   });
-  // The readout is never an empty box: it opens on the first product, without announcing it.
+  // The readout is never an empty box: it opens on the first product, without announcing it, then walks
+  // the portfolio on its own (every 4.2 s, only while the map is on screen and motion is on) until the
+  // visitor points at, focuses or touches the map; from then on it follows them only.
   const first = map.querySelector('.map__group--products .node');
-  if (first) {
-    readout.removeAttribute('aria-live');
-    show(first);
-    setTimeout(() => readout.setAttribute('aria-live', 'polite'), 0);
-  }
+  const nodes = [...map.querySelectorAll('.node')];
+  let touched = false, onScreen = false, timer = 0;
+  const quiet = (fn) => { readout.removeAttribute('aria-live'); fn(); setTimeout(() => readout.setAttribute('aria-live', 'polite'), 0); };
+  if (first) quiet(() => show(first));
+  const cycle = () => {
+    clearTimeout(timer);
+    if (touched || !onScreen || (window.zsMotion && window.zsMotion.still) || document.hidden) return;
+    timer = setTimeout(() => {
+      const i = nodes.indexOf(active);
+      quiet(() => show(nodes[(i + 1) % nodes.length]));
+      cycle();
+    }, 4200);
+  };
+  const stop = () => { touched = true; clearTimeout(timer); };
+  map.addEventListener('pointerdown', stop);
+  map.addEventListener('pointerenter', stop);
+  map.addEventListener('focusin', stop);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; cycle(); }, { threshold: 0.35 }).observe(map);
+  document.addEventListener('visibilitychange', cycle);
+  document.addEventListener('zs:motion', cycle);
 })();
