@@ -22,7 +22,7 @@ Research for the owner's open decisions, with what was measured on https://zer0s
 
 **Recommendation.** If GA4 isn't used for decisions today, take **C**: it removes the slowest third-party script and the consent question in one step, and Cloudflare Web Analytics keeps counting visits. If GA4 is used, keep **A** (B trades accuracy for a lab score) and decide **E** with counsel for EU/UK visitors. **What it takes:** for C, remove the GA4 block from `site.js` and update `privacy.html` §2.3 and §12 (an agent can prepare the PR; the privacy wording is the owner's).
 
-**Decision (2026-12-05).** The owner chose **C**: drop GA4, keep Cloudflare Web Analytics. Done in branch `chore/drop-ga4`; the privacy wording is the owner's to approve in that PR.
+**Decision (2026-12-05).** The owner chose **C**: drop GA4, keep Cloudflare Web Analytics. Done in #107; the privacy wording is the owner's to approve there.
 
 ## 2. Cloudflare's 4-hour browser cache on scripts and styles
 
