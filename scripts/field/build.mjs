@@ -10,7 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { preset, fieldValue, inLane, SIGNATURES } from '../../assets/field/field-core.js';
+import { preset, fieldValue, inLane } from '../../assets/field/field-core.js';
+import { SIGNATURES } from '../../assets/field/field-signatures.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const outDir = path.join(root, 'assets/field');

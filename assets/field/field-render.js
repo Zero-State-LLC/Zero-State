@@ -16,6 +16,7 @@ uniform vec2 uOrigin;   // origin, device px from top-left
 uniform float uUnit;    // device px per field unit
 uniform float uTime;
 uniform vec3 uPush;     // pointer disturbance (x, y in field units, strength)
+uniform vec4 uWave;     // a struck ripple: origin (field units), age (s), on
 uniform int uMode;
 uniform float uSeed, uFreq, uWarp, uAmp, uR0, uR1, uRadial, uSplit, uDensity, uLane, uIndex;
 uniform vec3 uInk, uAccent;
@@ -30,17 +31,20 @@ float iso(float v, float width) {
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 xy = (px - uOrigin) / uUnit;
-  float v = fieldValue(xy, uTime) * uDensity;
+  float r = length(xy);
+  // a struck ripple runs out through the world and dies away within ~4 s; the reference never feels it
+  float wd = length(xy - uWave.xy) - 1.5 * uWave.z;
+  float wv = uWave.w * exp(-wd * wd * 1.2 - uWave.z * 0.55) * smoothstep(uR0, uR1, r);
+  float v = (fieldValue(xy, uTime) + wv * sin(wd * 5.0) * 0.3) * uDensity;
   float minor = iso(v, 0.3) * 0.15;
   float major = iso(v / uIndex, 0.45) * 0.32;
-  float r = length(xy);
   float lane = (abs((xy.x + xy.y) * 0.70710678) < uLane && r < uR0 * 1.35) ? 0.0 : 1.0;
   float ringW = fwidth(r * uUnit);
   float ring = (1.0 - smoothstep(0.6 * ringW, 1.6 * ringW, abs(r - uR0) * uUnit)) * 0.62;
   // a soft lens under the pointer brightens the world it bends; it never reaches the reference
   vec2 dp = xy - uPush.xy;
   float lens = exp(-dot(dp, dp) / 0.5) * clamp(uPush.z, 0.0, 1.0) * smoothstep(uR0, uR1, r);
-  float a = max(minor, major) * lane * (1.0 + 1.6 * lens);
+  float a = max(max(minor, major) * lane * (1.0 + 1.6 * lens + 2.4 * wv), exp(-wd * wd * 120.0) * wv * 0.34);
   float ra = ring * lane;
   vec3 col = mix(uInk, uAccent, ra > a ? 1.0 : 0.0);
   float alpha = max(a, ra) * uAlpha;
@@ -75,7 +79,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
   const U = {};
-  for (const n of ['uRes', 'uOrigin', 'uUnit', 'uTime', 'uPush', 'uMode', 'uSeed', 'uFreq', 'uWarp', 'uAmp', 'uR0', 'uR1', 'uRadial', 'uSplit', 'uDensity', 'uLane', 'uIndex', 'uInk', 'uAccent', 'uAlpha']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['uRes', 'uOrigin', 'uUnit', 'uTime', 'uPush', 'uWave', 'uMode', 'uSeed', 'uFreq', 'uWarp', 'uAmp', 'uR0', 'uR1', 'uRadial', 'uSplit', 'uDensity', 'uLane', 'uIndex', 'uInk', 'uAccent', 'uAlpha']) U[n] = gl.getUniformLocation(prog, n);
   gl.uniform1i(U.uMode, p.modeId);
   gl.uniform1f(U.uSeed, p.seed); gl.uniform1f(U.uFreq, p.freq); gl.uniform1f(U.uWarp, p.warp); gl.uniform1f(U.uAmp, p.amp);
   gl.uniform1f(U.uR0, p.R0); gl.uniform1f(U.uR1, p.R1); gl.uniform1f(U.uRadial, p.radial); gl.uniform1f(U.uSplit, p.split);
@@ -86,14 +90,14 @@ export function createFieldRenderer(canvas, key, tier, emit) {
 
   const FPS_IDLE = [0, 24, 30, 30][tier] || 30;
   const FPS_ACTIVE = [0, 30, 60, 60][tier] || 60;
-  const S = { visible: false, hidden: false, still: false, push: { x: 0, y: 0, s: 0, tx: 0, ty: 0, ts: 0, at: -1e9 } };
+  const S = { visible: false, hidden: false, still: false, push: { x: 0, y: 0, s: 0, tx: 0, ty: 0, ts: 0, at: -1e9 }, wave: { x: 0, y: 0, at: -1e9 } };
   let base = 1, zoom = 1, id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0, ticks = 0;
 
   const frame = (now) => {
     id = 0;
     if (destroyed) return;
     const push = S.push;
-    const active = now - push.at < 1500;
+    const age = (now - S.wave.at) / 1000, active = now - push.at < 1500 || age < 4;
     const interval = 1000 / (active ? FPS_ACTIVE : FPS_IDLE);
     const dt = last ? now - last : interval;
     if (dt < interval - 2 && !dirty) { schedule(); return; }
@@ -103,6 +107,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
     push.x += (push.tx - push.x) * 0.12; push.y += (push.ty - push.y) * 0.12; push.s += (push.ts - push.s) * 0.06;
     gl.uniform1f(U.uTime, worldT + scrollT);
     gl.uniform3f(U.uPush, push.x, push.y, push.s);
+    gl.uniform4f(U.uWave, S.wave.x, S.wave.y, age, age < 4 ? 1 : 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     dirty = false;
@@ -139,6 +144,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
       if ('amp' in patch && !S.still) { gl.uniform1f(U.uAmp, p.amp * patch.amp); dirty = true; }
       if ('zoom' in patch && !S.still) { zoom = patch.zoom; gl.uniform1f(U.uUnit, base * zoom); dirty = true; } // a page-driven zoom about the origin
       if (patch.push && !S.still) { Object.assign(S.push, patch.push); S.push.at = performance.now(); }
+      if (patch.wave && !S.still) { S.wave = { ...patch.wave, at: performance.now() }; dirty = true; }
       wake();
     },
     destroy() {

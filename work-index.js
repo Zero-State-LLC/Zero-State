@@ -103,10 +103,11 @@
   window.addEventListener('hashchange', fromHash);
   document.querySelectorAll('.cat__jump a').forEach((a) => a.addEventListener('click', () => setView('catalogue')));
 
-  // One live field at a time, on the tile under the pointer or in focus.
+  // One live field at a time: on the tile under the pointer or in focus, or, while nobody does either, on
+  // each visible tile in turn (the spotlight).
   const motion = window.zsMotion || { tier: 2, still: false };
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!fine || motion.tier < 2 || !('WebGL2RenderingContext' in window)) return;
+  if (motion.tier < 2 || !('WebGL2RenderingContext' in window)) return;
   let mod = null, current = null, ctl = null;
   const pending = new Map(); // host -> teardown still waiting out the cross-fade
   const finish = (field) => { const p = pending.get(field); if (p) { clearTimeout(p.timer); pending.delete(field); p.c?.destroy(); } };
@@ -118,7 +119,7 @@
     const field = tile.querySelector('.idx__field');
     // back on a tile within the cross-fade: end the old renderer now, so its late destroy() cannot hide the new one
     finish(field);
-    mod = mod || import(new URL('assets/field/field-gl.js', base).href);
+    mod = mod || Promise.all([import(new URL('assets/field/field-gl.js', base).href), import(new URL('assets/field/field-signatures.js', base).href)]).then(([m]) => m);
     mod.then((m) => {
       if (current !== tile) return;
       ctl = m.mountField(field, { tier: motion.tier, origin: tile.querySelector('.idx__glyph'), unit: (or, hr) => hr.width * 0.12 });
@@ -132,9 +133,34 @@
     finish(field);
     pending.set(field, { c, timer: setTimeout(() => finish(field), 400) });
   };
-  groupsOut.addEventListener('pointerover', (e) => { const t = e.target.closest('.idx__tile'); if (t) wake(t); });
-  groupsOut.addEventListener('pointerleave', sleep);
-  groupsOut.addEventListener('focusin', (e) => { const t = e.target.closest('.idx__tile'); if (t) wake(t); });
-  groupsOut.addEventListener('focusout', (e) => { if (!groupsOut.contains(e.relatedTarget)) sleep(); });
-  document.addEventListener('zs:motion', (e) => { if (e.detail.still) sleep(); });
+  // The spotlight: every 4.2 s the next tile that is at least 60 % on screen takes the live field, with a
+  // clock along its top edge (pages.css). Pointing at or focusing a tile ends it for good: from then on the
+  // field follows the visitor only. Paused motion, a hidden tab or the plain catalogue stop it.
+  const tiles = [...groupsOut.querySelectorAll('.idx__tile')];
+  const seen = new Set();
+  let auto = true, timer = 0;
+  const spot = (t) => tiles.forEach((x) => x.classList.toggle('is-spot', x === t));
+  const step = () => {
+    clearTimeout(timer);
+    const list = tiles.filter((t) => seen.has(t));
+    if (!auto || motion.still || document.hidden || !list.length) { if (auto) { spot(null); sleep(); } return; }
+    const next = list.find((t) => tiles.indexOf(t) > tiles.indexOf(current)) || list[0];
+    wake(next);
+    spot(null); void next.offsetWidth; spot(next); // restarts the clock
+    timer = setTimeout(step, 4200);
+  };
+  const vis = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.intersectionRatio >= 0.6 ? seen.add(e.target) : seen.delete(e.target)));
+    if (auto && (!current || !seen.has(current))) step();
+  }, { threshold: 0.6 });
+  tiles.forEach((t) => vis.observe(t));
+  const take = () => { if (auto) { auto = false; clearTimeout(timer); spot(null); } };
+  if (fine) {
+    groupsOut.addEventListener('pointerover', (e) => { const t = e.target.closest('.idx__tile'); if (t) { take(); wake(t); } });
+    groupsOut.addEventListener('pointerleave', () => { if (!auto) sleep(); });
+  }
+  groupsOut.addEventListener('focusin', (e) => { const t = e.target.closest('.idx__tile'); if (t) { take(); wake(t); } });
+  groupsOut.addEventListener('focusout', (e) => { if (!auto && !groupsOut.contains(e.relatedTarget)) sleep(); });
+  document.addEventListener('zs:motion', (e) => { if (e.detail.still) sleep(); step(); });
+  document.addEventListener('visibilitychange', step);
 })();

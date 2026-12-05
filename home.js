@@ -56,6 +56,8 @@
     })).catch(() => {});
   };
   if (heroField) {
+    // strike the world: a tap or click on the hero (not a link or button) sends a ripple out from that point
+    heroField.closest('.hero').addEventListener('pointerdown', (e) => { if (!e.target.closest('a, button')) window.zsFields?.get(heroField)?.strike(e.clientX, e.clientY); });
     if (window.zsFields && window.zsFields.get(heroField)) startHeroDrift();
     else heroField.addEventListener('zs:field-ready', startHeroDrift, { once: true });
   }

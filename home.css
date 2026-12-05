@@ -47,6 +47,9 @@
 }
 @media (min-width: 60rem) { .hero-grid.field { --fx: 51cqw; --fy: 33cqh; --fu: 9.4rem; } }
 .hero-grid.field { opacity: 0.8; }
+/* the open field can be struck (home.js): a crosshair where a tap or click sends a ripple */
+html[data-motion="on"] .hero { cursor: crosshair; }
+html[data-motion="on"] .hero :is(.hero__copy, .stage, .hero__foot) { cursor: auto; }
 /* a paper halo round the headline's letters: contour lines pass behind the words, never through them */
 .hero__title { text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
 /* a soft veil of paper under the lede and the doors: the world passes behind the reading, quietly */
@@ -542,6 +545,24 @@
   .local__steps li { padding-top: var(--space-lg); }
   .step__n { position: absolute; left: 0; top: -1.6rem; padding-inline-end: var(--space-xs); background: var(--color-paper); }
 }
+/* the steps draw themselves: as the row scrolls in, the rule runs left to right and each number lights
+   (muted to ember) as the line reaches it. Colour only, never the text's opacity, so contrast holds at every
+   scroll position. Scroll-driven CSS; off under reduced motion and when paused. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="still"]) .local__steps { view-timeline-name: --steps; animation: steps-rule linear both; animation-timeline: --steps; animation-range: cover 8% cover 42%; }
+    html:not([data-motion="still"]) .local__steps .step__n { animation: linear both; animation-timeline: --steps; animation-range: cover 8% cover 42%; }
+    html:not([data-motion="still"]) .local__steps li:nth-child(1) .step__n { animation-name: step-lit-1; }
+    html:not([data-motion="still"]) .local__steps li:nth-child(2) .step__n { animation-name: step-lit-2; }
+    html:not([data-motion="still"]) .local__steps li:nth-child(3) .step__n { animation-name: step-lit-3; }
+    html:not([data-motion="still"]) .local__steps li:nth-child(4) .step__n { animation-name: step-lit-4; }
+  }
+}
+@keyframes steps-rule { from { background-size: 0% 1px; } to { background-size: 100% 1px; } }
+@keyframes step-lit-1 { 0%, 2% { color: var(--color-muted); } 6%, 100% { color: var(--color-accent); } }
+@keyframes step-lit-2 { 0%, 26% { color: var(--color-muted); } 30%, 100% { color: var(--color-accent); } }
+@keyframes step-lit-3 { 0%, 52% { color: var(--color-muted); } 56%, 100% { color: var(--color-accent); } }
+@keyframes step-lit-4 { 0%, 78% { color: var(--color-muted); } 82%, 100% { color: var(--color-accent); } }
 
 /* ---------- programs · T2 logo wall ---------- */
 .programs { padding: var(--space-2xl) var(--page-pad) var(--space-3xl); }

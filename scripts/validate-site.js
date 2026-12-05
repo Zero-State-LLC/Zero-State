@@ -698,7 +698,7 @@ for (const f of fs.readdirSync(path.join(root, 'assets/field')).filter((n) => n.
   if (kb > budget) fail(`assets/field/${f}`, `static frame is ${kb.toFixed(1)} KB; budget is ${budget} KB`);
 }
 // The field and the walkthrough make no network request and name no third party.
-for (const f of ['assets/field/field-core.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'local-walk.js', 'work-index.js']) {
+for (const f of ['assets/field/field-core.js', 'assets/field/field-signatures.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'local-walk.js', 'work-index.js']) {
   if (!exists(f)) { fail(f, 'missing'); continue; }
   const js = fs.readFileSync(path.join(root, f), 'utf8');
   if (/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(js)) fail(f, 'must make no network request');

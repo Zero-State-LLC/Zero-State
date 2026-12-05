@@ -4,6 +4,14 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Dynamism without live data (2026-12-05, stacked on the reference field)
+
+- **Strike the world.** A tap or click on the home hero sends a ripple through the field; the reference never feels it.
+- **Steps draw.** The Local intelligence steps draw their rule and light their numbers as they scroll in.
+- **Work spotlight.** While nobody points at a tile, the visible tiles take the live field in turn, with a clock; on phones too.
+- **Performance.** The per-entry signatures load only where they are drawn, never on the home (1.2 KB less JS there).
+- **Analytics timing.** Google Analytics 4 (production host only, as before) now loads its 180 KB tag after the page has loaded and the browser is idle, instead of during the first render.
+
 ### The reference field (2026-12-04, proposed: needs brand review)
 
 - **Identity.** A generative field built from “The world moves. The reference remains.”: contour lines around a fixed origin, split on the mark's 45° axis; the pointer bends the world, never the origin. One deterministic module (`assets/field/field-core.js`) drives a WebGL2 renderer (in a Worker on an OffscreenCanvas) and the static SVG frames shown with no JS, no WebGL, or motion paused.

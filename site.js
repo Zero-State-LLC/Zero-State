@@ -12,9 +12,8 @@
     document.body.appendChild(ask);
   }
 
-  // Cloudflare Web Analytics: cookieless, aggregate visits only (privacy.html §2.3). Paste the site token from
-  // the Cloudflare dashboard (Web Analytics → zer0state.com). While it is empty, nothing loads. Counts the
-  // production host only, never a local preview.
+  // Cloudflare Web Analytics (privacy.html §2.3), production host only: paste the site token from the Cloudflare
+  // dashboard; while it is empty nothing loads (Cloudflare may still inject its beacon at the edge).
   const CF_WEB_ANALYTICS_TOKEN = '';
   if (CF_WEB_ANALYTICS_TOKEN && location.hostname === 'zer0state.com') {
     const beacon = document.createElement('script');
@@ -24,18 +23,20 @@
     document.body.appendChild(beacon);
   }
 
-  // Google Analytics 4 (privacy.html §2.3): first-party loader, production host only.
-  // Not loaded on localhost or github.io. The gtag URL stays out of HTML.
+  // Google Analytics 4 (privacy.html §2.3), production host only; the gtag URL stays out of HTML. Calls queue
+  // at once; the 180 KB tag loads after the page has loaded and the browser is idle, never against the first view.
   const GA_MEASUREMENT_ID = 'G-VLZZK7RHW2';
   if (location.hostname === 'zer0state.com') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-    document.head.appendChild(loader);
-    window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID);
+    gtag('js', new Date());
+    gtag('config', GA_MEASUREMENT_ID);
+    addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+      document.head.append(s);
+    }, { timeout: 4000 }), { once: true });
   }
 
   // Motion — one preference for every ambient and expressive motion on the site (design.md § Motion system).
@@ -125,7 +126,9 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         io.unobserve(entry.target);
-        fieldModule = fieldModule || import(new URL('assets/field/field-gl.js', self.src).href);
+        // pages with a per-entry field (dossiers, the field index) also load the signatures; the home never does
+        fieldModule = fieldModule || Promise.all([import(new URL('assets/field/field-gl.js', self.src).href),
+          fields.some((f) => !/^(studio|reference)$/.test(f.dataset.field)) && import(new URL('assets/field/field-signatures.js', self.src).href)]).then(([m]) => m);
         fieldModule.then((m) => {
           const c = m.mountField(entry.target, { tier: motion.tier, still: motion.still, origin: originOf(entry.target), at: atOf(entry.target), unit: unitOf(entry.target) });
           if (c) { live.push(c); (window.zsFields = window.zsFields || new Map()).set(entry.target, c); entry.target.dispatchEvent(new CustomEvent('zs:field-ready')); }

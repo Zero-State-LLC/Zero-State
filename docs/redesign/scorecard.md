@@ -45,7 +45,7 @@ Lighthouse 12.3.0, mobile profile (Moto G Power emulation, simulated slow 4G, 4�
 |---|---|---|---|---|---|---|
 | Home (mobile) | 47 → **99** (median of 3: 99/99/99) | 96 → **100** | 5.2 s → **1.9 s** | 2,410 → **0 ms** | 0 → 0 | 595 → **≈240 KiB** |
 | Home (desktop) | 94 → **100** | 96 → **100** | 1.0 s → **0.4 s** | 180 → **10 ms** | 0 → 0 | 591 → 240 KiB |
-| Work | 97 → **98** (median of 3: 78/98/99) | 100 → 100 | 2.1 s → **1.8 s** | 100 → **130 ms** | 0 → **0** (all three runs) | 2,033 → **≈200 KiB** |
+| Work | 97 → **98** (median of 3: 78/98/99) | 100 → 100 | 2.1 s → **1.8 s** | 100 → **130 ms** | 0 → **0** (all three runs) | 2,033 → **615 KiB** (Lighthouse's full-page pass loads every tile's art; it read ≈200 KiB before tile art was added and 1,818 KiB after, until the light catalogue images of 2026-12-05) |
 | Local intelligence | 96 → **96–97** | 96 → **100** | 1.8 s → **1.7 s** | 210 → **190 ms** | 0 → 0 | 283 → 119 KiB |
 | HexWire | 95 → **97** (median) | 96 → **100** | 2.8 s → **2.4 s** | 100 → **20 ms** | 0 → 0 | 479 → 228 KiB |
 | About | — → **99** (median) | — → **100** | 1.8 s | 0 ms | 0 | 110 KiB |
