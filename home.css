@@ -35,25 +35,26 @@
   background: radial-gradient(closest-side, var(--color-glow), transparent 72%);
   pointer-events: none;
 }
-/* the reference field: origin on the mark's zero. It fades out before the copy, so the headline and
-   doors always sit on quiet paper; the world lives around and beyond the mark. */
+/* the reference field is the hero: full-bleed, its origin pinned to the headline's full stop. A soft
+   vignette and a fade into the next section, so no edge is ever a hard cut. */
 .hero-grid.field {
-  --fx: 50cqw; --fy: 11.9rem; --fu: 5.6rem;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22rem, transparent 34rem);
-  mask-image: linear-gradient(180deg, #000 0, #000 22rem, transparent 34rem);
+  --fx: 44cqw; --fy: 30rem; --fu: 5rem;
+  -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent);
+  mask-composite: intersect;
 }
-@media (min-width: 60rem) {
-  .hero-grid.field {
-    --fx: 78cqw; --fy: 41cqh; --fu: 9.7rem;
-    -webkit-mask-image: linear-gradient(90deg, transparent 22%, rgb(0 0 0 / 0.22) 44%, #000 64%);
-    mask-image: linear-gradient(90deg, transparent 22%, rgb(0 0 0 / 0.22) 44%, #000 64%);
-  }
-}
+@media (min-width: 60rem) { .hero-grid.field { --fx: 51cqw; --fy: 33cqh; --fu: 9.4rem; } }
+.hero-grid.field { opacity: 0.8; }
+/* a soft veil of paper under the lede and the doors: the world passes behind the reading, quietly */
+.hero__copy { position: relative; }
+.hero__copy::before { content: ""; position: absolute; z-index: -1; inset: 44% -4rem -1.5rem -4rem; pointer-events: none;
+  background: radial-gradient(farthest-side, rgb(18 16 14 / 0.86) 58%, transparent); }
 .stage {
   position: relative;
   order: -1;
   justify-self: center;
-  width: min(74%, 22rem);
+  width: min(58%, 16rem);
   margin-block: var(--space-lg) var(--space-xs);
 }
 .stage picture { position: relative; z-index: 1; }
@@ -74,9 +75,8 @@
 .hero__moves, .hero__remains { display: block; }
 .hero__moves-inner { display: inline-block; }
 .hero__remains { color: var(--color-ink-2); }
-.hero__remains::after {
-  /* the reference: a fixed accent tick */
-  content: "";
+.hero__ref {
+  /* the reference: the full stop the whole field is pinned to (design.md § Art direction) */
   display: inline-block;
   width: 0.14em;
   height: 0.14em;
@@ -172,7 +172,7 @@
    visitor's own (no hijack): each beat is a third of the track. Beat 1 calm, beat 2 turbulent, beat 3
    settled; the reference around the glyph never moves. Without JS, paused or narrow: the plain layout. */
 .method.is-chapter { height: 260svh; padding-block: 0; }
-.method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); }
+.method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); }
 .method.is-chapter .method__mark { position: relative; top: auto; }
 .method.is-chapter .method__field { opacity: 1; }
 .method.is-chapter .method__lines li { color: var(--color-muted); transition: color var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }

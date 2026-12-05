@@ -650,7 +650,9 @@ for (const file of [...new Set([...htmlFiles, ...manifestPages])]) {
     else if (!exists(path.normalize(path.join(path.dirname(file), img[1])))) fail(file, `static field frame is missing: ${img[1]}`);
   }
 }
-if (!/class="hero-grid field" data-field="studio"/.test(index)) fail('index.html', 'the hero must carry the studio field');
+if (!/class="hero-grid field" data-field="reference" data-field-origin="\.hero__ref"/.test(index) || !/<span class="hero__ref" aria-hidden="true">/.test(index)) {
+  fail('index.html', 'the hero must carry the reference field, pinned to the headline\'s full stop');
+}
 if (!/<button class="motion-toggle"[^>]*data-motion-toggle[^>]*aria-pressed=/.test(index)) fail('index.html', 'the hero needs its pause control beside the field (WCAG 2.2.2)');
 if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-motion: reduce/.test(siteJs) || !/foot__meta/.test(siteJs)) {
   fail('site.js', 'the motion preference must follow the OS, remember the visitor\'s choice, and add the pause control to every footer');
@@ -661,7 +663,8 @@ const homeJsBytes = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/fi
 if (homeJsBytes > 64 * 1024) fail('home', `first-party JS on the home is ${(homeJsBytes / 1024).toFixed(1)} KB; budget is 64 KB (design.md § Budgets)`);
 for (const f of fs.readdirSync(path.join(root, 'assets/field')).filter((n) => n.endsWith('.svg'))) {
   const kb = fs.statSync(path.join(root, 'assets/field', f)).size / 1024;
-  if (kb > (f === 'studio.svg' ? 80 : 40)) fail(`assets/field/${f}`, `static frame is ${kb.toFixed(1)} KB; budget is ${f === 'studio.svg' ? 80 : 40} KB`);
+  const budget = f.startsWith('sig-') ? 40 : 80; // signatures are tiles; studio and reference frames cover a hero
+  if (kb > budget) fail(`assets/field/${f}`, `static frame is ${kb.toFixed(1)} KB; budget is ${budget} KB`);
 }
 // The field and the walkthrough make no network request and name no third party.
 for (const f of ['assets/field/field-core.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'local-walk.js', 'work-index.js']) {

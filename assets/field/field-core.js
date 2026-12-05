@@ -89,13 +89,20 @@ export const SIGNATURES = {
   'sigil-forge':{ mode: 'hex', seed: 167, freq: 0.55, amp: 1.2, density: 6, warp: 0.9 }
 };
 
+// Variants of the studio field for particular compositions. `reference`: the home hero, where the origin
+// is the headline's full stop, so the reference zone is small next to the world's features.
+export const VARIANTS = {
+  reference: { R0: 0.42, R1: 1.6, radial: 0.2, density: 9 }
+};
+
 // Signatures share a smaller reference so the entry's own world fills its frame.
 const SIG_BASE = { R0: 0.6, R1: 1.5, radial: 0.04 };
 
 export function preset(key) {
-  const sig = key && key !== 'studio' ? SIGNATURES[key] : null;
-  if (key && key !== 'studio' && !sig) throw new Error(`unknown field signature: ${key}`);
-  const p = { ...STUDIO, ...(sig ? SIG_BASE : {}), ...(sig || {}), key: key || 'studio' };
+  const variant = key && VARIANTS[key];
+  const sig = key && key !== 'studio' && !variant ? SIGNATURES[key] : null;
+  if (key && key !== 'studio' && !variant && !sig) throw new Error(`unknown field signature: ${key}`);
+  const p = { ...STUDIO, ...(variant || {}), ...(sig ? SIG_BASE : {}), ...(sig || {}), key: key || 'studio' };
   p.modeId = MODES[p.mode];
   return p;
 }
@@ -179,8 +186,8 @@ function world(p, x, y, t) {
 function hexCenter(x, y) {
   // nearest centre of a pointy-top hex lattice with unit spacing
   const r3 = Math.sqrt(3);
-  const a = [Math.round(x / 2) * 2, Math.round(y / r3) * r3];
-  const b = [Math.round((x - 1) / 2) * 2 + 1, Math.round((y - r3) / r3) * r3 + r3];
+  const a = [Math.round(x / 2) * 2, Math.round(y / (2 * r3)) * 2 * r3];
+  const b = [Math.round((x - 1) / 2) * 2 + 1, Math.round((y - r3) / (2 * r3)) * 2 * r3 + r3];
   return Math.hypot(x - a[0], y - a[1]) < Math.hypot(x - b[0], y - b[1]) ? a : b;
 }
 
@@ -232,8 +239,8 @@ float fbm(vec2 q, float w, float s) {
 }
 vec2 hexCenter(vec2 p) {
   const float r3 = 1.7320508;
-  vec2 a = vec2(floor(p.x / 2.0 + 0.5) * 2.0, floor(p.y / r3 + 0.5) * r3);
-  vec2 b = vec2(floor((p.x - 1.0) / 2.0 + 0.5) * 2.0 + 1.0, floor((p.y - r3) / r3 + 0.5) * r3 + r3);
+  vec2 a = vec2(floor(p.x / 2.0 + 0.5) * 2.0, floor(p.y / (2.0 * r3) + 0.5) * 2.0 * r3);
+  vec2 b = vec2(floor((p.x - 1.0) / 2.0 + 0.5) * 2.0 + 1.0, floor((p.y - r3) / (2.0 * r3) + 0.5) * 2.0 * r3 + r3);
   return length(p - a) < length(p - b) ? a : b;
 }
 float world(vec2 xy, float t) {

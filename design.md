@@ -126,7 +126,7 @@ Inventory:
 ## Budgets
 
 - First-party JS on the home ≤ 64 KB uncompressed (enforced by `npm test`); three.js (~690 KB) never on first view.
-- Static field frames ≤ 80 KB (studio) / 40 KB (signatures) uncompressed (enforced).
+- Static field frames ≤ 80 KB (studio, reference: hero-scale) / 40 KB (signatures) uncompressed (enforced).
 - Hero mark ≤ 35 KB on phones (640 w AVIF).
 - Lab targets (Lighthouse, mobile profile: Moto G Power emulation, simulated slow 4G, 4× CPU): performance ≥ 90 and accessibility ≥ 95 on the home and representative inner pages; LCP ≤ 2.5 s; CLS ≤ 0.1; TBT ≤ 200 ms. Field targets (INP ≤ 200 ms, LCP, CLS at p75) are read from real-user data once analytics provides it; lab and field numbers are never mixed.
 

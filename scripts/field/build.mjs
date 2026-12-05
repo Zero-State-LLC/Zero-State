@@ -22,6 +22,7 @@ const ACCENT = '#e28c54';
 // Outputs. `span` is the covered area in field units (width, height), `step` the sampling grid.
 export const OUTPUTS = [
   { file: 'studio.svg', key: 'studio', span: [16, 10], step: 0.05, tol: 0.006, fade: false },
+  { file: 'reference.svg', key: 'reference', span: [16, 10], step: 0.04, tol: 0.006, fade: false },
   ...Object.keys(SIGNATURES).map((key) => ({ file: `sig-${key}.svg`, key, span: [8, 5], step: 0.05, tol: 0.012, fade: false }))
 ];
 

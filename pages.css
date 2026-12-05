@@ -39,8 +39,11 @@
 .dossier__symbol { position: relative; order: -1; justify-self: center; width: min(62vw, 18rem); aspect-ratio: 1; margin: 0; }
 /* each entry's own field (field-core.js SIGNATURES), origin on its glyph; it fades before the copy */
 .dossier__field { --fx: 50cqw; --fy: 10rem; --fu: 7.6rem;
-  -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4));
-  mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4)); }
+  /* fades around its glyph and into the section below: no edge is a hard cut */
+  -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4)), linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4)), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect; }
 .field--sig .field__static { width: calc(var(--fu) * 8); }
 .dossier__glyph { position: absolute; inset: 30%; color: var(--color-ink); view-transition-name: zs-symbol; }
 .dossier__glyph .glyph { stroke-width: 1.7; }

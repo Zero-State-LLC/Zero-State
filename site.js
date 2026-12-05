@@ -89,7 +89,8 @@
   const atOf = (host) => (host.dataset.fieldAt || '0.5 0.5').split(/\s+/).map(Number);
   const unitOf = (host) => {
     const k = parseFloat(host.dataset.fieldUnit || '0.5');
-    return (or) => Math.max(40, or.width * k);
+    const min = parseFloat(host.dataset.fieldUnitMin || '40');
+    return (or) => Math.max(min, or.width * k);
   };
   const place = (host) => {
     const hr = host.getBoundingClientRect(), or = originOf(host).getBoundingClientRect();
