@@ -700,6 +700,13 @@
 .drift.is-on { opacity: 1; }
 .drift__node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--color-paper); box-shadow: 0 0 0 1px color-mix(in oklch, var(--g) 55%, transparent); color: var(--g); will-change: transform; transition: opacity 600ms var(--ease-out); }
 .drift__node .glyph { width: 22px; height: 22px; }
+/* each glyph pings softly in its group colour on its own slow beat (7 s, staggered): satellites, not stickers */
+.drift__node::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--g); opacity: 0; animation: drift-ping 7s var(--ease-out) infinite; }
+.drift__node:nth-child(2n)::after { animation-delay: -2.3s; }
+.drift__node:nth-child(3n)::after { animation-delay: -4.6s; }
+@keyframes drift-ping { 0% { opacity: 0.7; transform: scale(1); } 32%, 100% { opacity: 0; transform: scale(2.3); } }
+html[data-motion="still"] .drift__node::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .drift__node::after { animation: none; } }
 
 /* ---------- hero numbers: counted from the map's own entries (home.js; npm test keeps them in sync) ---------- */
 .hero__stats { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xl); margin: 0; }
