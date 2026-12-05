@@ -35,6 +35,8 @@ Research for the owner's open decisions, with what was measured on https://zer0s
 
 **Recommendation.** **(a) now**, in the Cloudflare dashboard: *Caching → Configuration → Browser Cache TTL → Respect Existing Headers*. Consider (b) only if the site later gains a build step.
 
+**Decision (2026-12-05).** The owner chose **(a)**. Browser Cache TTL for zer0state.com is now *Respect Existing Headers* (set in the dashboard at the owner's request). Checked live the same day: `site.js`, `home.css`, `field-gl.js` and `ask.js` carry `max-age=600`, as the pages do.
+
 ## 3. Cloudflare's managed robots.txt (AI content signals)
 
 **Facts.**
@@ -57,8 +59,10 @@ Research for the owner's open decisions, with what was measured on https://zer0s
 
 **Recommendation.** **(c)** if reviews should mean something; **(b)** if speed matters more and CI plus the tests are the gate. Both need the owner to edit `AGENTS.md`'s standing grant (and, for (c), repository settings).
 
+**Decision (2026-12-05).** The owner chose **(b)**: the standing grant now lets agents squash-merge their own green PRs with the owner's bypass, except identity motion, legal copy, deploy and infrastructure files and `AGENTS.md` itself (#106).
+
 ## 5. Smaller items
 
 - **`privacy.html` §12** (listed as open in the hand-off) is already up to date: it now names GA4 and says GA4 doesn't treat Do Not Track as an opt-out. What remains is the EU/UK consent question in §1.
-- **Two PR templates differing only by case.** `.github/pull_request_template.md` (Summary / Related issue / Testing performed) is the one GitHub's docs name and the one this repo's PRs follow. `.github/PULL_REQUEST_TEMPLATE.md` is an older generic template. On case-insensitive disks (macOS, Windows) the two collide on checkout, so every clone shows one of them as modified ([GitHub: creating a pull request template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)). **Recommendation:** delete the uppercase one (it stays in git history).
+- **Two PR templates differing only by case.** `.github/pull_request_template.md` (Summary / Related issue / Testing performed) is the one GitHub's docs name and the one this repo's PRs follow. `.github/PULL_REQUEST_TEMPLATE.md` is an older generic template. On case-insensitive disks (macOS, Windows) the two collide on checkout, so every clone shows one of them as modified ([GitHub: creating a pull request template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)). **Recommendation:** delete the uppercase one (it stays in git history). **Done** in #105.
 - **Evidence art consistency** needs the owner's source material. Generating replacement art would fabricate evidence, so it stays parked until the owner supplies a consistent series or chooses to lead with the field signatures and keep key art secondary.
