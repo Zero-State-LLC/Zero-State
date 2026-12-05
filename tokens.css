@@ -49,13 +49,24 @@
   --page-max: 78rem;
   --page-pad: max(var(--gutter), calc((100% - var(--page-max)) / 2));
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 480ms;
-  --dur-morph: 520ms;
+  /* Motion system (design.md § Motion system). Four classes, in order of how often they may appear:
+     functional (feedback to an action) · narrative (reveals that order a story, once) ·
+     ambient (slow, continuous, pausable) · expressive (the brand moments, rare). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);          /* arrivals: reveals, hovers settling */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);           /* departures */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);      /* state changes that go and return */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.077 24.3%, 1.073 26%, 1.024 31.8%, 1.004 35.4%, 0.996 39.7%, 1.001 51.5%, 1); /* one small overshoot: direct manipulation only */
+  --ease-passage: linear;                             /* the highway passage: brand-token spec */
+  --dur-instant: 0ms;      /* focus rings, pressed state */
+  --dur-micro: 120ms;      /* functional: colour, underline */
+  --dur-short: 220ms;      /* functional: hover glyphs, toggles */
+  --dur-step: 360ms;       /* narrative: one step of a walkthrough */
+  --dur-long: 480ms;       /* narrative: load and scroll reveals */
+  --dur-morph: 520ms;      /* nav morph, cross-document symbol */
+  --dur-reveal: 900ms;     /* static field frame → live field cross-fade; dossier symbol settle */
+  --dur-passage: 4800ms;   /* expressive: the method glyph's passage, one pass */
+  --stagger: 90ms;         /* load reveal step */
+  --rise: 14px;            /* load reveal distance */
 
   --radius-pill: 999px;
   --radius-card: 18px;

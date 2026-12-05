@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Zero State is an independent software studio building thoughtful, adaptable software from first principles, for a world that keeps changing.">
   <meta name="twitter:image" content="https://zer0state.com/assets/og-image.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add("js")</script>
+  <script>(function(d){d.classList.add("js");try{var m=localStorage.getItem("zs-motion");if(m)d.dataset.motion=m}catch(e){}})(document.documentElement)</script>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="home.css">
@@ -56,7 +56,7 @@
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-grid field" data-field="studio" data-field-origin=".stage picture" data-field-at="0.512 0.481" data-field-unit="0.34" aria-hidden="true"><img class="field__static" src="assets/field/studio.svg" alt="" width="1600" height="1000" decoding="async"></div>
   <div class="hero__copy">
     <p class="hero__kicker" data-load="0">Independent software studio</p>
     <h1 class="hero__title" id="hero-title">
@@ -67,12 +67,6 @@
     <ul class="doors" role="list" data-load="4"><li><a class="door" href="local-intelligence.html"><svg class="door__glyph" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg#g-frame"></use></svg><span class="door__label">For business</span><span class="door__text">Local intelligence, deployed on your hardware.</span><span class="door__arrow" aria-hidden="true">→</span></a></li><li><a class="door" href="#evidence"><svg class="door__glyph" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg#g-orbit"></use></svg><span class="door__label">For players and partners</span><span class="door__text">Products, games, and agent skills in motion.</span><span class="door__arrow" aria-hidden="true">→</span></a></li></ul>
   </div>
   <figure class="stage" data-load="1">
-    <svg class="stage__orbits" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-      <g class="orb orb--crosshair"><path d="M0 300H600M300 0V600"/></g>
-      <g class="orb orb--a"><circle cx="300" cy="300" r="118"/><circle cx="418" cy="300" r="3.5" class="orb__node"/></g>
-      <g class="orb orb--b"><circle cx="300" cy="300" r="170" stroke-dasharray="2 7"/><circle cx="300" cy="130" r="4.5" class="orb__node orb__node--lit"/></g>
-      <g class="orb orb--c"><circle cx="300" cy="300" r="236"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(0.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(7.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(15.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(22.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(30.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(37.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(45.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(52.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(60.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(67.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(75.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(82.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(90.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(97.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(105.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(112.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(120.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(127.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(135.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(142.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(150.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(157.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(165.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(172.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(180.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(187.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(195.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(202.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(210.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(217.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(225.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(232.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(240.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(247.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(255.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(262.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(270.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(277.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(285.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(292.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(300.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(307.5 300 300)"/><line x1="300" y1="64" x2="300" y2="74" transform="rotate(315.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(322.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(330.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(337.5 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(345.0 300 300)"/><line x1="300" y1="64" x2="300" y2="68" transform="rotate(352.5 300 300)"/><circle cx="133" cy="467" r="3" class="orb__node"/></g>
-    </svg>
     <picture><source srcset="assets/brand/zero_state_logo_1200.webp" type="image/webp">
       <img class="aperture-mark" src="assets/danny-email-bundle/retina/zero_state_logo_retina.png" alt="Zero State — Opportunity begins at zero" width="1200" height="1269" fetchpriority="high" decoding="async"></picture>
   </figure>
@@ -282,7 +276,5 @@
 </footer>
 <script src="site.js" defer></script>
 <script src="home.js" defer></script>
-<script type="module" src="aperture-3d.js"></script>
-<script type="module" src="marks-3d.js"></script>
 </body>
 </html>

@@ -1,5 +1,27 @@
 // Zero State · home — orbital map readout and the principles static (shared chrome lives in site.js).
 (() => {
+  // 3D marks (expressive tier): three.js is ~690 KB, so it never blocks the first view. On a capable
+  // fine-pointer device it loads once the page is idle; on touch or lighter devices the flat marks stay
+  // and the hero mark turns 3D the first time someone reaches for it. Save-Data and tier 0 never load it.
+  const stage = document.querySelector('.stage');
+  const motion = window.zsMotion || { tier: 2 };
+  let loaded3d = false;
+  const load3d = (opts) => {
+    if (loaded3d || motion.tier === 0 || !('WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window)) return;
+    loaded3d = true;
+    window.zs3d = { quiet: !!opts.quiet };
+    import('./aperture-3d.js').catch(() => {});
+    if (opts.marks) import('./marks-3d.js').catch(() => {});
+  };
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (stage && fine && motion.tier >= 2) {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => load3d({ marks: true }), { timeout: 3000 }) : setTimeout(() => load3d({ marks: true }), 1200));
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  } else if (stage && motion.tier > 0) {
+    stage.classList.add('stage--wakeable');
+    stage.addEventListener('pointerdown', () => { stage.classList.remove('stage--wakeable'); load3d({ quiet: true, marks: false }); }, { once: true });
+  }
+
   // Centre the static's clear zone on the mark, at every size.
   const principles = document.querySelector('[data-principles]');
   const staticLayer = principles?.querySelector('.principles__static');

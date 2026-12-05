@@ -283,3 +283,31 @@ a { color: inherit; }
 /* LIVE tag: one component for every project with a public URL that answered 200 (see site-manifest.json "live") */
 .live-tag { display: inline-block; margin-right: 0.45em; padding: 0.05em 0.5em; border: 1px solid var(--color-live); border-radius: 999px; color: var(--color-live); font: 700 var(--text-2xs)/1.5 var(--font-mono); letter-spacing: 0.1em; vertical-align: baseline; white-space: nowrap; }
 .live-tag::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; border-radius: 50%; background: var(--color-live); }
+
+/* ---------- the reference field (design.md § The reference field) ----------
+   A [data-field] host holds the static frame (an SVG generated from field-core.js, origin at its centre)
+   and, when motion and the device allow, a live canvas that cross-fades in over it. --fx/--fy place the
+   origin and --fu is one field unit, in px; site.js measures them, the defaults here hold without JS. */
+.field { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; --fx: 50%; --fy: 50%; --fu: 12rem; }
+.field__static { position: absolute; left: var(--fx); top: var(--fy); width: calc(var(--fu) * 16); max-width: none; height: auto; translate: -50% -50%; transition: opacity var(--dur-reveal) var(--ease-out); }
+.field__live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out); }
+.field--live .field__live { opacity: 1; }
+.field--live .field__static { opacity: 0; }
+
+/* ---------- motion preference: one control on every page ---------- */
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  justify-self: start; min-height: 44px; padding: 0 var(--space-2xs);
+  border: 0; background: none; color: var(--color-muted);
+  font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.motion-toggle:hover { color: var(--color-ink); }
+.motion-toggle__icon { position: relative; width: 10px; height: 10px; }
+.motion-toggle__icon::before, .motion-toggle__icon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: currentColor; }
+.motion-toggle__icon::before { left: 1px; }
+.motion-toggle__icon::after { right: 1px; }
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::before { left: 1px; width: 0; height: 0; background: none; border-style: solid; border-width: 5px 0 5px 9px; border-color: transparent transparent transparent currentColor; }
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::after { display: none; }
+html:not(.js) .motion-toggle { display: none; }
+/* Paused: ambient loops stop where they are; load reveals, state changes and focus are untouched. */
+html[data-motion="still"] [data-ambient], html[data-motion="still"] [data-ambient] * { animation-play-state: paused !important; }

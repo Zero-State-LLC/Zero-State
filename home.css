@@ -32,34 +32,19 @@
   background: radial-gradient(closest-side, var(--color-glow), transparent 72%);
   pointer-events: none;
 }
-.hero-grid {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0 0;
-  height: 42%;
-  overflow: hidden;
-  perspective: 480px;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top, black 10%, transparent 92%);
-  mask-image: linear-gradient(to top, black 10%, transparent 92%);
+/* the reference field: origin on the mark's zero. It fades out before the copy, so the headline and
+   doors always sit on quiet paper; the world lives around and beyond the mark. */
+.hero-grid.field {
+  --fx: 50%; --fy: 13rem; --fu: 6.2rem;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22rem, transparent 34rem);
+  mask-image: linear-gradient(180deg, #000 0, #000 22rem, transparent 34rem);
 }
-.hero-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0 -60% -40% -60%;
-  background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transform-origin: 50% 0%;
-  transform: rotateX(72deg);
-  opacity: 0.55;
-}
-.hero-grid::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
-  opacity: 0.35;
+@media (min-width: 60rem) {
+  .hero-grid.field {
+    --fx: 76%; --fy: 44%; --fu: 10.2rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 22%, rgb(0 0 0 / 0.22) 44%, #000 64%);
+    mask-image: linear-gradient(90deg, transparent 22%, rgb(0 0 0 / 0.22) 44%, #000 64%);
+  }
 }
 .stage {
   position: relative;
@@ -655,14 +640,12 @@
   @supports (animation-timeline: view()) {
     .stage__orbits { animation: hero-spin linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
     .hero__moves-inner { animation: drift linear both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
-    .hero-grid::before { animation: floor linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
     .map { animation-play-state: running; }
     .principles__mark { animation: principles-spin linear both; animation-timeline: --principles; }
   }
 }
 @keyframes hero-spin { to { --spin: 140deg; } }
 @keyframes drift { to { translate: 26% 0; } }
-@keyframes floor { to { transform: rotateX(72deg) translateY(128px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .principles__static::before, .m4, .m4__outer, .m4__ember, .principles.is-revealed .principles__mark .m4 { animation: none !important; }

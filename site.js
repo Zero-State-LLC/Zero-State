@@ -35,6 +35,100 @@
     window.gtag('config', GA_MEASUREMENT_ID);
   }
 
+  // Motion — one preference for every ambient and expressive motion on the site (design.md § Motion system).
+  // Default follows the OS (prefers-reduced-motion); the visitor's own choice, once made, wins and is
+  // remembered on this device. `still` stops ambient motion; functional feedback (focus, state) stays.
+  const html = document.documentElement;
+  const osStill = matchMedia('(prefers-reduced-motion: reduce)');
+  const readPref = () => { try { return localStorage.getItem('zs-motion'); } catch { return null; } };
+  const motion = {
+    still: readPref() ? readPref() === 'still' : osStill.matches,
+    // Quality tier: 0 static only · 1 light · 2 standard · 3 full. Save-Data and weak devices step down.
+    tier: (() => {
+      const c = navigator.connection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return 0;
+      const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (cores >= 8 && mem >= 8 && fine) return 3;
+      if (cores >= 4 && mem >= 4) return 2;
+      return 1;
+    })(),
+    listeners: new Set(),
+    set(still, remember) {
+      motion.still = still;
+      html.dataset.motion = still ? 'still' : 'on';
+      if (remember) { try { localStorage.setItem('zs-motion', still ? 'still' : 'on'); } catch { /* private mode: session only */ } }
+      document.querySelectorAll('[data-motion-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(still)));
+      motion.listeners.forEach((fn) => fn(still));
+      document.dispatchEvent(new CustomEvent('zs:motion', { detail: { still } }));
+    }
+  };
+  window.zsMotion = motion;
+  html.dataset.motion = motion.still ? 'still' : 'on';
+  html.dataset.tier = String(motion.tier);
+  osStill.addEventListener('change', (e) => { if (!readPref()) motion.set(e.matches, false); });
+
+  // Every page gets a pause control in the footer; pages with a field also carry one beside it.
+  const footMeta = document.querySelector('.foot__meta');
+  if (footMeta && !footMeta.querySelector('[data-motion-toggle]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'motion-toggle';
+    b.dataset.motionToggle = '';
+    b.innerHTML = '<span class="motion-toggle__icon" aria-hidden="true"></span><span>Pause motion</span>';
+    footMeta.append(b);
+  }
+  document.querySelectorAll('[data-motion-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(motion.still));
+    b.addEventListener('click', () => motion.set(!motion.still, true));
+  });
+
+  // The reference field: place the static frame on its origin now; draw it live later, if allowed.
+  const fields = [...document.querySelectorAll('[data-field]')];
+  const originOf = (host) => (host.dataset.fieldOrigin && document.querySelector(host.dataset.fieldOrigin)) || host;
+  const atOf = (host) => (host.dataset.fieldAt || '0.5 0.5').split(/\s+/).map(Number);
+  const unitOf = (host) => {
+    const k = parseFloat(host.dataset.fieldUnit || '0.5');
+    return (or) => Math.max(40, or.width * k);
+  };
+  const place = (host) => {
+    const hr = host.getBoundingClientRect(), or = originOf(host).getBoundingClientRect();
+    if (!hr.width || !or.width) return;
+    const [ax, ay] = atOf(host);
+    host.style.setProperty('--fx', `${or.left + or.width * ax - hr.left}px`);
+    host.style.setProperty('--fy', `${or.top + or.height * ay - hr.top}px`);
+    host.style.setProperty('--fu', `${unitOf(host)(or)}px`);
+  };
+  if (fields.length && 'ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => fields.forEach(place));
+    fields.forEach((host) => { place(host); ro.observe(host); ro.observe(originOf(host)); });
+  }
+  const live = [];
+  const idle = (fn) => {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  };
+  let fieldModule = null;
+  const startFields = () => {
+    if (!fields.length || motion.tier === 0 || !('WebGL2RenderingContext' in window) || !self) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        fieldModule = fieldModule || import(new URL('assets/field/field-gl.js', self.src).href);
+        fieldModule.then((m) => {
+          const c = m.mountField(entry.target, { tier: motion.tier, still: motion.still, origin: originOf(entry.target), at: atOf(entry.target), unit: unitOf(entry.target) });
+          if (c) live.push(c);
+        }).catch(() => { /* static frame stays */ });
+      });
+    }, { rootMargin: '200px' });
+    fields.forEach((f) => io.observe(f));
+  };
+  let fieldsStarted = false;
+  const maybeStart = () => { if (!fieldsStarted && !motion.still) { fieldsStarted = true; idle(startFields); } };
+  maybeStart();
+  motion.listeners.add((still) => { live.forEach((c) => c.setStill(still)); if (!still) maybeStart(); });
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
