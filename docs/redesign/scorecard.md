@@ -1,0 +1,58 @@
+# Scorecard — the reference field (2026-12-04)
+
+**Verdict: the 9.5 target is not met.** An independent reviewer (a separate model, Claude Sonnet 5.5, briefed without this session's own assessment) scored the branch **6.9** on the first pass and **7.4** after one round of fixes. The lab numbers below meet every performance and accessibility target. What keeps the visual score down is listed at the end, with what would move it.
+
+References named in every score: Active Theory, Resn, Locomotive, Antinomy (expression); Linear, Vercel (product craft).
+
+## Independent review
+
+| Category | Round 1 | Round 2 | Reviewer's evidence (round 2, condensed) |
+|---|---|---|---|
+| Originality | 7.0 | 7.5 | The field behind the mark and on every tile and dossier is a system; no moment unique to the studio yet. |
+| Brand coherence | 8.0 | 8.5 | HexWire's art on its own hex field; document pages carry the band; nothing drops out of the brand. |
+| Typography | 7.5 | 7.5 | Unchanged; mono micro-labels small. (Tile status raised to 12.8 px after round 2.) |
+| Composition | 6.5 | 7.5 | Work is a clean grid with names aligned; map readout filled; gaps remain. (Section rhythm tightened after round 2.) |
+| Motion | 6.0 | 6.5 | Pointer response and scroll-linked world not verified from stills (verified here, below). |
+| Interaction | 6.5 | 7.0 | View toggle, pre-filled readout, gated approval. |
+| Storytelling | 7.0 | 7.0 | Same copy (out of scope). |
+| Assets | 6.0 | 6.5 | Evidence art on its field helps; the art itself is owner-supplied and uneven. |
+| Technical sophistication | 7.0 | 7.5 | Lazy 3D, worker rendering, view toggle, static bands. |
+| Mobile | 6.5 | 6.5 | Carried over; not re-reviewed in depth in round 2. |
+| Accessibility | 6.5 | 6.5 | Judged by eye; the measured results below differ (axe: no violations; Lighthouse 100). |
+| Performance (perceived) | 7.5 | 7.5 | Fast. |
+| Commercial clarity | 7.0 | 7.0 | Copy and offer out of scope. |
+| **Overall** | **6.9** | **7.4** | “Clearly tighter and more consistent, but still short of 9.5.” |
+
+Round-1 problems: nav overlap fixed; work tiles and duplicate catalogue fixed; map readout mostly fixed; walkthrough partly fixed (the failure state was not reached in the reviewer's scripted run; see the verification below); evidence-art mismatch, footer and document pages partly fixed; dead zones and partner-logo mismatch not fixed (the logos follow each partner's brand rules).
+
+## Measured (lab), before → after
+
+Lighthouse 12.3.0, mobile profile (Moto G Power emulation, simulated slow 4G, 4× CPU) unless marked desktop. “Before” is production (`a286480`). “After” is this branch served locally with gzip, as GitHub Pages serves it. Lab only; no field (real-user) data is claimed.
+
+| Page | Perf | A11y | LCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|---|
+| Home (mobile) | 47 → **99** | 96 → **100** | 5.2 s → **1.9 s** | 2,410 → **40 ms** | 0 → 0 | 595 → **199 KiB** |
+| Home (desktop) | 94 → **99** | 96 → **100** | 1.0 s → **0.5 s** | 180 → **120 ms** | 0 → 0 | 591 → 375 KiB |
+| Work | 97 → **99** | 100 → 100 | 2.1 s → **1.6 s** | 100 → **0 ms** | 0 → 0 | 2,033 → **173 KiB** |
+| Local intelligence | 96 → **99** | 96 → **100** | 1.8 s → **1.7 s** | 210 → **110 ms** | 0 → 0 | 283 → 118 KiB |
+| HexWire | 95 → **98** | 96 → **100** | 2.8 s → **2.4 s** | 100 → **60 ms** | 0 → 0 | 479 → 228 KiB |
+| About | — → **99** | — → **100** | 1.8 s | 0 ms | 0 | 109 KiB |
+
+Best practices reads 96 locally only because the Ask widget probes its local dev worker (`localhost:8787`); production has no such request.
+
+## Verified behaviour
+
+- **axe-core 4.10 (WCAG 2.0/2.1/2.2 A/AA + best practice)**: no violations on 17 pages at 1440 and 390 px (34 renders) in one run on the final branch: home, work, local intelligence, HexWire, Noema, Pawl, Autogive, Kubrick, SUAS, about, contact, philosophy, collaborators, privacy, terms, media/HexWire, 404.
+- **Layout sweep**: 33 pages × 320, 390, 834, 1440, 2560 px = 165 renders; no horizontal overflow, no unexpected console errors; network hosts: the site and the local Ask probe only.
+- **Motion**: the field animates; *Pause motion* stops it (pixel-identical frames 1.5 s after pressing); the choice persists across reloads; resuming restarts it; no page errors. Reduced motion and no-JS render the designed static compositions (`fallback/` screenshots).
+- **Walkthrough**: all five scenarios run; approval gates the flow; the safety-check failure flags *STOPPED · NOTHING SENT* on the guard and severs the outbound link ([evidence](evidence/)); zero network requests during the walkthrough.
+- **Field contract**: `node --test scripts/field/field.test.mjs` proves the origin never moves with time or pointer, the world does, and the GLSL port keeps the JS constants.
+- **CI**: `build` and `pawl` green on the PR.
+
+## What still falls short of 9.5, and what would move it
+
+1. **No single signature moment beyond the hero.** The reviewer wants one more set piece that proves “the reference remains” (for example a pinned, scroll-driven chapter where the field is disturbed and the reference visibly holds). Not built: it needs the owner's brand review of the field first.
+2. **Evidence art** is owner-supplied concept art of uneven style (HexWire's portrait poster, Pawl's photoreal render). A consistent art-direction pass needs source material from the owner; generating replacements would fabricate evidence.
+3. **Home map** nodes are small and evenly weighted; colour-coding groups would break the one-warm-signal palette in `design.md`, so it was declined. A stronger option (scale by group, field pull on focus) is a design decision for the owner.
+4. **Partner logos** on the supported-by wall follow each partner's brand rules; a uniform treatment needs their permission.
+5. **Copy and offer** were out of scope; the reviewer's storytelling and commercial-clarity scores did not move.
