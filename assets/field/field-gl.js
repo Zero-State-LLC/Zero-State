@@ -75,11 +75,12 @@ export function mountField(host, opts = {}) {
     pushAt(e.clientX, e.clientY, 900);
   };
   // a well at a viewport point, held for `hold` ms (the pointer's, or one the page places, e.g. the map walk)
-  function pushAt(x, y, hold) {
-    const hr = host.getBoundingClientRect();
-    const u = geom.unit * zoom;
-    send({ push: { tx: ((x - hr.left) * geom.k - geom.ox) / u, ty: ((y - hr.top) * geom.k - geom.oy) / u, ts: 1.3, hold } });
+  // a viewport point in field units (through a driven zoom)
+  function at(x, y) {
+    const hr = host.getBoundingClientRect(), u = geom.unit * zoom;
+    return [((x - hr.left) * geom.k - geom.ox) / u, ((y - hr.top) * geom.k - geom.oy) / u];
   }
+  function pushAt(x, y, hold) { const [tx, ty] = at(x, y); send({ push: { tx, ty, ts: 1.3, hold } }); }
   const io = new IntersectionObserver(([e]) => send({ visible: e.isIntersecting }), { rootMargin: '80px' });
   const ro = new ResizeObserver(() => send({ geom: measure() }));
   const onVis = () => send({ hidden: document.hidden });
@@ -121,6 +122,7 @@ export function mountField(host, opts = {}) {
   return {
     setStill(v) { still = !!v; send({ still }); },
     pushAt(x, y, hold = 900) { if (!still) pushAt(x, y, hold); },
+    strike(x, y) { if (!still) { const [wx, wy] = at(x, y); send({ wave: { x: wx, y: wy } }); } },
     worldTime() { return clock.still || still ? clock.t : clock.t + (performance.now() - clock.at) / 1000 * p.speed * 60; },
     get preset() { return p; },
     destroy,

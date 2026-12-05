@@ -47,6 +47,9 @@
 }
 @media (min-width: 60rem) { .hero-grid.field { --fx: 51cqw; --fy: 33cqh; --fu: 9.4rem; } }
 .hero-grid.field { opacity: 0.8; }
+/* the open field can be struck (home.js): a crosshair where a tap or click sends a ripple */
+html[data-motion="on"] .hero { cursor: crosshair; }
+html[data-motion="on"] .hero :is(.hero__copy, .stage, .hero__foot) { cursor: auto; }
 /* a paper halo round the headline's letters: contour lines pass behind the words, never through them */
 .hero__title { text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
 /* a soft veil of paper under the lede and the doors: the world passes behind the reading, quietly */
