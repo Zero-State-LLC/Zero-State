@@ -142,7 +142,7 @@
 
 /* ---------- catalogue: every entry as symbol, posture, evidence ---------- */
 .cat__head { display: grid; gap: var(--space-md); padding: var(--space-2xl) var(--page-pad) var(--space-xl); }
-.cat__lede { max-width: 62ch; color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.5; }
+.cat__lede { max-width: 72ch; color: var(--color-ink-2); font-size: var(--text-base); line-height: 1.55; }
 .cat__jump { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--space-xl); counter-reset: jump; }
 @media (min-width: 40rem) { .cat__jump { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); } }
 .cat__jump a { display: inline-flex; gap: var(--space-xs); align-items: baseline; min-height: 44px; padding-block: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.3em; white-space: nowrap; counter-increment: jump; }
@@ -381,7 +381,7 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
    Built from the plain catalogue. Each entry is its own field with the glyph on the origin; groups keep
    their own proportions, entries inside a group get equal tiles (no featured claim). Hairline gutters,
    no cards, no radius: the fields are the surface. */
-.idx { display: grid; gap: var(--space-xl); padding: var(--space-2xl) var(--page-pad); border-bottom: 1px solid var(--color-rule-2); }
+.idx { display: grid; gap: var(--space-lg); padding: var(--space-lg) var(--page-pad) var(--space-2xl); border-bottom: 1px solid var(--color-rule-2); }
 .idx__head { display: grid; gap: var(--space-sm); max-width: 64ch; }
 .idx__head h2 { font: 200 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.03em; }
 .idx__head p { color: var(--color-ink-2); line-height: 1.55; }
@@ -440,3 +440,18 @@ html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-heig
 .dossier__evidence { position: relative; isolation: isolate; overflow: hidden; }
 .dossier__evidence > picture, .dossier__evidence > img:not(.evidence__field) { position: relative; z-index: 1; }
 .dossier__evidence .evidence__field { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; opacity: 0.5; pointer-events: none; }
+
+/* walkthrough: on phones the narration and the step buttons dock to the bottom of the screen while the
+   diagram scrolls above them, so the picture and the words stay together */
+@media (max-width: 47.99rem) {
+  .walk__panel { display: contents; }
+  .walk__live { position: sticky; bottom: 0; z-index: 3; margin-inline: calc(-1 * var(--page-pad)); padding: var(--space-sm) var(--page-pad) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+    gap: var(--space-xs); border-top: 1px solid var(--color-rule); background: var(--color-paper-2); }
+  .walk__narration { min-height: 0; max-height: 30svh; overflow-y: auto; }
+  .walk__narration h3 { font-size: var(--text-lg); }
+  .walk__controls { order: -1; }
+}
+.walk__panel > *, .walk__figure { scroll-margin-top: 96px; }
+/* Back is the secondary action: an outline that never reads as a filled, disabled control */
+.walk__buttons [data-walk-prev] { border-color: var(--color-rule); background: transparent; color: var(--color-ink-2); }
+.walk__buttons [data-walk-prev]:hover:not([disabled]) { border-color: var(--color-ink-2); color: var(--color-ink); background: transparent; }

@@ -50,16 +50,13 @@
       const name = document.createElement('span'); name.className = 'idx__name'; name.textContent = a.querySelector('.entry__name')?.textContent || '';
       const type = document.createElement('span'); type.className = 'idx__type'; type.textContent = a.querySelector('.entry__type')?.textContent || '';
       const status = document.createElement('span'); status.className = 'idx__status';
-      // Tiles carry the short posture (LIVE tag + the first two parts); the catalogue and the entry's page
-      // carry the full line. Nothing is reworded, only shortened at a separator.
+      // Tiles carry the full posture line, as the catalogue does: nothing is shortened or reworded.
       const statusSrc = a.querySelector('.entry__status');
       if (statusSrc) {
         const tag = statusSrc.querySelector('.live-tag');
         const text = statusSrc.textContent.replace(/^\s*LIVE\s*/, '').trim();
-        const parts = text.split(' · ');
         if (tag) status.append(tag.cloneNode(true), ' ');
-        status.append(parts.slice(0, 2).join(' · ') + (parts.length > 2 ? ' · …' : ''));
-        status.title = text;
+        status.append(text);
       }
       const head = document.createElement('span'); head.className = 'idx__headline'; head.append(name, type);
       text.append(head, status);

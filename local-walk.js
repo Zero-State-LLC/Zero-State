@@ -183,8 +183,19 @@
   root.querySelector('[data-walk-controls]').hidden = false;
   root.querySelector('[data-walk-logbox]').hidden = false;
   narration.tabIndex = -1;
-  prev.addEventListener('click', () => { state.at = Math.max(0, state.at - 1); render(); });
-  next.addEventListener('click', () => { state.at = Math.min(6, state.at + 1); render(); });
+  // On phones the step buttons are docked over the bottom of the screen: bring the step's active node
+  // into the visible part of the diagram after each step the visitor takes.
+  const reveal = () => {
+    if (!narrow.matches) return;
+    const lits = svg.querySelectorAll('.wm__node.is-lit');
+    const lit = svg.querySelector('.wm__node.is-warn') || lits[lits.length - 1];
+    if (!lit) return;
+    const r = lit.getBoundingClientRect(), dock = root.querySelector('[data-walk-live]').getBoundingClientRect().top;
+    const delta = r.bottom > dock - 16 ? r.bottom - dock + 48 : r.top < 72 ? r.top - 96 : 0;
+    if (delta) window.scrollBy({ top: delta, behavior: motionStill() ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => { state.at = Math.max(0, state.at - 1); render(); reveal(); });
+  next.addEventListener('click', () => { state.at = Math.min(6, state.at + 1); render(); reveal(); });
   root.querySelectorAll('input[name="walk-cloud"]').forEach((r) => r.addEventListener('change', () => { state.cloud = r.value; state.approved = false; render(); }));
   root.querySelectorAll('input[name="walk-fail"]').forEach((r) => r.addEventListener('change', () => { state.fail = r.value; state.approved = false; render(); }));
   render();
