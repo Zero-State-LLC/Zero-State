@@ -77,7 +77,8 @@ export function mountField(host, opts = {}) {
   // a well at a viewport point, held for `hold` ms (the pointer's, or one the page places, e.g. the map walk)
   function pushAt(x, y, hold) {
     const hr = host.getBoundingClientRect();
-    send({ push: { tx: ((x - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((y - hr.top) * geom.k - geom.oy) / geom.unit, ts: 1.3, hold } });
+    const u = geom.unit * zoom;
+    send({ push: { tx: ((x - hr.left) * geom.k - geom.ox) / u, ty: ((y - hr.top) * geom.k - geom.oy) / u, ts: 1.3, hold } });
   }
   const io = new IntersectionObserver(([e]) => send({ visible: e.isIntersecting }), { rootMargin: '80px' });
   const ro = new ResizeObserver(() => send({ geom: measure() }));
@@ -85,7 +86,8 @@ export function mountField(host, opts = {}) {
   // Scroll-linked: leaving the field moves the world on (never the origin). Not a scroll hijack.
   let scrollTick = 0;
   const driven = host.dataset.fieldScroll === 'driven';
-  const onDrive = (e) => { if (!still) send({ amp: e.detail.amp, scroll: e.detail.t / 2.4, zoom: e.detail.zoom || 1 }); };
+  let zoom = 1; // a driven field's zoom about the origin; the pointer maps through it too
+  const onDrive = (e) => { if (!still) { zoom = e.detail.zoom || 1; send({ amp: e.detail.amp, scroll: e.detail.t / 2.4, zoom }); } };
   const onScroll = () => {
     if (driven || scrollTick) return;
     scrollTick = requestAnimationFrame(() => {

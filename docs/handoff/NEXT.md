@@ -32,3 +32,4 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 4. `privacy.html` §12 still says no first-party analytics (legal copy; owner).
 5. `roost.html` (the standalone game page, untouched by this branch) fails three axe rules: a 3.4:1 red label (`#new-case`), a heading-order skip in `#clues-panel`, and a scrollable grid without focusable content on phones. Fix in its own change.
 6. A live data source for dynamism (release events or build status from the repositories) is the remaining lever against the OpenRouter benchmark; it needs the owner's choice of what to publish.
+7. The home's boot-path JS is at 63.9 of its 64 KB budget. The next home feature should first free bytes: the cleanest is to move the per-entry `SIGNATURES` out of `assets/field/field-core.js` into a module only dossiers and the field index load.
