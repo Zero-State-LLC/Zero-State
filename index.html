@@ -56,7 +56,7 @@
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-grid field" data-field="studio" data-field-origin=".stage picture" data-field-at="0.512 0.481" data-field-unit="0.34" aria-hidden="true"><img class="field__static" src="assets/field/studio.svg" alt="" width="1600" height="1000" decoding="async"></div>
+  <div class="hero-grid field" data-field="studio" data-field-origin=".stage picture" data-field-at="0.512 0.481" data-field-unit="0.34" aria-hidden="true"><img class="field__static" src="assets/field/studio.svg" alt="" width="1600" height="1000" decoding="async" fetchpriority="low"></div>
   <div class="hero__copy">
     <p class="hero__kicker" data-load="0">Independent software studio</p>
     <h1 class="hero__title" id="hero-title">
@@ -67,7 +67,7 @@
     <ul class="doors" role="list" data-load="4"><li><a class="door" href="local-intelligence.html"><svg class="door__glyph" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg#g-frame"></use></svg><span class="door__label">For business</span><span class="door__text">Local intelligence, deployed on your hardware.</span><span class="door__arrow" aria-hidden="true">→</span></a></li><li><a class="door" href="#evidence"><svg class="door__glyph" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg#g-orbit"></use></svg><span class="door__label">For players and partners</span><span class="door__text">Products, games, and agent skills in motion.</span><span class="door__arrow" aria-hidden="true">→</span></a></li></ul>
   </div>
   <figure class="stage" data-load="1">
-    <picture><source srcset="assets/brand/zero_state_logo_1200.webp" type="image/webp">
+    <picture><source type="image/avif" srcset="assets/brand/zero_state_logo_640.avif 640w, assets/brand/zero_state_logo_1200.avif 1200w" sizes="(min-width: 60rem) 30rem, min(74vw, 22rem)"><source type="image/webp" srcset="assets/brand/zero_state_logo_640.webp 640w, assets/brand/zero_state_logo_1200.webp 1200w" sizes="(min-width: 60rem) 30rem, min(74vw, 22rem)">
       <img class="aperture-mark" src="assets/danny-email-bundle/retina/zero_state_logo_retina.png" alt="Zero State — Opportunity begins at zero" width="1200" height="1269" fetchpriority="high" decoding="async"></picture>
   </figure>
   <div class="hero__foot">
@@ -241,7 +241,6 @@
   <div class="principles__static field" data-field="studio" data-field-live="off" data-field-origin=".principles__mark" data-field-unit="0.75" aria-hidden="true"><img class="field__static" src="assets/field/studio.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
   <figure class="principles__mark" data-ambient>
     <svg class="m4" viewBox="80 80 640 640" aria-hidden="true" focusable="false">
-      <defs><filter id="m4-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       <g class="m4__outer"><circle class="m4__dots" cx="400" cy="400" r="205"/><circle class="m4__speck" cx="502.5" cy="222.5" r="4.5"/><circle class="m4__speck m4__speck--ember" cx="598.0" cy="453.1" r="5"/><circle class="m4__speck" cx="222.5" cy="502.5" r="4"/></g>
       <g class="m4__rings"><circle cx="400" cy="400" r="160"/><circle cx="400" cy="400" r="108"/><circle cx="400" cy="400" r="92"/></g>
       <g class="m4__spin"><path class="m4__arc" d="M339.9 287.0A128 128 0 0 1 460.1 287.0 M460.1 513.0A128 128 0 0 1 339.9 513.0 M520.3 356.2A128 128 0 0 1 525.2 426.6 M274.8 426.6A128 128 0 0 1 279.7 356.2 M279.7 356.2A128 128 0 0 1 291.4 332.2 M513.0 460.1A128 128 0 0 1 498.1 482.3"/><path class="m4__tick" d="M470.7 470.7L482.0 482.0"/><path class="m4__tick" d="M329.3 470.7L318.0 482.0"/><path class="m4__tick" d="M329.3 329.3L318.0 318.0"/><path class="m4__tick" d="M470.7 329.3L482.0 318.0"/><circle class="m4__ember" cx="488.4" cy="488.4" r="8"/><circle class="m4__ember" cx="311.6" cy="488.4" r="8"/><circle class="m4__ember" cx="311.6" cy="311.6" r="8"/><circle class="m4__ember" cx="488.4" cy="311.6" r="8"/></g>

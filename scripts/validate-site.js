@@ -657,14 +657,14 @@ if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-mo
 }
 // Performance budget: nothing from three.js on the first view; first-party JS on the home stays small.
 if (/<script[^>]*type="module"[^>]*src="(?:aperture-3d|marks-3d)\.js"/.test(index)) fail('index.html', 'three.js marks must load lazily from home.js, not as module tags');
-const homeJsBytes = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-core.js'].reduce((sum, f) => sum + (exists(f) ? fs.statSync(path.join(root, f)).size : 0), 0);
+const homeJsBytes = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'assets/field/field-core.js'].reduce((sum, f) => sum + (exists(f) ? fs.statSync(path.join(root, f)).size : 0), 0);
 if (homeJsBytes > 64 * 1024) fail('home', `first-party JS on the home is ${(homeJsBytes / 1024).toFixed(1)} KB; budget is 64 KB (design.md § Budgets)`);
 for (const f of fs.readdirSync(path.join(root, 'assets/field')).filter((n) => n.endsWith('.svg'))) {
   const kb = fs.statSync(path.join(root, 'assets/field', f)).size / 1024;
   if (kb > (f === 'studio.svg' ? 80 : 40)) fail(`assets/field/${f}`, `static frame is ${kb.toFixed(1)} KB; budget is ${f === 'studio.svg' ? 80 : 40} KB`);
 }
 // The field and the walkthrough make no network request and name no third party.
-for (const f of ['assets/field/field-core.js', 'assets/field/field-gl.js', 'local-walk.js', 'work-index.js']) {
+for (const f of ['assets/field/field-core.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'local-walk.js', 'work-index.js']) {
   if (!exists(f)) { fail(f, 'missing'); continue; }
   const js = fs.readFileSync(path.join(root, f), 'utf8');
   if (/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(js)) fail(f, 'must make no network request');

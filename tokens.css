@@ -69,7 +69,8 @@
   --rise: 14px;            /* load reveal distance */
 
   --radius-pill: 999px;
-  --radius-card: 18px;
+  --radius-card: 4px;      /* architecture, not cushions: frames are near-square */
+  --radius-tag: 2px;
   --z-base: 1;
   --z-raised: 10;
   --z-sticky: 200;
