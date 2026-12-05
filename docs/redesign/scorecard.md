@@ -50,7 +50,7 @@ Lighthouse 12.3.0, mobile profile (Moto G Power emulation, simulated slow 4G, 4�
 | HexWire | 95 → **97** (median) | 96 → **100** | 2.8 s → **2.4 s** | 100 → **20 ms** | 0 → 0 | 479 → 228 KiB |
 | About | — → **99** (median) | — → **100** | 1.8 s | 0 ms | 0 | 110 KiB |
 
-The table is from 2026-12-04. Re-measured on 2026-12-05 after the round-8 fixes, with the machine's load average at 70–85 (unrelated processes): home mobile median **94** (73/94/99; the 99 run had 10 ms TBT, so the spread is the load, not the page), accessibility 100, LCP 1.8 s, CLS 0; home desktop **100** (LCP 0.6 s, TBT 40 ms); Pawl mobile **98** (LCP 2.1 s, CLS 0). Earlier that day the load was 240–330 and no lab numbers were taken. `npm test` enforces the JS budgets (home boot path 63.97 of 64 KB).
+The table is from 2026-12-04. Re-measured on 2026-12-05 after the round-8 fixes, with the machine's one-minute load average between 25 and 101 during the run (unrelated processes): home mobile median **94** (73/94/99; the 99 run had 10 ms TBT, so the spread is the load, not the page), accessibility 100, LCP 1.8 s, CLS 0; home desktop **100** (LCP 0.6 s, TBT 40 ms); Pawl mobile **98** (LCP 2.1 s, CLS 0). Earlier that day the load was 240–330 and no lab numbers were taken. `npm test` enforces the JS budgets (home boot path 63.97 of 64 KB).
 
 Best practices reads 96 locally only because the Ask widget probes its local dev worker (`localhost:8787`); production has no such request. The machine was under heavy unrelated load during measurement (load average 11–24, from system indexing and other apps); single runs swung by up to 20 points, so pages marked “median” report the middle of three runs.
 
