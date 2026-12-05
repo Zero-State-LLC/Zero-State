@@ -2,11 +2,9 @@
 
 The current hand-off: latest review verdict and the next work order. Whoever finishes a slice or a review overwrites this file. Read it at the start of a session.
 
-## 2026-12-05 · Dynamism without live data (branch `feat/field-dynamism`, stacked on #98)
+## 2026-12-05 · Dynamism without live data (branch `feat/field-dynamism`, PR #99)
 
-**State.** A pull request stacked on #98 (its base is `feat/redesign-reference-field`). Not merged, not deployed.
-
-**Merging #98 is waiting on GitHub, not on work.** The owner said in chat (2026-12-05) to merge #98. `main` requires an approving code-owner review; the owner's account is the PR's author, so it cannot approve it, and an agent may not use the owner's admin bypass. Repository auto-merge is switched off (a repository setting, the owner's). So #98 merges when the owner merges it on GitHub (their account may bypass the review rule there) or a Partner Agents code owner approves it. After #98 is squash-merged, rebase this branch onto `main` (`git rebase --onto main feat/redesign-reference-field feat/field-dynamism`) and retarget its PR to `main`.
+**State.** #98 (the reference field) was merged by the owner on 2026-12-05 as `9a7cadf`; CI, `pawl` and GitHub Pages succeeded on `main`, and production (https://zer0state.com) serves it: checked the same day, the hero's live field, drift, status rail, map field and closing bookend are on the page. #99 is rebased onto `main` and targets it; not merged, not deployed. Merging needs an approving code-owner review (the owner's account authored it, so the owner merges it on GitHub or a Partner Agents code owner approves); repository auto-merge is off.
 
 **What it adds.** Strike the world (a tap or click on the home hero sends a ripple through the field; the reference never feels it; phones' first touch of the field); the Work spotlight (tiles take the live field in turn, with a clock, until the visitor points); the Local intelligence steps draw themselves on scroll; the per-entry signatures load only where they are drawn (home JS 62.8 of 64 KB after the ripple: 63.86); light catalogue images (Work 1,818 → 615 KiB; Slosh's index art a still). Also fixed, from the automated review on #98: a tile revisited within the cross-fade lost its live field.
 
@@ -16,7 +14,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 ## 2026-12-04 · The reference field (branch `feat/redesign-reference-field`)
 
-**State.** Review-ready pull request, not merged, not deployed. Merging to `main` deploys GitHub Pages, needs a code-owner approval, and this PR changes identity motion, so it also needs the owner's brand review (AGENTS.md). Auto-merge is deliberately off.
+**State.** Merged by the owner on 2026-12-05 (`9a7cadf`) and deployed by GitHub Pages. Merging to `main` deploys GitHub Pages, needs a code-owner approval, and this PR changes identity motion, so it also needs the owner's brand review (AGENTS.md). Auto-merge is deliberately off.
 
 **PR.** https://github.com/Zero-State-LLC/Zero-State/pull/98 (ready for review; `build` and `pawl` green).
 
