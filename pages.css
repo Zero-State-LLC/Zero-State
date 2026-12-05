@@ -358,3 +358,43 @@
   .walk__stage { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-2xl); }
   .walk__figure { position: sticky; top: 96px; }
 }
+
+/* ---------- Portfolio · field index (work-index.js) ----------
+   Built from the plain catalogue. Each entry is its own field with the glyph on the origin; groups keep
+   their own proportions, entries inside a group get equal tiles (no featured claim). Hairline gutters,
+   no cards, no radius: the fields are the surface. */
+.idx { display: grid; gap: var(--space-xl); padding: var(--space-2xl) var(--page-pad); border-bottom: 1px solid var(--color-rule-2); }
+.idx__head { display: grid; gap: var(--space-sm); max-width: 64ch; }
+.idx__head h2 { font: 200 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.03em; }
+.idx__head p { color: var(--color-ink-2); line-height: 1.55; }
+.idx__groups { display: grid; gap: var(--space-2xl); }
+.idx__label { display: flex; gap: var(--space-xs); align-items: baseline; margin-bottom: var(--space-sm); color: var(--color-ink-2); font: 500 var(--text-2xs)/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.idx__label span { color: var(--color-muted); }
+.idx__tiles { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: 1px; padding: 0; list-style: none; background: var(--color-rule-2); border: 1px solid var(--color-rule-2); }
+.idx__tile { position: relative; isolation: isolate; display: block; aspect-ratio: var(--ratio, 4 / 3); overflow: hidden; container-type: inline-size; background: var(--color-paper); color: var(--color-ink); text-decoration: none; }
+.idx__field { --fx: var(--ox); --fy: var(--oy); --fu: 12cqw; z-index: 0; opacity: 0.72; transition: opacity var(--dur-short) var(--ease-out); }
+.idx__glyph { position: absolute; z-index: 1; left: var(--ox); top: var(--oy); width: clamp(28px, 9cqw, 44px); aspect-ratio: 1; translate: -50% -50%; color: var(--color-ink); }
+.idx__glyph svg { width: 100%; height: 100%; }
+.idx__text { position: absolute; z-index: 1; inset: auto 0 0 0; display: grid; gap: var(--space-3xs); padding: var(--space-xl) var(--space-md) var(--space-md); background: linear-gradient(to bottom, transparent, var(--color-paper) 58%); }
+.idx__name { font: 300 var(--text-lg)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.idx__type { color: var(--color-ink-2); font-size: var(--text-sm); }
+.idx__status { color: var(--color-muted); font: 400 var(--text-2xs)/1.5 var(--font-mono); letter-spacing: 0.02em; }
+.idx__tile:hover .idx__field, .idx__tile:focus-visible .idx__field { opacity: 1; }
+.idx__tile:hover .idx__name { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.idx__tile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.idx__group--clients { --ratio: 16 / 9; }
+.idx__group--community { --ratio: 21 / 8; }
+.idx__group--skills { --ratio: 1; }
+@media (min-width: 40rem) {
+  .idx__group--products, .idx__group--clients { --cols: 2; }
+  .idx__group--skills { --cols: 3; }
+}
+@media (min-width: 62rem) {
+  .idx__group--products { --cols: 3; }
+  .idx__group--skills { --cols: 5; --ratio: 3 / 4; }
+  .idx__groups { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  .idx__group--products, .idx__group--skills { grid-column: 1 / -1; }
+  .idx__group--clients { grid-column: 1 / span 8; }
+  .idx__group--community { grid-column: 9 / -1; --ratio: 3 / 4; }
+  .idx__group--clients .idx__tiles { --cols: 1; }
+}

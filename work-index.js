@@ -1,0 +1,91 @@
+// Zero State · portfolio — the field index, built from the plain catalogue below it (one source of truth).
+// Each entry appears as its own field (static SVG from scripts/field/build.mjs) with its glyph on the
+// origin. Hover or focus brings that one tile's field alive (one WebGL context at a time, fine pointers
+// only, never while motion is paused). Without JS the plain catalogue is the whole page.
+(() => {
+  const host = document.querySelector('[data-field-index]');
+  const groupsOut = host?.querySelector('[data-field-index-groups]');
+  if (!host || !groupsOut) return;
+  const GROUPS = [['products', 'Products'], ['clients', 'Clients'], ['community', 'Community'], ['skills', 'Agent skills']];
+  // origin placements cycle so equal tiles still compose differently
+  const SPOTS = [[68, 40], [32, 42], [52, 34], [74, 48], [26, 36], [60, 46]];
+  let n = 0;
+  for (const [id, label] of GROUPS) {
+    const section = document.getElementById(id)?.closest('.cat__group') || document.getElementById(id);
+    const entries = section ? [...section.querySelectorAll('a.entry')] : [];
+    if (!entries.length) continue;
+    const group = document.createElement('div');
+    group.className = `idx__group idx__group--${id}`;
+    group.innerHTML = `<h3 class="idx__label">${label} <span>${entries.length}</span></h3><ul class="idx__tiles" role="list"></ul>`;
+    const list = group.querySelector('ul');
+    for (const a of entries) {
+      const key = (a.querySelector('use')?.getAttribute('href') || '').split('#g-')[1];
+      if (!key) continue;
+      const [fx, fy] = SPOTS[n++ % SPOTS.length];
+      const li = document.createElement('li');
+      const tile = document.createElement('a');
+      tile.className = 'idx__tile';
+      tile.href = a.getAttribute('href');
+      tile.style.setProperty('--ox', `${fx}%`);
+      tile.style.setProperty('--oy', `${fy}%`);
+      const field = document.createElement('div');
+      field.className = 'field field--sig idx__field';
+      field.dataset.field = key;
+      field.setAttribute('aria-hidden', 'true');
+      const img = document.createElement('img');
+      img.className = 'field__static';
+      img.src = `assets/field/sig-${key}.svg`;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 800; img.height = 500;
+      field.append(img);
+      const glyph = document.createElement('span');
+      glyph.className = 'idx__glyph';
+      glyph.append(a.querySelector('.entry__glyph svg').cloneNode(true));
+      const text = document.createElement('span');
+      text.className = 'idx__text';
+      const name = document.createElement('span'); name.className = 'idx__name'; name.textContent = a.querySelector('.entry__name')?.textContent || '';
+      const type = document.createElement('span'); type.className = 'idx__type'; type.textContent = a.querySelector('.entry__type')?.textContent || '';
+      const status = document.createElement('span'); status.className = 'idx__status';
+      const statusSrc = a.querySelector('.entry__status');
+      if (statusSrc) status.append(...[...statusSrc.childNodes].map((c) => c.cloneNode(true)));
+      text.append(name, type, status);
+      tile.append(field, glyph, text);
+      li.append(tile);
+      list.append(li);
+    }
+    groupsOut.append(group);
+  }
+  host.hidden = false;
+
+  // One live field at a time, on the tile under the pointer or in focus.
+  const motion = window.zsMotion || { tier: 2, still: false };
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine || motion.tier < 2 || !('WebGL2RenderingContext' in window)) return;
+  let mod = null, current = null, ctl = null;
+  const base = document.querySelector('script[src$="work-index.js"]')?.src || location.href;
+  const wake = (tile) => {
+    if (motion.still || current === tile) return;
+    sleep();
+    current = tile;
+    const field = tile.querySelector('.idx__field');
+    mod = mod || import(new URL('assets/field/field-gl.js', base).href);
+    mod.then((m) => {
+      if (current !== tile) return;
+      ctl = m.mountField(field, { tier: motion.tier, origin: tile.querySelector('.idx__glyph'), unit: (or, hr) => hr.width * 0.12 });
+    }).catch(() => {});
+  };
+  const sleep = () => {
+    if (!current) return;
+    const field = current.querySelector('.idx__field');
+    field.classList.remove('field--live');
+    const c = ctl; ctl = null; current = null;
+    setTimeout(() => c?.destroy(), 400);
+  };
+  groupsOut.addEventListener('pointerover', (e) => { const t = e.target.closest('.idx__tile'); if (t) wake(t); });
+  groupsOut.addEventListener('pointerleave', sleep);
+  groupsOut.addEventListener('focusin', (e) => { const t = e.target.closest('.idx__tile'); if (t) wake(t); });
+  groupsOut.addEventListener('focusout', (e) => { if (!groupsOut.contains(e.relatedTarget)) sleep(); });
+  document.addEventListener('zs:motion', (e) => { if (e.detail.still) sleep(); });
+})();

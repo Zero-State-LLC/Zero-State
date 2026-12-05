@@ -244,6 +244,9 @@ Zero State LLC · Portfolio
 The public surface of the method: software systems, client work, community entries, and installable agent skills. Each product entry opens a parent-brand page with the current product posture. Client entries are not Zero State products. Community entries are civic and hackathon work, not products for sale. Heroes come from each project’s own source of truth.
 ProductsClientsCommunitySkills
 
+### Field index
+Every entry has its own field: the same reference at the centre, a different world around it. Groups stay apart; within a group, every entry gets the same size. Skip to the plain catalogue
+
 ### Software systems
 Products · Apps, games, and platforms we are building. Equal footing — no featured claim.
 - Audio-first adaptive walking Waykin WIP · Active development · iOS reference app + Snap Spectacles target · approx. Q1 2027 (device validation gates remain) (https://zer0state.com/products/waykin.html)
