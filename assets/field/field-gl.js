@@ -72,9 +72,13 @@ export function mountField(host, opts = {}) {
   let still = !!opts.still;
   const onMove = (e) => {
     if (e.pointerType === 'touch' || still) return;
-    const hr = host.getBoundingClientRect();
-    send({ push: { tx: ((e.clientX - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((e.clientY - hr.top) * geom.k - geom.oy) / geom.unit, ts: 1.3 } });
+    pushAt(e.clientX, e.clientY, 900);
   };
+  // a well at a viewport point, held for `hold` ms (the pointer's, or one the page places, e.g. the map walk)
+  function pushAt(x, y, hold) {
+    const hr = host.getBoundingClientRect();
+    send({ push: { tx: ((x - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((y - hr.top) * geom.k - geom.oy) / geom.unit, ts: 1.3, hold } });
+  }
   const io = new IntersectionObserver(([e]) => send({ visible: e.isIntersecting }), { rootMargin: '80px' });
   const ro = new ResizeObserver(() => send({ geom: measure() }));
   const onVis = () => send({ hidden: document.hidden });
@@ -114,6 +118,7 @@ export function mountField(host, opts = {}) {
 
   return {
     setStill(v) { still = !!v; send({ still }); },
+    pushAt(x, y, hold = 900) { if (!still) pushAt(x, y, hold); },
     worldTime() { return clock.still || still ? clock.t : clock.t + (performance.now() - clock.at) / 1000 * p.speed * 60; },
     get preset() { return p; },
     destroy,

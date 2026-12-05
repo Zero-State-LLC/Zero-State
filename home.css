@@ -216,7 +216,7 @@
 .evidence__head p { color: var(--color-ink-2); font-size: var(--text-md); }
 
 .map { position: relative; margin-top: var(--space-xl); }
-.map__rings, .map__core, .map__readout { display: none; }
+.map__rings, .map__core, .map__readout, .map__field { display: none; }
 .map__group { margin-top: var(--space-xl); }
 .map__legend h3 {
   display: flex;
@@ -288,6 +288,13 @@
     pointer-events: none;
   }
   .map__core-glyph { width: 11%; height: auto; aspect-ratio: 1; color: var(--color-ink); stroke-width: 1.25; --glyph-accent: var(--color-accent); }
+  /* the portfolio's own field: its reference is the zero at the centre (inside the inner ring); the world
+     bends round whichever entry the readout shows (home.js), so the walk moves the field with it */
+  .map { isolation: isolate; }
+  .map__field { display: block; --fx: 33cqw; --fy: 30rem; --fu: 3.7rem; opacity: 0.6;
+    -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 0, #000 19rem, transparent 31rem);
+    mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 0, #000 19rem, transparent 31rem); }
+  .map .node__name { text-shadow: 0 0 0.5em rgb(18 16 14), 0 0 0.15em rgb(18 16 14); }
   .map__group { display: contents; }
   .map__legend { grid-column: 2; margin-bottom: var(--space-lg); }
   .ring {

@@ -99,7 +99,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
     if (dt < interval - 2 && !dirty) { schedule(); return; }
     last = now;
     if (!S.still) worldT += Math.min(dt, 100) / 1000 * p.speed * 60;
-    if (now - push.at > 900) push.ts = 0;
+    if (now - push.at > (push.hold || 900)) push.ts = 0; // a pointer's well settles; a page-held well stays its hold
     push.x += (push.tx - push.x) * 0.12; push.y += (push.ty - push.y) * 0.12; push.s += (push.ts - push.s) * 0.06;
     gl.uniform1f(U.uTime, worldT + scrollT);
     gl.uniform3f(U.uPush, push.x, push.y, push.s);

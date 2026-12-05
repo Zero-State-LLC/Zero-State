@@ -235,6 +235,7 @@
   // Orbital map readout — hover or focus a symbol, read its posture.
   const map = document.querySelector('[data-map]');
   const readout = map?.querySelector('[data-readout]');
+  const mapField = map?.querySelector('.map__field');
   if (!map || !readout) return;
   const groupName = (node) => node.closest('.map__group')?.querySelector('.map__legend h3')?.textContent.trim() || '';
   let active = null;
@@ -268,6 +269,9 @@
     open.href = link.getAttribute('href');
     open.textContent = `Open ${name} →`;
     readout.replaceChildren(card);
+    // the map's field bends round the entry on show, held until the next one (its world follows the walk)
+    const g = node.querySelector('.node__glyph')?.getBoundingClientRect();
+    if (g?.width) window.zsFields?.get(mapField)?.pushAt(g.left + g.width / 2, g.top + g.height / 2, 4600);
   };
   const nodes = [...map.querySelectorAll('.node')];
   nodes.forEach((node) => {
