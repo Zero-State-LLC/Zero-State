@@ -19,6 +19,8 @@ All notable changes to the Zero State public website are documented here.
 - **Phones and tablets.** The hero leads with the claim, so the full stop and its field are in the first view; the method becomes a flow (the field wakes round the mark, each line lights as it is reached) where the pinned chapter does not fit.
 - **The map's field.** On wide screens the portfolio map stands on its own field, its reference the zero at the centre; the world bends round whichever entry the readout shows.
 - **Work and dossiers.** Tile art reads at rest and at full strength on hover or focus, the field kept to the rim; wide key art is no longer cropped. Dossier headings stay beside their sections, with a reading line.
+- **Method beats.** Three distinct worlds: calm, turbulent, then the reference widening into calm rings; the pinned track is shorter (200 svh).
+- **Chrome.** The pause control shows on every page (inner pages were hiding it); the phone nav pill keeps clear of the screen edges; the footer reads as one row per kind of link.
 - **Closing bookend.** “Return to zero. Begin again.” carries its own field, which drains to the bare reference as the visitor arrives.
 - **About.** One line of the page's own copy pulled onto a live field, its origin on the full stop.
 - **Budgets.** Every script the home runs is counted (boot path ≤ 64 KB, ambient modules ≤ 10 KB, uncompressed).

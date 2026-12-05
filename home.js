@@ -144,7 +144,7 @@
     counter.className = 'method__beat';
     counter.setAttribute('aria-hidden', 'true');
     copy?.prepend(counter);
-    const AMP = [0.55, 1.9, 0.3]; // calm · turbulent · settled
+    const AMP = [0.5, 2.4, 0.2]; // calm · turbulent · settled (and the reference widens: zoom)
     let tick = 0, mode = '';
     const update = () => {
       tick = 0;
@@ -158,7 +158,7 @@
       if (chapter.dataset.beat !== String(beat)) { chapter.dataset.beat = String(beat); counter.textContent = `0${beat} / 03`; }
       const x = p * 3, i = Math.min(2, Math.floor(x)), f = x - i, next = AMP[Math.min(2, i + 1)];
       const amp = f < 0.7 ? AMP[i] : AMP[i] + (next - AMP[i]) * ((f - 0.7) / 0.3);
-      field?.dispatchEvent(new CustomEvent('zs:field', { detail: { amp, t: p * 6 } }));
+      field?.dispatchEvent(new CustomEvent('zs:field', { detail: { amp, t: p * 6, zoom: 1 + 0.9 * Math.max(0, x - 2) ** 2 } }));
     };
     const onScroll = () => { if (!tick) tick = requestAnimationFrame(update); };
     const apply = () => {

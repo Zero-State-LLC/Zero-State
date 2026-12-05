@@ -1,12 +1,6 @@
-// Zero State · the reference field — the one source of truth for the field's maths.
-//
-// "The world moves. The reference remains." A scalar field whose contour lines are exact circles
-// around a fixed origin (the reference), split on the mark's 45° axis. Away from the origin a slowly
-// evolving world takes over the contours. The pointer pushes the world, never the origin.
-//
-// This file is imported by the browser renderer (field-gl.js, which ports `fieldGLSL` below to the
-// GPU) and by Node (scripts/field/build.mjs, which writes the static SVG fallbacks), so the brand reads
-// the same with animation, JavaScript or WebGL off. Every number lives here. No dependencies.
+// Zero State · the reference field: the one source of truth for its maths (design.md § Art direction).
+// Used by the browser renderer (field-render.js ports `fieldGLSL`) and by Node (scripts/field/build.mjs
+// writes the static SVG frames), so the brand reads the same with WebGL off. No dependencies.
 
 const f32 = Math.fround;
 const fract32 = (x) => f32(x - Math.floor(x));

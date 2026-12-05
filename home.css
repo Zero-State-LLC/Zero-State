@@ -184,7 +184,7 @@
    The section becomes a scroll track; its stage pins for the length of three beats. Scrolling stays the
    visitor's own (no hijack): each beat is a third of the track. Beat 1 calm, beat 2 turbulent, beat 3
    settled; the reference around the glyph never moves. Without JS, paused or narrow: the plain layout. */
-.method.is-chapter { height: 260svh; padding-block: 0; }
+.method.is-chapter { height: 200svh; padding-block: 0; }
 .method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); }
 .method.is-chapter .method__mark { position: relative; top: auto; }
 .method.is-chapter .method__field { opacity: 1; }

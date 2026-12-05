@@ -85,7 +85,7 @@ export function mountField(host, opts = {}) {
   // Scroll-linked: leaving the field moves the world on (never the origin). Not a scroll hijack.
   let scrollTick = 0;
   const driven = host.dataset.fieldScroll === 'driven';
-  const onDrive = (e) => { if (!still) send({ amp: e.detail.amp, scroll: e.detail.t / 2.4 }); };
+  const onDrive = (e) => { if (!still) send({ amp: e.detail.amp, scroll: e.detail.t / 2.4, zoom: e.detail.zoom || 1 }); };
   const onScroll = () => {
     if (driven || scrollTick) return;
     scrollTick = requestAnimationFrame(() => {

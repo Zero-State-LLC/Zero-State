@@ -87,7 +87,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
   const FPS_IDLE = [0, 24, 30, 30][tier] || 30;
   const FPS_ACTIVE = [0, 30, 60, 60][tier] || 60;
   const S = { visible: false, hidden: false, still: false, push: { x: 0, y: 0, s: 0, tx: 0, ty: 0, ts: 0, at: -1e9 } };
-  let id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0, ticks = 0;
+  let base = 1, zoom = 1, id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0, ticks = 0;
 
   const frame = (now) => {
     id = 0;
@@ -129,7 +129,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
         gl.viewport(0, 0, g.w, g.h);
         gl.uniform2f(U.uRes, g.w, g.h);
         gl.uniform2f(U.uOrigin, g.ox, g.oy);
-        gl.uniform1f(U.uUnit, g.unit);
+        base = g.unit; gl.uniform1f(U.uUnit, base * zoom);
         dirty = true;
       }
       if ('visible' in patch) S.visible = patch.visible;
@@ -137,6 +137,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
       if ('still' in patch) { S.still = patch.still; if (S.still) { S.push.ts = 0; S.push.s = 0; } dirty = true; }
       if ('scroll' in patch && !S.still) { scrollT = patch.scroll * 2.4; dirty = true; }
       if ('amp' in patch && !S.still) { gl.uniform1f(U.uAmp, p.amp * patch.amp); dirty = true; }
+      if ('zoom' in patch && !S.still) { zoom = patch.zoom; gl.uniform1f(U.uUnit, base * zoom); dirty = true; } // a page-driven zoom about the origin
       if (patch.push && !S.still) { Object.assign(S.push, patch.push); S.push.at = performance.now(); }
       wake();
     },

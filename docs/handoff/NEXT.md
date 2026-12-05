@@ -17,7 +17,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 **Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review, then keep iterating (done: full-stop hero, method chapter and its phone flow, drift, numbers, status rail, request trace, docked walkthrough, tile art, closing bookend, the map's own field, About pull, dossier reading lines). OpenRouter as the dynamism benchmark.
 
 **What the owner decides on the PR.**
-1. Brand review: the field as the hero (full-bleed, its origin on the full stop of “The reference remains.”; it replaces the perspective grid and the orbit rings), the method chapter, and the per-entry signatures.
+1. Brand review: the field as the hero (full-bleed, its origin on the full stop of “The reference remains.”; it replaces the perspective grid and the orbit rings), the method chapter (its last beat widens the reference about its fixed origin, an echo of the closing; the origin never moves), the map's field following the readout, the closing bookend, and the per-entry signatures.
 2. 3D marks on phones: static by default, 3D on first touch of the mark (was: always 3D).
 3. The archived specs in `docs/archive/` (restore any you want back).
 4. Whether the supported-by wall's mismatched partner logos can be given one treatment (each partner's brand rules decide).
