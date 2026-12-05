@@ -4,6 +4,12 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Mobile QA: larger marks, 3D enclosure on phones (2026-12-05)
+
+- The monolith is larger: the home hero mark grows from 178 to 240 px wide on a 375 px phone and from 455 to 528 px at 1440 px (it may now reach a little past its column), and the nav mark from 20 to 24 px wide on every page.
+- Phones get the 3D marks too: the home's Local intelligence triangle (the enclosure) and the method mark turn 3D once the visitor scrolls near them, and turn under a drag as on desktop. Nothing extra loads before that first scroll.
+- Footer links, the dossier back links and the hero's email link are at least 24 px tall to tap (WCAG 2.5.8); the footer's "X" link was 9 px wide.
+
 ### Google Analytics 4 removed (2026-12-05)
 
 - The site no longer loads Google Analytics 4 (`gtag.js`, 180 KB, and its cookie). Cloudflare Web Analytics, which is cookieless and aggregate-only, still counts visits. The privacy policy (§2.3, §12) and the Ask assistant's knowledge base say so, and `npm test` fails if the policy mentions GA4 while `site.js` doesn't load it.

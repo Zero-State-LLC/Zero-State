@@ -89,7 +89,7 @@
   font: 400 var(--text-xs)/1.6 var(--font-mono);
 }
 .dossier__back p { margin: 0; }
-.dossier__back a { color: var(--color-ink-2); white-space: nowrap; text-decoration-color: var(--color-rule); text-underline-offset: 0.3em; }
+.dossier__back a { display: inline-block; padding-block: 2px; color: var(--color-ink-2); white-space: nowrap; text-decoration-color: var(--color-rule); text-underline-offset: 0.3em; }
 .dossier__back a:hover { color: var(--color-accent); }
 
 /* media kit gallery */

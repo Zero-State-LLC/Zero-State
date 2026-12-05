@@ -155,7 +155,7 @@ a { color: inherit; }
   letter-spacing: 0.32em;
   white-space: nowrap;
 }
-.wordmark img { width: 20px; height: auto; }
+.wordmark img { width: 24px; height: auto; }
 .nav__links {
   display: none;
   margin-inline-start: auto;
@@ -246,7 +246,8 @@ a { color: inherit; }
 .foot__line { max-width: 22ch; font: 200 clamp(1.75rem, 3.6vw, 3rem)/1.05 var(--font-display); letter-spacing: -0.03em; }
 .foot__meta { display: grid; gap: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); }
 .foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
-.foot__links a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+/* every footer link is at least a 24 px target (WCAG 2.5.8), "X" included */
+.foot__links a { min-width: 24px; padding-block: 1px; color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .foot__links a:hover { color: var(--color-accent); }
 /* grouped by kind without new markup: the site's pages, then elsewhere (external), then legal */
 .foot__links a[href^="http"] { order: 2; color: var(--color-muted); }
