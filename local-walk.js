@@ -92,7 +92,7 @@
     if (motionStill()) { place(total); return; }
     const dur = 360 + total * 1.6, t0 = performance.now();
     const tick = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
+      const k = Math.max(0, Math.min(1, (now - t0) / dur));
       place(total * (1 - Math.pow(1 - k, 3)));
       if (k < 1) anim = requestAnimationFrame(tick);
     };

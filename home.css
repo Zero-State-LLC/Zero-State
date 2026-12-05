@@ -40,9 +40,9 @@
    vignette and a fade into the next section, so no edge is ever a hard cut. */
 .hero-grid.field {
   --fx: 44cqw; --fy: 30rem; --fu: 5rem;
-  -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 86%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 55%, transparent 100%), linear-gradient(to bottom, #000 86%, transparent);
   mask-composite: intersect;
 }
 @media (min-width: 60rem) { .hero-grid.field { --fx: 51cqw; --fy: 33cqh; --fu: 9.4rem; } }
@@ -187,6 +187,13 @@
 .method.is-chapter[data-beat="1"] .method__lines li:nth-child(1),
 .method.is-chapter[data-beat="2"] .method__lines li:nth-child(2),
 .method.is-chapter[data-beat="3"] .method__lines li:nth-child(3) { color: var(--color-ink); translate: 0.4em 0; }
+/* each beat brings its own part of the copy forward: the claim, the belief, the doctrine */
+.method.is-chapter .method__copy > * { transition: opacity var(--dur-long) var(--ease-out); }
+.method.is-chapter .method__doctrine, .method.is-chapter .method__prose p { opacity: 0.38; }
+.method.is-chapter[data-beat="1"] h2 { opacity: 1; }
+.method.is-chapter[data-beat="2"] h2, .method.is-chapter[data-beat="3"] h2 { opacity: 0.6; }
+.method.is-chapter[data-beat="2"] .method__prose p:first-child { opacity: 1; }
+.method.is-chapter[data-beat="3"] .method__doctrine, .method.is-chapter[data-beat="3"] .method__prose p:last-child { opacity: 1; }
 .method.is-chapter[data-beat="3"] .method__lines li:nth-child(3)::before { content: "● "; color: var(--color-accent); font-size: 0.7em; vertical-align: 0.15em; }
 .method__beat { display: none; }
 .method.is-chapter .method__beat { display: block; color: var(--color-muted); font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
@@ -700,3 +707,20 @@
 @media (min-width: 62rem) { .trace { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: var(--space-2xl); } }
 @media (prefers-reduced-motion: reduce) { .trace--live .trace__log li { animation: none; } }
 html[data-motion="still"] .trace--live .trace__log li { animation: none; }
+
+/* ---------- status rail: every entry's real posture, drifting under the hero (home.js) ---------- */
+.rail { position: relative; overflow: hidden; min-height: calc(var(--space-sm) * 2 + 1.3em); border-block: 1px solid var(--color-rule-2); background: var(--color-paper);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.rail__track { display: flex; width: max-content; gap: var(--space-2xl); padding: var(--space-sm) 0; animation: rail 140s linear infinite; }
+.rail:hover .rail__track { animation-play-state: paused; }
+.rail__item { display: inline-flex; align-items: baseline; gap: var(--space-xs); white-space: nowrap; font: 400 var(--text-xs)/1.3 var(--font-mono); color: var(--color-muted); }
+.rail__item::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--g); align-self: center; }
+.rail__item b { color: var(--color-ink); font: 500 var(--text-sm)/1.3 var(--font-body); }
+.rail__item i { font-style: normal; color: var(--color-live); letter-spacing: 0.08em; }
+.rail__item em { font-style: normal; }
+@keyframes rail { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .rail__track { animation: none; } }
+html[data-motion="still"] .rail__track { animation-play-state: paused; }
+/* the readout stays in view under the floating nav while the map scrolls */
+@media (min-width: 62rem) { .map__readout { position: sticky; top: 96px; align-self: start; } }
+html:not(.js) .rail { display: none; }

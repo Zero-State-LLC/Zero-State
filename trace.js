@@ -51,7 +51,8 @@
     const D = 2600;
     const tick = (now) => {
       raf = 0;
-      const k = Math.min(1, (now - t0) / D);
+      // a frame's timestamp can precede t0; clamp so the packet never reads a position before the rail
+      const k = Math.max(0, Math.min(1, (now - t0) / D));
       const seg = k * (path.length - 1), i = Math.min(path.length - 2, Math.floor(seg)), f = seg - i;
       const x = path.length > 1 ? X[path[i]] + (X[path[i + 1]] - X[path[i]]) * f : X[path[0]];
       packet.setAttribute('cx', x.toFixed(1));

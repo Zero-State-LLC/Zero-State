@@ -109,6 +109,32 @@
     }
   }
 
+  // Status rail (ambient): every entry's real posture, from the map's own nodes (one source of truth),
+  // drifting slowly under the hero. Decorative for assistive tech: the map and the catalogue carry the same
+  // facts. Pauses on hover, with the pause control and under reduced motion.
+  const rail = document.querySelector('[data-rail]');
+  const mapNodes = [...document.querySelectorAll('.map .node')];
+  if (rail && mapNodes.length) {
+    const track = document.createElement('div');
+    track.className = 'rail__track';
+    const items = mapNodes.map((node) => {
+      const group = node.closest('.map__group')?.className.match(/map__group--([a-z]+)/)?.[1] || 'products';
+      const name = node.querySelector('.node__name')?.textContent.trim() || '';
+      const statusEl = node.querySelector('.node__status');
+      const live = !!statusEl?.querySelector('.live-tag');
+      const text = (statusEl?.textContent || '').replace(/^\s*LIVE\s*/, '').trim().split(' · ').slice(0, 2).join(' · ');
+      const item = document.createElement('span');
+      item.className = 'rail__item';
+      item.style.setProperty('--g', `var(--color-group-${group})`);
+      item.innerHTML = `<b></b>${live ? '<i>LIVE</i>' : ''}<em></em>`;
+      item.querySelector('b').textContent = name;
+      item.querySelector('em').textContent = text;
+      return item;
+    });
+    track.append(...items, ...items.map((it) => it.cloneNode(true)));
+    rail.append(track);
+  }
+
   // The method as a chapter: three beats over a pinned stage (design.md § Motion system, narrative).
   // Wide and tall enough, with motion on at load or resumed later. Pausing keeps the layout (no jump) and
   // stills the field; the beats still follow the visitor's own scrolling.
@@ -249,7 +275,7 @@
   // visitor points at, focuses or touches the map; from then on it follows them only.
   const first = map.querySelector('.map__group--products .node');
   const nodes = [...map.querySelectorAll('.node')];
-  let touched = false, onScreen = false, timer = 0;
+  let touched = false, onScreen = false, timer = 0, cycled = 0;
   const quiet = (fn) => { readout.removeAttribute('aria-live'); fn(); setTimeout(() => readout.setAttribute('aria-live', 'polite'), 0); };
   if (first) quiet(() => show(first));
   const cycle = () => {
@@ -259,12 +285,16 @@
       const i = nodes.indexOf(active);
       quiet(() => show(nodes[(i + 1) % nodes.length]));
       cycle();
-    }, 4200);
+    }, active === first && !cycled++ ? 3000 : 4200);
   };
+  // only the visitor's own act stops the walk: pointing at a node, focusing, or touching the map —
+  // not the page scrolling underneath a resting cursor
   const stop = () => { touched = true; clearTimeout(timer); };
   map.addEventListener('pointerdown', stop);
-  map.addEventListener('pointerenter', stop);
   map.addEventListener('focusin', stop);
+  let scrolledAt = 0;
+  addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
+  map.querySelectorAll('.node').forEach((n) => n.addEventListener('pointerenter', () => { if (performance.now() - scrolledAt > 200) stop(); }));
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; cycle(); }, { threshold: 0.35 }).observe(map);
   document.addEventListener('visibilitychange', cycle);
   document.addEventListener('zs:motion', cycle);
