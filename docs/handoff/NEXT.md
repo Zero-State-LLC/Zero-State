@@ -2,6 +2,22 @@
 
 The current hand-off: latest review verdict and the next work order. Whoever finishes a slice or a review overwrites this file. Read it at the start of a session.
 
+## 2026-12-05 · Live: the reference field (#98) and dynamism without live data (#99)
+
+**State.** Both merged by the owner and deployed by GitHub Pages: #98 as `9a7cadf`, #99 as `e882304`; CI, `pawl` and Pages green on `main` each time. Checked on https://zer0state.com the same day: the hero's live field, drift, status rail, map field, closing bookend, the struck ripple (clicked live), `field-signatures.js`, the 720 w catalogue images and the deferred analytics tag are all served.
+
+**Production performance is not yet measured cleanly.** Lighthouse against production ran on a machine at load average 37–310 (unrelated processes): numbers swung by 15–25 points between runs of the same page, so none are recorded as results. Re-run on a quiet machine (or use real-user data: INP, LCP, CLS at p75) before quoting production scores. What is known: GA4's `gtag.js` (180 KB, ~620 ms of main-thread time in Lighthouse's phone profile) now loads after the load event (requested at ~2.4 s on production, verified); before #99 it loaded during parse.
+
+**Production differs from the repo** because Cloudflare sits in front of GitHub Pages and, at the edge, injects its Web Analytics beacon and email obfuscation, serves a managed `robots.txt` (AI content signals; Lighthouse calls it invalid, so SEO reads 92 there, 100 locally), and sets `cache-control: max-age=14400` on scripts, so returning visitors may run the previous scripts for up to 4 hours after a deploy. All three are Cloudflare dashboard settings, the owner's.
+
+**Next work order.**
+1. Measure production on a quiet machine, or from real-user data once available; record lab and field numbers separately.
+2. `assets/field/drift.js` is the home's heaviest script by CPU: 0.84–1.1 s of script time in Lighthouse's throttled-phone window at normal load (blocking time stays low because the work is spread across frames). Cap its updates at 30 fps or sample the field less per glyph, and re-measure.
+3. The owner's Cloudflare settings: whether to keep the managed `robots.txt` (SEO 92 in Lighthouse) and the 4-hour browser cache on scripts (or add cache-busting to asset URLs).
+4. The home's boot-path JS is at 63.99 of its 64 KB budget; free bytes before adding home features.
+5. `roost.html` (standalone game page) fails three axe rules; fix in its own change.
+6. Evidence art consistency needs the owner's source material; `privacy.html` §12 legal copy; the duplicate PR template that differs only by case.
+
 ## 2026-12-05 · Dynamism without live data (branch `feat/field-dynamism`, PR #99)
 
 **State.** #98 (the reference field) was merged by the owner on 2026-12-05 as `9a7cadf`; CI, `pawl` and GitHub Pages succeeded on `main`, and production (https://zer0state.com) serves it: checked the same day, the hero's live field, drift, status rail, map field and closing bookend are on the page. #99 is rebased onto `main` and targets it; not merged, not deployed. Merging needs an approving code-owner review (the owner's account authored it, so the owner merges it on GitHub or a Partner Agents code owner approves); repository auto-merge is off.
