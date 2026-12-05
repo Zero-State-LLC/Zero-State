@@ -4,6 +4,19 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### The reference field (2026-12-04, proposed: needs brand review)
+
+- **Identity.** A generative field built from “The world moves. The reference remains.”: contour lines around a fixed origin, split on the mark's 45° axis; the pointer bends the world, never the origin. One deterministic module (`assets/field/field-core.js`) drives a WebGL2 renderer (in a Worker on an OffscreenCanvas) and the static SVG frames shown with no JS, no WebGL, or motion paused.
+- **Home.** The field replaces the perspective grid and the orbit rings around the mark; the headline sits on quiet paper; the principles band's TV static and scanlines become a still field frame.
+- **Every dossier** (products, clients, community, skills) opens on its own signature field instead of the shared orbit art.
+- **Work.** A field index (every entry as its field, built from the catalogue) above the plain catalogue.
+- **Local intelligence.** An illustrative, synthetic walkthrough of one request — documents, private reader and model, optional frontier model behind the leak guard, citations, human approval, audit log, and three failure cases — that connects to nothing.
+- **Motion system.** Tokens and four motion classes; one pause control on every page that follows `prefers-reduced-motion` until the visitor chooses; device quality tiers.
+- **Performance.** three.js no longer loads on first view (after idle on capable fine-pointer devices, on first touch elsewhere); responsive AVIF for the hero mark and dossier evidence on phones; `content-visibility` below the fold. Lab, home mobile: 47 → 98–100.
+- **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
+- **Deslop.** No frosted glass, drop shadows or glow filters; near-square frames; numbered text links instead of pill filters.
+- **Docs.** `design.md` matches the build; superseded specs moved to `docs/archive/`; `assets/PROVENANCE.md`; `docs/redesign/`.
+
 ### AWS Activate mention parked (2026-11-26)
 
 - The homepage "Supported by" wall no longer names AWS Activate. It shipped as plain text in #94 and was reverted the same day at the owner's direction: a text-only entry reads as a placeholder sitting next to real program badges, and the AWS mark itself cannot be used to fix that — AWS licenses its marks to customers, APN partners and SCA signatories and requires prior written permission for anything else, which includes the Activate mark (Trademark Guidelines §3(d), §4, §9).

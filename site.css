@@ -290,7 +290,8 @@ a { color: inherit; }
    A [data-field] host holds the static frame (an SVG generated from field-core.js, origin at its centre)
    and, when motion and the device allow, a live canvas that cross-fades in over it. --fx/--fy place the
    origin and --fu is one field unit, in px; site.js measures them, the defaults here hold without JS. */
-.field { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; --fx: 50%; --fy: 50%; --fu: 12rem; }
+/* a size container, so the no-JS defaults below can use cqw/cqh (percentages inside translate would resolve against the image) */
+.field { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; container-type: size; --fx: 50cqw; --fy: 50cqh; --fu: 12rem; }
 /* positioned by transform only, so measuring the origin late can never register as a layout shift */
 .field__static { position: absolute; left: 0; top: 0; width: calc(var(--fu) * 16); max-width: none; height: auto; translate: calc(var(--fx) - 50%) calc(var(--fy) - 50%); transition: opacity var(--dur-reveal) var(--ease-out); }
 .field__live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out); }

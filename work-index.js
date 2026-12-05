@@ -32,6 +32,8 @@
       field.className = 'field field--sig idx__field';
       field.dataset.field = key;
       field.setAttribute('aria-hidden', 'true');
+      field.style.setProperty('--fx', `${fx}cqw`);
+      field.style.setProperty('--fy', `${fy}cqh`);
       const img = document.createElement('img');
       img.className = 'field__static';
       img.src = `assets/field/sig-${key}.svg`;
