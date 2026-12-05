@@ -557,15 +557,16 @@
 /* See clearly: live static on the black, which clears around the mark once the section is in view */
 .principles { position: relative; isolation: isolate; overflow: clip; display: grid; gap: var(--space-xl); padding: var(--space-3xl) var(--page-pad); border-top: 1px solid var(--color-rule-2); view-timeline-name: --principles; }
 .principles__static {
-  --clear-x: 22%;
-  --clear-y: 26%;
+  /* the clear zone sits on the field's origin, the mark's centre (site.js places --fx/--fy as it nears) */
+  --fx: 22cqw;
+  --fy: 26cqh;
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle at var(--clear-x) var(--clear-y), transparent var(--clear), black calc(var(--clear) + 24%));
-  mask-image: radial-gradient(circle at var(--clear-x) var(--clear-y), transparent var(--clear), black calc(var(--clear) + 24%));
+  -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), transparent var(--clear), black calc(var(--clear) + 24%));
+  mask-image: radial-gradient(circle at var(--fx) var(--fy), transparent var(--clear), black calc(var(--clear) + 24%));
   transition: --clear 1800ms var(--ease-out);
 }
 .principles.is-revealed .principles__static { --clear: 16%; }

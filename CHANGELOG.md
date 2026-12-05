@@ -16,6 +16,10 @@ All notable changes to the Zero State public website are documented here.
 - **Method chapter.** On wide screens the Method section pins for three beats of scrolling (calm, turbulent, settled) while its reference holds.
 - **The full stop is the reference.** The hero is the field, full-bleed, pinned to the full stop of “The reference remains.”; the mark stands in the world.
 - **Dynamism** (benchmark: openrouter.ai, owner's choice), from true material only: drifting portfolio glyphs, a numbers row counted from the portfolio, a status rail of real postures, a self-walking map readout, and a self-running request trace (illustrative) in Local intelligence.
+- **Phones and tablets.** The hero leads with the claim, so the full stop and its field are in the first view; the method becomes a flow (the field wakes round the mark, each line lights as it is reached) where the pinned chapter does not fit.
+- **Closing bookend.** “Return to zero. Begin again.” carries its own field, which drains to the bare reference as the visitor arrives.
+- **About.** One line of the page's own copy pulled onto a live field, its origin on the full stop.
+- **Budgets.** Every script the home runs is counted (boot path ≤ 64 KB, ambient modules ≤ 10 KB, uncompressed).
 - **Social card** rebuilt from the headline, the mark and the field.
 - **Group colours** (owner decision): products, clients, community and agent skills each get a category hue on the map and the field index.
 - **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
