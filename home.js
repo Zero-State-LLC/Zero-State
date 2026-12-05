@@ -129,6 +129,8 @@
     const source = node.querySelector('.node__evidence source')?.getAttribute('srcset') || node.querySelector('.node__evidence img, img.node__evidence')?.getAttribute('src');
     const card = document.createElement('div');
     card.className = 'readout__card';
+    const group = node.closest('.map__group')?.className.match(/map__group--([a-z]+)/)?.[1];
+    if (group) card.style.setProperty('--g', `var(--color-group-${group})`);
     card.innerHTML = `
       <p class="readout__group"></p>
       <h3 class="readout__name"></h3>

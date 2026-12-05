@@ -14,6 +14,13 @@
   --color-live: #72ff8b; /* LIVE tag; matches the live J-Chain mark */
   --color-accent-ink: oklch(17% 0.02 50);
   --color-focus: oklch(78% 0.17 50);
+  /* Portfolio groups (owner decision, 2026-12-04): category marks only — glyphs, swatches, thin rings.
+     Ember stays the brand signal; teal and yellow come from brand-tokens.json (deepTeal, transitionYellow),
+     lifted for the dark ground; skills take a soft blue. All ≥ 7:1 on paper. */
+  --color-group-products: oklch(72% 0.14 50);
+  --color-group-clients: oklch(77% 0.08 185);
+  --color-group-community: oklch(83% 0.12 92);
+  --color-group-skills: oklch(76% 0.085 265);
   --color-veil: oklch(13% 0.008 65 / 0.74);
   --color-veil-2: oklch(17% 0.01 65 / 0.84);
   --color-glow: oklch(72% 0.14 50 / 0.13);
