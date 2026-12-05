@@ -17,6 +17,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 2. 3D marks on phones: static by default, 3D on first touch of the mark (was: always 3D).
 3. The archived specs in `docs/archive/` (restore any you want back).
 4. Whether the supported-by wall's mismatched partner logos can be given one treatment (each partner's brand rules decide).
+5. The new social card (`assets/og-image.png`: headline, mark and field). The previous card is in git history.
 
 **Verdicts.** `docs/redesign/scorecard.md` holds the evidence-backed scores, the independent reviews and what still falls short of 9.5.
 
