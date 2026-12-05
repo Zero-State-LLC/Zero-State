@@ -4,7 +4,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Motion: the OS setting or the site's pause control (site.js, design.md § Motion system) stops ambient motion.
+let reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'still';
+document.addEventListener('zs:motion', (e) => { reduceMotion = e.detail.still; });
 const deg = THREE.MathUtils.degToRad;
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);

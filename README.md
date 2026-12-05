@@ -85,7 +85,15 @@ npm run serve
 npm test
 ```
 
-`npm test` runs deterministic site validation (pages, assets, internal links, product posture, identity-motion constraints). Dev server: `http://localhost:8080`.
+`npm test` runs deterministic site validation (pages, assets, internal links, product posture, identity-motion constraints, the field's maths and static frames, budgets). Dev server: `http://localhost:8080`.
+
+After changing `assets/field/field-core.js`, regenerate the static frames and commit them:
+
+```bash
+node scripts/field/build.mjs
+```
+
+The design system, motion system, rendering architecture, budgets and QA procedure are in [`design.md`](design.md).
 
 Pawl ratchets that validation in CI. Locally, run `/path/to/pawl check` after
 installing `pawl-gate==0.2.0`; the gate records the canonical `npm test` result
@@ -121,7 +129,14 @@ Humans and coding agents follow [`AGENTS.md`](AGENTS.md). [`CLAUDE.md`](CLAUDE.m
 | `styles-dark.css` | Legacy; kept because the validator asserts it exists |
 | `assets/glyphs.svg` | Symbol system — one glyph per portfolio entry and section |
 | `assets/fonts/` | Self-hosted OFL faces (see `assets/THIRD_PARTY_NOTICES.md`) |
-| `aperture-3d.js` + `marks-3d.js` | 3D home marks; flat art stays as the fallback |
+| `aperture-3d.js` + `marks-3d.js` | 3D home marks, loaded lazily by `home.js`; flat art stays as the fallback |
+| `assets/field/` | The reference field: `field-core.js` (the maths, shared by browser and Node), `field-render.js` + `field-worker.js` (WebGL2 on an OffscreenCanvas), `field-gl.js` (DOM side), generated static frames `*.svg` |
+| `scripts/field/` | `build.mjs` (writes the static frames; `--check` runs in `npm test`), `raster.mjs` (PNG concept renders), `field.test.mjs` (the brand contract as tests) |
+| `scripts/assets/` | `hero-mark.sh` and `evidence.py`: responsive AVIF/WebP derivatives (see `assets/PROVENANCE.md`) |
+| `local-walk.js` | The illustrative walkthrough on `local-intelligence.html` (synthetic, no network) |
+| `work-index.js` | The field index on `work.html`, built from the plain catalogue |
+| `docs/redesign/` | Baseline and backlog, concepts, scorecard, before/after evidence |
+| `docs/archive/` | Superseded specs; not sources of truth |
 | `assets/vendor/three/` | Self-hosted three.js, verified and unmodified (see `assets/THIRD_PARTY_NOTICES.md`) |
 | `concepts/dark-landing/` | Redirect to official home (legacy URL) |
 | `assets/` | Marks, retina identity, product heroes |

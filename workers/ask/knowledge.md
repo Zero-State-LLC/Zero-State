@@ -13,7 +13,15 @@ We build thoughtful, adaptable software by returning to first principles—then 
 - For business Local intelligence, deployed on your hardware. → (https://zer0state.com/local-intelligence.html)
 - For players and partners Products, games, and agent skills in motion. →
 zer0state@zer0state.com (mailto:zer0state@zer0state.com)
-Software for a world that keeps changing
+Products
+12
+Live now
+5
+Agent skills
+5
+Client builds
+2
+Pause motion
 
 ### Zero is not emptiness. It is clarity before commitment.
 - Not another layer of noise.
@@ -243,6 +251,11 @@ Zero State LLC · Portfolio
 The public surface of the method: software systems, client work, community entries, and installable agent skills. Each product entry opens a parent-brand page with the current product posture. Client entries are not Zero State products. Community entries are civic and hackathon work, not products for sale. Heroes come from each project’s own source of truth.
 ProductsClientsCommunitySkills
 
+### Field index
+Every entry has its own field: the same reference at the centre, a different world around it. Groups stay apart; within a group, every entry gets the same size.
+Field index
+Plain catalogue
+
 ### Software systems
 Products · Apps, games, and platforms we are building. Equal footing — no featured claim.
 - Audio-first adaptive walking Waykin WIP · Active development · iOS reference app + Snap Spectacles target · approx. Q1 2027 (device validation gates remain) (https://zer0state.com/products/waykin.html)
@@ -341,8 +354,54 @@ For business
 Private AI that runs on hardware you control, such as NVIDIA GPUs. We set up models, agents, and retrieval inside your walls, designed so the work gets sharper and the data stays home.
 Talk about a deployment → (mailto:zer0state@zer0state.com?subject=Local%20intelligence%20deployment)
 Take the two-minute tour → (https://zer0state.com/index.html#tour)
+Illustrative walkthrough
+
+### Follow one request through a deployment.
+One question, from the person who asks it to the log that records it. The data is made up, the walkthrough runs only in your browser, and it connects to nothing.
+Frontier model
+Fully local
+Plan with a frontier model
+Something breaks
+Nothing
+The AI machine goes down
+The internet drops
+A safety check fails
+-
+
+#### Ask
+Someone in your office asks a question in plain words: Which loan files this week are missing a signed income form? It arrives on your network, not in a personal cloud account.
+-
+
+#### Find
+The private reader searches your own records (email, files, books) on your machines and pulls the passages that answer it.
+-
+
+#### Read
+A private model on hardware you own reads those passages. No document leaves the building.
+-
+
+#### Plan
+Fully local is an option, with no cloud at all. If you choose a frontier model to plan the reply, the leak guard checks every call first: it never receives a document, a client name or an account number, only a summary.
+-
+
+#### Draft
+A draft answer comes back to the person who asked. Every figure cites its document and page, so it can be checked.
+-
+
+#### Approve
+Every draft waits for a person. Nothing leaves without someone signing off.
+-
+
+#### Log
+Every question, draft and approval is logged on your machines, for review.
+1 / 7
+← Back
+Next step →
+
+#### Audit log (sample)
+When something breaks, a deployment is designed to fail safe: a standby model takes over and work queues; when the internet drops, work queues and resumes with no fallback to another cloud service; when a safety check fails, the system stops rather than send anything out.
 On this page
-What it isHow a deployment is builtCost against cloud APIsQuestionsStart a conversation
+Follow one requestWhat it isHow a deployment is builtCost against cloud APIsQuestionsStart a conversation
 
 ### What it is
 Local intelligence is Zero State's private AI service. It is installed on machines you own or lease, on your network, under your access rules.

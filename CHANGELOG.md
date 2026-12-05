@@ -4,6 +4,33 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### The reference field (2026-12-04, proposed: needs brand review)
+
+- **Identity.** A generative field built from “The world moves. The reference remains.”: contour lines around a fixed origin, split on the mark's 45° axis; the pointer bends the world, never the origin. One deterministic module (`assets/field/field-core.js`) drives a WebGL2 renderer (in a Worker on an OffscreenCanvas) and the static SVG frames shown with no JS, no WebGL, or motion paused.
+- **Home.** The field replaces the perspective grid and the orbit rings around the mark; the headline sits on quiet paper; the principles band's TV static and scanlines become a still field frame.
+- **Every dossier** (products, clients, community, skills) opens on its own signature field instead of the shared orbit art.
+- **Work.** A field index (every entry as its field, built from the catalogue) above the plain catalogue.
+- **Local intelligence.** An illustrative, synthetic walkthrough of one request — documents, private reader and model, optional frontier model behind the leak guard, citations, human approval, audit log, and three failure cases — that connects to nothing.
+- **Motion system.** Tokens and four motion classes; one pause control on every page that follows `prefers-reduced-motion` until the visitor chooses; device quality tiers.
+- **Performance.** three.js never loads before the visitor acts (on first pointer move, scroll or key press on capable fine-pointer devices; on first touch of the mark elsewhere); the field renders in a Worker; responsive AVIF for the hero mark and dossier evidence on phones; field origins measured only near the viewport. Lab, home mobile: 47 → 99.
+- **Method chapter.** On wide screens the Method section pins for three beats of scrolling (calm, turbulent, settled) while its reference holds.
+- **The full stop is the reference.** The hero is the field, full-bleed, pinned to the full stop of “The reference remains.”; the mark stands in the world.
+- **Dynamism** (benchmark: openrouter.ai, owner's choice), from true material only: drifting portfolio glyphs, a numbers row counted from the portfolio, a status rail of real postures, a self-walking map readout, and a self-running request trace (illustrative) in Local intelligence.
+- **Phones and tablets.** The hero leads with the claim, so the full stop and its field are in the first view; the method becomes a flow (the field wakes round the mark, each line lights as it is reached) where the pinned chapter does not fit.
+- **The map's field.** On wide screens the portfolio map stands on its own field, its reference the zero at the centre; the world bends round whichever entry the readout shows.
+- **Work and dossiers.** Tile art reads at rest and at full strength on hover or focus, the field kept to the rim; wide key art is no longer cropped. Dossier headings stay beside their sections, with a reading line, over the entry's own world, which now continues behind the document's left column.
+- **Method beats.** Three distinct worlds: calm, turbulent, then the reference widening into calm rings; the pinned track is shorter (200 svh).
+- **Chrome.** The pause control shows on every page (inner pages were hiding it); the phone nav pill keeps clear of the screen edges; the footer reads as one row per kind of link.
+- **Map walk.** The readout shows its clock (a hairline that fills until the next entry) and no longer stops when the page scrolls a node under a resting cursor.
+- **Closing bookend.** “Return to zero. Begin again.” carries its own field, which drains to the bare reference as the visitor arrives.
+- **About.** One line of the page's own copy pulled onto a live field, its origin on the full stop.
+- **Budgets.** Every script the home runs is counted (boot path ≤ 64 KB, ambient modules ≤ 10 KB, uncompressed).
+- **Social card** rebuilt from the headline, the mark and the field.
+- **Group colours** (owner decision): products, clients, community and agent skills each get a category hue on the map and the field index.
+- **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
+- **Deslop.** No frosted glass, drop shadows or glow filters; near-square frames; numbered text links instead of pill filters.
+- **Docs.** `design.md` matches the build; superseded specs moved to `docs/archive/`; `assets/PROVENANCE.md`; `docs/redesign/`.
+
 ### AWS Activate mention parked (2026-11-26)
 
 - The homepage "Supported by" wall no longer names AWS Activate. It shipped as plain text in #94 and was reverted the same day at the owner's direction: a text-only entry reads as a placeholder sitting next to real program badges, and the AWS mark itself cannot be used to fix that — AWS licenses its marks to customers, APN partners and SCA signatories and requires prior written permission for anything else, which includes the Activate mark (Trademark Guidelines §3(d), §4, §9).

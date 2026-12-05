@@ -628,6 +628,92 @@ if (!/application\/ld\+json/.test(kubrickPage) || !/"@type":\s*"SoftwareApplicat
   fail('skills/kubrick.html', 'SoftwareApplication JSON-LD is missing');
 }
 
+// The reference field (intent/2026-12-04-reference-field.md, design.md § The reference field and § Motion system).
+// Static frames match the maths; every field host carries its static frame; the maths keeps its brand contract.
+try {
+  execFileSync(process.execPath, [path.join(root, 'scripts/field/build.mjs'), '--check'], { stdio: 'pipe' });
+} catch (error) {
+  fail('assets/field', `static field frames are out of date\n${error.stderr || error.stdout || ''}`);
+}
+try {
+  execFileSync(process.execPath, ['--test', path.join(root, 'scripts/field/field.test.mjs')], { stdio: 'pipe' });
+} catch (error) {
+  fail('scripts/field/field.test.mjs', `tests failed\n${error.stdout || ''}${error.stderr || ''}`);
+}
+for (const file of [...new Set([...htmlFiles, ...manifestPages])]) {
+  if (!exists(file)) continue;
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  for (const host of html.match(/<div class="[^"]*\bfield\b[^"]*"[^>]*data-field="[^"]+"[^>]*>[\s\S]*?<\/div>/g) || []) {
+    if (!/aria-hidden="true"/.test(host.slice(0, host.indexOf('>')))) fail(file, 'a field host must be aria-hidden (it is decoration)');
+    const img = host.match(/<img class="field__static" src="([^"]+)" alt=""/);
+    if (!img) fail(file, 'a field host needs its static frame: <img class="field__static" … alt="">');
+    else if (!exists(path.normalize(path.join(path.dirname(file), img[1])))) fail(file, `static field frame is missing: ${img[1]}`);
+  }
+}
+if (!/class="hero-grid field" data-field="reference" data-field-origin="\.hero__ref"/.test(index) || !/<span class="hero__ref" aria-hidden="true">/.test(index)) {
+  fail('index.html', 'the hero must carry the reference field, pinned to the headline\'s full stop');
+}
+// Hero numbers must equal the map's own entries (they are evidence, not marketing).
+{
+  const groupCount = (g) => ((index.match(new RegExp(`<div class="map__group map__group--${g}">[\\s\\S]*?</ul></div>`)) || [''])[0].match(/<li class="node"/g) || []).length;
+  const mapBlock = (index.match(/<div class="map" data-map>[\s\S]*?<\/section>/) || [''])[0];
+  const want = { products: groupCount('products'), live: (mapBlock.match(/class="live-tag"/g) || []).length, skills: groupCount('skills'), clients: groupCount('clients') };
+  for (const [k, n] of Object.entries(want)) {
+    const shown = (index.match(new RegExp(`<dd data-count="${k}">(\\d+)</dd>`)) || [])[1];
+    if (shown === undefined) fail('index.html', `hero number "${k}" is missing`);
+    else if (Number(shown) !== n) fail('index.html', `hero number "${k}" says ${shown} but the map lists ${n}`);
+  }
+}
+if (!/<button class="motion-toggle"[^>]*data-motion-toggle[^>]*aria-pressed=/.test(index)) fail('index.html', 'the hero needs its pause control beside the field (WCAG 2.2.2)');
+if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-motion: reduce/.test(siteJs) || !/foot__meta/.test(siteJs)) {
+  fail('site.js', 'the motion preference must follow the OS, remember the visitor\'s choice, and add the pause control to every footer');
+}
+// The pause control is hidden while <html> lacks the js class; only the home sets it in its head, so site.js
+// (on every page) must set it too, or inner pages with live fields lose their only pause control.
+{
+  const siteCss = fs.readFileSync(path.join(root, 'site.css'), 'utf8');
+  if (/html:not\(\.js\)\s*\.motion-toggle\s*\{[^}]*display:\s*none/.test(siteCss) && !/document\.documentElement\.classList\.add\('js'\)/.test(siteJs)) {
+    fail('site.js', 'site.css hides the pause control until <html> has the js class, so site.js must add it on every page (WCAG 2.2.2)');
+  }
+}
+// Performance budget: nothing from three.js on the first view; first-party JS on the home stays small.
+if (/<script[^>]*type="module"[^>]*src="(?:aperture-3d|marks-3d)\.js"/.test(index)) fail('index.html', 'three.js marks must load lazily from home.js, not as module tags');
+const homeBoot = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'assets/field/field-core.js'];
+const homeAmbient = ['assets/field/drift.js', 'trace.js']; // the hero drift and the request trace
+const bytesOf = (list) => list.reduce((sum, f) => sum + (exists(f) ? fs.statSync(path.join(root, f)).size : 0), 0);
+const homeJsBytes = bytesOf(homeBoot);
+if (homeJsBytes > 64 * 1024) fail('home', `first-party JS on the home is ${(homeJsBytes / 1024).toFixed(1)} KB; budget is 64 KB (design.md § Budgets)`);
+const ambientJsBytes = bytesOf(homeAmbient);
+if (ambientJsBytes > 10 * 1024) fail('home', `the home's ambient modules are ${(ambientJsBytes / 1024).toFixed(1)} KB; budget is 10 KB (design.md § Budgets)`);
+// nothing the home runs goes uncounted: every script tag and every local dynamic import (three.js marks aside)
+{
+  const counted = new Set([...homeBoot, ...homeAmbient]);
+  const homeJsSrc = fs.readFileSync(path.join(root, 'home.js'), 'utf8');
+  const loaded = [...index.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/g)].map((m) => m[1]).concat([...homeJsSrc.matchAll(/import\('\.\/([^']+\.js)'\)/g)].map((m) => m[1]));
+  for (const f of loaded) if (!/^(aperture-3d|marks-3d)\.js$/.test(f) && !counted.has(f)) fail('home', `${f} runs on the home but is not counted in a JS budget (design.md § Budgets)`);
+}
+for (const f of fs.readdirSync(path.join(root, 'assets/field')).filter((n) => n.endsWith('.svg'))) {
+  const kb = fs.statSync(path.join(root, 'assets/field', f)).size / 1024;
+  const budget = f.startsWith('sig-') ? 40 : 80; // signatures are tiles; studio and reference frames cover a hero
+  if (kb > budget) fail(`assets/field/${f}`, `static frame is ${kb.toFixed(1)} KB; budget is ${budget} KB`);
+}
+// The field and the walkthrough make no network request and name no third party.
+for (const f of ['assets/field/field-core.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'local-walk.js', 'work-index.js']) {
+  if (!exists(f)) { fail(f, 'missing'); continue; }
+  const js = fs.readFileSync(path.join(root, f), 'utf8');
+  if (/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(js)) fail(f, 'must make no network request');
+  if (/https?:\/\//.test(js)) fail(f, 'must not reference an external URL');
+}
+if (localIntel) {
+  if (!/Illustrative walkthrough/.test(localIntel) || !/connects to nothing/.test(localIntel) || !/synthetic data/i.test(localIntel)) {
+    fail('local-intelligence.html', 'the walkthrough must be labelled illustrative, synthetic, and connected to nothing');
+  }
+  const steps = (localIntel.match(/<ol class="walk__steps"[\s\S]*?<\/ol>/) || [''])[0];
+  if ((steps.match(/<li data-step=/g) || []).length !== 7) fail('local-intelligence.html', 'the walkthrough needs its seven steps as a plain list for no-JS readers');
+  if (!/src="local-walk\.js"/.test(localIntel)) fail('local-intelligence.html', 'local-walk.js is not loaded');
+}
+if (!/data-field-index/.test(work) || !/src="work-index\.js"/.test(work)) fail('work.html', 'the field index (built from the catalogue) is missing');
+
 if (failures.length) {
   console.error(`Zero State validation failed (${failures.length}):`);
   failures.forEach((message) => console.error(`- ${message}`));
