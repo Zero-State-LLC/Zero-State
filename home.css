@@ -14,8 +14,9 @@
   .nav__menu { margin-inline-start: 0; }
 }
 
-/* No content-visibility here: its skipped-subtree geometry made contrast tooling report overlaps that
-   never render (2026-12-04), and lazy measurement already keeps first layout cheap. */
+/* Sections after the map skip layout until they near the viewport. The method and the map are never
+   skipped: skipping them made contrast tooling report an overlap that never renders (2026-12-04). */
+.local, .programs, .principles, .closing { content-visibility: auto; contain-intrinsic-size: auto 48rem; }
 
 /* ---------- hero ---------- */
 .hero {

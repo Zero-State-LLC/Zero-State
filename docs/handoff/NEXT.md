@@ -10,10 +10,12 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
 
-**Score.** Independent review 6.9 → 7.4 against a 9.5 target; lab perf 47 → 99 on the home (mobile). Details: `docs/redesign/scorecard.md`.
+**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then 7.4 from a fresh reviewer, against a 9.5 target; the hero was then rebuilt around its main criticism and has not been re-scored yet. Details: `docs/redesign/scorecard.md`.
+
+**Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review (done: full-stop hero, method chapter, docked walkthrough).
 
 **What the owner decides on the PR.**
-1. Brand review: the field as the hero environment (it replaces the perspective grid and the orbit rings) and the per-entry signatures.
+1. Brand review: the field as the hero (full-bleed, its origin on the full stop of “The reference remains.”; it replaces the perspective grid and the orbit rings), the method chapter, and the per-entry signatures.
 2. 3D marks on phones: static by default, 3D on first touch of the mark (was: always 3D).
 3. The archived specs in `docs/archive/` (restore any you want back).
 4. Whether the supported-by wall's mismatched partner logos can be given one treatment (each partner's brand rules decide).
