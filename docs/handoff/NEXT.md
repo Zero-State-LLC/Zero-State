@@ -10,7 +10,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
 
-**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9 → 7.6 → 7.7 → 8.4, against a 9.5 target; the round-7 defects and levers are acted on and not yet re-scored. Details and the latest round: `docs/redesign/scorecard.md`.
+**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9 → 7.6 → 7.7 → 8.4 → 8.0 (rounds 6–8 put the spread at about ±0.4: a branch around 8), against a 9.5 target; the round-8 defects are fixed and not yet re-scored. Details and the latest round: `docs/redesign/scorecard.md`.
 
 **Owner's dynamism benchmark.** openrouter.ai (2026-12-04): a hero that never stops, live-feeling numbers, a working interface in each section — matched here with true material only (`design.md` § Dynamism benchmark).
 
@@ -32,4 +32,4 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 4. `privacy.html` §12 still says no first-party analytics (legal copy; owner).
 5. `roost.html` (the standalone game page, untouched by this branch) fails three axe rules: a 3.4:1 red label (`#new-case`), a heading-order skip in `#clues-panel`, and a scrollable grid without focusable content on phones. Fix in its own change.
 6. A live data source for dynamism (release events or build status from the repositories) is the remaining lever against the OpenRouter benchmark; it needs the owner's choice of what to publish.
-7. The home's boot-path JS is at 63.9 of its 64 KB budget. The next home feature should first free bytes: the cleanest is to move the per-entry `SIGNATURES` out of `assets/field/field-core.js` into a module only dossiers and the field index load.
+7. The home's boot-path JS is at 63.97 of its 64 KB budget (34 bytes spare). The next home feature should first free bytes: the cleanest is to move the per-entry `SIGNATURES` out of `assets/field/field-core.js` into a module only dossiers and the field index load.
