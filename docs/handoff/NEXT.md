@@ -10,9 +10,11 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
 
-**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then 7.4 from a fresh reviewer, against a 9.5 target; the hero was then rebuilt around its main criticism and has not been re-scored yet. Details: `docs/redesign/scorecard.md`.
+**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9, against a 9.5 target. Details and the latest round: `docs/redesign/scorecard.md`.
 
-**Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review (done: full-stop hero, method chapter, docked walkthrough).
+**Owner's dynamism benchmark.** openrouter.ai (2026-12-04): a hero that never stops, live-feeling numbers, a working interface in each section — matched here with true material only (`design.md` § Dynamism benchmark).
+
+**Owner decisions already made (in chat, 2026-12-04).** Colour-code the portfolio groups (done, `design.md` § Theme). Iterate further before review (done: full-stop hero, method chapter, drift, numbers, request trace, docked walkthrough, tile art). OpenRouter as the dynamism benchmark.
 
 **What the owner decides on the PR.**
 1. Brand review: the field as the hero (full-bleed, its origin on the full stop of “The reference remains.”; it replaces the perspective grid and the orbit rings), the method chapter, and the per-entry signatures.
