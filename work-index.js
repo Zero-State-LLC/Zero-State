@@ -108,12 +108,16 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine || motion.tier < 2 || !('WebGL2RenderingContext' in window)) return;
   let mod = null, current = null, ctl = null;
+  const pending = new Map(); // host -> teardown still waiting out the cross-fade
+  const finish = (field) => { const p = pending.get(field); if (p) { clearTimeout(p.timer); pending.delete(field); p.c?.destroy(); } };
   const base = document.querySelector('script[src$="work-index.js"]')?.src || location.href;
   const wake = (tile) => {
     if (motion.still || current === tile) return;
     sleep();
     current = tile;
     const field = tile.querySelector('.idx__field');
+    // back on a tile within the cross-fade: end the old renderer now, so its late destroy() cannot hide the new one
+    finish(field);
     mod = mod || import(new URL('assets/field/field-gl.js', base).href);
     mod.then((m) => {
       if (current !== tile) return;
@@ -125,7 +129,8 @@
     const field = current.querySelector('.idx__field');
     field.classList.remove('field--live');
     const c = ctl; ctl = null; current = null;
-    setTimeout(() => c?.destroy(), 400);
+    finish(field);
+    pending.set(field, { c, timer: setTimeout(() => finish(field), 400) });
   };
   groupsOut.addEventListener('pointerover', (e) => { const t = e.target.closest('.idx__tile'); if (t) wake(t); });
   groupsOut.addEventListener('pointerleave', sleep);
