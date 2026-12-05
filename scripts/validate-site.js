@@ -567,6 +567,10 @@ if (loadsGa4 && (!/G-VLZZK7RHW2/.test(siteJs) || !/GA_MEASUREMENT_ID/.test(siteJ
 if (loadsGa4 && (!/G-VLZZK7RHW2/.test(privacy) || !/googletagmanager\.com/.test(privacy) || !/gtag/.test(privacy) || !/production host zer0state\.com only/.test(privacy))) {
   fail('privacy.html', 'site.js loads Google Analytics 4, so §2.3 must disclose gtag from googletagmanager.com, measurement ID G-VLZZK7RHW2, and the production host only');
 }
+// and the other way round: once site.js stops loading GA4, the policy must stop saying it does
+if (!loadsGa4 && (/G-VLZZK7RHW2/.test(privacy) || /googletagmanager/i.test(privacy))) {
+  fail('privacy.html', 'site.js does not load Google Analytics 4, so the policy must not describe it (measurement ID or googletagmanager.com)');
+}
 for (const file of servedSources.filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   if (/<script\b[^>]*\bsrc=["'][^"']*googletagmanager\.com/i.test(html)) {

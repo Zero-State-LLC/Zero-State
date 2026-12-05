@@ -4,6 +4,10 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Google Analytics 4 removed (2026-12-05)
+
+- The site no longer loads Google Analytics 4 (`gtag.js`, 180 KB, and its cookie). Cloudflare Web Analytics, which is cookieless and aggregate-only, still counts visits. The privacy policy (§2.3, §12) and the Ask assistant's knowledge base say so, and `npm test` fails if the policy mentions GA4 while `site.js` doesn't load it.
+
 ### Lighter drift (2026-12-05)
 
 - The hero's drifting glyphs use about half the main-thread time: 30 fps, the field's direction sampled ten times a second, styles written only when they change. They look and move the same.

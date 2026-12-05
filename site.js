@@ -23,22 +23,6 @@
     document.body.appendChild(beacon);
   }
 
-  // Google Analytics 4 (privacy.html §2.3), production host only; the gtag URL stays out of HTML. Calls queue
-  // at once; the 180 KB tag loads after the page has loaded and the browser is idle, never against the first view.
-  const GA_MEASUREMENT_ID = 'G-VLZZK7RHW2';
-  if (location.hostname === 'zer0state.com') {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID);
-    addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-      document.head.append(s);
-    }, { timeout: 4000 }), { once: true });
-  }
-
   // Motion — one preference for every ambient and expressive motion on the site (design.md § Motion system).
   // Default follows the OS (prefers-reduced-motion); the visitor's own choice, once made, wins and is
   // remembered on this device. `still` stops ambient motion; functional feedback (focus, state) stays.
