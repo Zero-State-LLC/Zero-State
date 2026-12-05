@@ -1,9 +1,7 @@
-// Zero State · home — orbital map readout and the principles static (shared chrome lives in site.js).
+// Zero State · home — marks, drift, numbers, rail, method chapter, closing, map walk, tour (chrome: site.js).
 (() => {
-  // 3D marks (expressive tier): three.js is ~690 KB, so it never runs before the visitor acts. On a capable
-  // fine-pointer device the hero mark loads on the first pointer move, scroll or key press, and the method
-  // and enclosure marks load as their sections approach. On touch or lighter devices the flat marks stay
-  // and the hero mark turns 3D the first time someone reaches for it. Save-Data and tier 0 never load it.
+  // 3D marks (expressive): three.js (~690 KB) loads only after the visitor acts: fine pointers on their first
+  // input (method and enclosure marks as they near), touch on the first tap of the mark. Tier 0: never.
   const stage = document.querySelector('.stage');
   const motion = window.zsMotion || { tier: 2 };
   const can3d = motion.tier > 0 && ('WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window);
@@ -109,9 +107,8 @@
     }
   }
 
-  // Status rail (ambient): every entry's real posture, from the map's own nodes (one source of truth),
-  // drifting slowly under the hero. Decorative for assistive tech: the map and the catalogue carry the same
-  // facts. Pauses on hover, with the pause control and under reduced motion.
+  // Status rail (ambient): every entry's real posture, read from the map's nodes. Decorative for assistive
+  // tech (the map and catalogue carry the same facts); pauses on hover, with the pause control and reduced motion.
   const rail = document.querySelector('[data-rail]');
   const mapNodes = [...document.querySelectorAll('.map .node')];
   if (rail && mapNodes.length) {
@@ -135,9 +132,26 @@
     rail.append(track);
   }
 
-  // The method as a chapter: three beats over a pinned stage (design.md § Motion system, narrative).
-  // Wide and tall enough, with motion on at load or resumed later. Pausing keeps the layout (no jump) and
-  // stills the field; the beats still follow the visitor's own scrolling.
+  // Closing bookend (narrative): as the section arrives, the world drains to zero and only the reference
+  // circles round "Begin again." remain. Follows the visitor's scrolling; paused motion holds it.
+  const closingField = document.querySelector('.closing__field');
+  const closing = closingField?.closest('.closing');
+  if (closing && closingField) {
+    let ctick = 0;
+    const drive = () => {
+      ctick = 0;
+      if (window.zsMotion && window.zsMotion.still) return;
+      const r = closing.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / Math.max(1, innerHeight * 0.9)));
+      const e = p * p * (3 - 2 * p);
+      closingField.dispatchEvent(new CustomEvent('zs:field', { detail: { amp: 1.4 * (1 - e), t: 4 * e } }));
+    };
+    addEventListener('scroll', () => { if (!ctick) ctick = requestAnimationFrame(drive); }, { passive: true });
+    closingField.addEventListener('zs:field-ready', drive);
+  }
+
+  // The method as a chapter: three beats over a pinned stage (design.md § Motion system). Pausing keeps the
+  // layout (no jump) and stills the field; the beats still follow the visitor's scrolling.
   const chapter = document.querySelector('[data-chapter]');
   if (chapter) {
     const fits = matchMedia('(min-width: 60rem) and (min-height: 44rem)');

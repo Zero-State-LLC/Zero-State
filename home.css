@@ -635,6 +635,14 @@
 }
 .closing h2 { font: 200 var(--text-display)/1 var(--font-display); letter-spacing: -0.04em; overflow-wrap: anywhere; }
 .closing h2 span { color: var(--color-ink-2); }
+/* the bookend: a field pinned to the last full stop; as the visitor arrives the world's turbulence drains
+   away until only the reference circles remain — the page returns to zero (home.js drives it) */
+.closing { overflow: hidden; }
+.closing__ref { display: inline-block; width: 0.14em; height: 0.14em; margin-inline-start: 0.12em; border-radius: 50%; background: var(--color-accent); vertical-align: 0.12em; }
+.closing__field { --fx: 60cqw; --fy: 40cqh; --fu: 8rem; opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 110% 120% at var(--fx) var(--fy), #000 40%, transparent 85%);
+  mask-image: radial-gradient(ellipse 110% 120% at var(--fx) var(--fy), #000 40%, transparent 85%); }
+.closing h2 { text-shadow: 0 0 0.32em rgb(18 16 14 / 0.95), 0 0 0.1em rgb(18 16 14); }
 .closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); }
 .closing__note { color: var(--color-muted); font: 400 var(--text-xs)/1.5 var(--font-mono); letter-spacing: 0.04em; }
 

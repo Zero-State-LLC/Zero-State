@@ -670,8 +670,20 @@ if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-mo
 }
 // Performance budget: nothing from three.js on the first view; first-party JS on the home stays small.
 if (/<script[^>]*type="module"[^>]*src="(?:aperture-3d|marks-3d)\.js"/.test(index)) fail('index.html', 'three.js marks must load lazily from home.js, not as module tags');
-const homeJsBytes = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'assets/field/field-core.js'].reduce((sum, f) => sum + (exists(f) ? fs.statSync(path.join(root, f)).size : 0), 0);
+const homeBoot = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'assets/field/field-core.js'];
+const homeAmbient = ['assets/field/drift.js', 'trace.js']; // the hero drift and the request trace
+const bytesOf = (list) => list.reduce((sum, f) => sum + (exists(f) ? fs.statSync(path.join(root, f)).size : 0), 0);
+const homeJsBytes = bytesOf(homeBoot);
 if (homeJsBytes > 64 * 1024) fail('home', `first-party JS on the home is ${(homeJsBytes / 1024).toFixed(1)} KB; budget is 64 KB (design.md § Budgets)`);
+const ambientJsBytes = bytesOf(homeAmbient);
+if (ambientJsBytes > 10 * 1024) fail('home', `the home's ambient modules are ${(ambientJsBytes / 1024).toFixed(1)} KB; budget is 10 KB (design.md § Budgets)`);
+// nothing the home runs goes uncounted: every script tag and every local dynamic import (three.js marks aside)
+{
+  const counted = new Set([...homeBoot, ...homeAmbient]);
+  const homeJsSrc = fs.readFileSync(path.join(root, 'home.js'), 'utf8');
+  const loaded = [...index.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/g)].map((m) => m[1]).concat([...homeJsSrc.matchAll(/import\('\.\/([^']+\.js)'\)/g)].map((m) => m[1]));
+  for (const f of loaded) if (!/^(aperture-3d|marks-3d)\.js$/.test(f) && !counted.has(f)) fail('home', `${f} runs on the home but is not counted in a JS budget (design.md § Budgets)`);
+}
 for (const f of fs.readdirSync(path.join(root, 'assets/field')).filter((n) => n.endsWith('.svg'))) {
   const kb = fs.statSync(path.join(root, 'assets/field', f)).size / 1024;
   const budget = f.startsWith('sig-') ? 40 : 80; // signatures are tiles; studio and reference frames cover a hero
