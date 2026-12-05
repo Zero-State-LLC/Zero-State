@@ -150,7 +150,7 @@
     timer = setTimeout(step, 4200);
   };
   const vis = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    es.forEach((e) => (e.intersectionRatio >= 0.6 ? seen.add(e.target) : seen.delete(e.target)));
     if (auto && (!current || !seen.has(current))) step();
   }, { threshold: 0.6 });
   tiles.forEach((t) => vis.observe(t));
