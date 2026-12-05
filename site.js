@@ -122,7 +122,7 @@
         }).catch(() => { /* static frame stays */ });
       });
     }, { rootMargin: '200px' });
-    fields.forEach((f) => io.observe(f));
+    fields.filter((f) => f.dataset.fieldLive !== 'off').forEach((f) => io.observe(f));
   };
   let fieldsStarted = false;
   const maybeStart = () => { if (!fieldsStarted && !motion.still) { fieldsStarted = true; idle(startFields); } };

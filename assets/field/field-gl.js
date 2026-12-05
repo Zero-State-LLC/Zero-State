@@ -192,7 +192,7 @@ export function mountField(host, opts = {}) {
   }
 
   return {
-    setStill(v) { still = !!v; dirty = true; wake(); },
+    setStill(v) { still = !!v; if (still) { push.ts = 0; push.s = 0; } dirty = true; wake(); },
     destroy,
     get tier() { return tier; },
     get scale() { return scale; }

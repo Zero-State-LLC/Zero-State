@@ -55,28 +55,6 @@
 }
 .stage picture { position: relative; z-index: 1; }
 .aperture-mark { width: 100%; height: auto; }
-.stage__orbits {
-  position: absolute;
-  z-index: 0;
-  left: 50.8%;
-  top: 48.7%;
-  width: 172%;
-  height: auto;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  overflow: visible;
-  pointer-events: none;
-}
-.orb { transform-box: view-box; transform-origin: 50% 50%; }
-.orb circle, .orb path, .orb line { fill: none; stroke: var(--color-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.orb--crosshair path { stroke: var(--color-rule-2); }
-.orb--c line { stroke: var(--color-grid); }
-.orb .orb__node { fill: var(--color-ink-2); stroke: none; }
-.orb .orb__node--lit { fill: var(--color-accent); }
-.orb--a { transform: rotate(calc(var(--spin) * 1.6)); }
-.orb--b { transform: rotate(calc(var(--spin) * -1)); }
-.orb--c { transform: rotate(calc(var(--spin) * 0.45)); }
-
 .hero__copy { display: grid; gap: var(--space-lg); min-width: 0; }
 .hero__kicker {
   color: var(--color-muted);
@@ -536,31 +514,7 @@
   transition: --clear 1800ms var(--ease-out);
 }
 .principles.is-revealed .principles__static { --clear: 16%; }
-.principles__static::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  opacity: 0.16;
-  mix-blend-mode: screen;
-  animation: tv-static 640ms steps(1, end) infinite;
-}
-.principles__static::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(to bottom, var(--color-scanline) 0 1px, transparent 1px 3px);
-}
-@keyframes tv-static {
-  0% { transform: translate(0, 0); }
-  14% { transform: translate(-9%, 6%); }
-  28% { transform: translate(7%, -11%); }
-  42% { transform: translate(-4%, 13%); }
-  57% { transform: translate(12%, 3%); }
-  71% { transform: translate(-13%, -5%); }
-  85% { transform: translate(5%, 9%); }
-}
+.principles__static.field { z-index: -1; opacity: 0.55; contain: none; }
 .principles__mark { position: relative; justify-self: center; width: min(14rem, 62vw); margin: var(--space-lg) 0; }
 /* the mark, redrawn as a vector: crisp at any size, parts move on their own */
 .m4 { display: block; width: 100%; height: auto; overflow: visible; animation: mark-float 7s var(--ease-in-out) infinite alternate; }
@@ -638,13 +592,11 @@
 /* scroll-linked: the world moves, the reference remains (pointer-fine, ≥40rem) */
 @media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .stage__orbits { animation: hero-spin linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
     .hero__moves-inner { animation: drift linear both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
     .map { animation-play-state: running; }
     .principles__mark { animation: principles-spin linear both; animation-timeline: --principles; }
   }
 }
-@keyframes hero-spin { to { --spin: 140deg; } }
 @keyframes drift { to { translate: 26% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -666,12 +618,3 @@
 .has-3d .svg-3d:active { cursor: grabbing; }
 .mark-3d { position: absolute; z-index: 1; pointer-events: none; }
 
-/* The hero orbit rings also turn slowly at rest; the scroll-linked turn (--spin) adds on top. */
-@property --idle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes orb-idle { to { --idle: 360deg; } }
-@media (prefers-reduced-motion: no-preference) {
-  .orb--a, .orb--b, .orb--c { animation: orb-idle 60s linear infinite; }
-  .orb--a { transform: rotate(calc(var(--spin) * 1.6 + var(--idle))); }
-  .orb--b { transform: rotate(calc(var(--spin) * -1 - var(--idle) * 0.6)); }
-  .orb--c { transform: rotate(calc(var(--spin) * 0.45 + var(--idle) * 0.2)); }
-}

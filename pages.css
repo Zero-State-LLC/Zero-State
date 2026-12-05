@@ -37,12 +37,12 @@
 /* citation links (article titles) may wrap; buttons and nav never do */
 .dossier__links a { white-space: normal; overflow-wrap: anywhere; }
 .dossier__symbol { position: relative; order: -1; justify-self: center; width: min(62vw, 18rem); aspect-ratio: 1; margin: 0; }
-.dossier__orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dossier__orbits * { fill: none; stroke: var(--color-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.dossier__orbits .orb__node { fill: var(--color-ink-2); stroke: none; }
-.dossier__orbits .orb__node--lit { fill: var(--color-accent); }
-.dossier__ring { transform-box: view-box; transform-origin: 50% 50%; transform: rotate(var(--spin)); }
-.dossier__glyph { position: absolute; inset: 27%; color: var(--color-ink); view-transition-name: zs-symbol; }
+/* each entry's own field (field-core.js SIGNATURES), origin on its glyph; it fades before the copy */
+.dossier__field { --fx: 50%; --fy: 10rem; --fu: 6rem;
+  -webkit-mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4));
+  mask-image: radial-gradient(circle at var(--fx) var(--fy), #000 calc(var(--fu) * 1.1), transparent calc(var(--fu) * 3.4)); }
+.field--sig .field__static { width: calc(var(--fu) * 8); }
+.dossier__glyph { position: absolute; inset: 30%; color: var(--color-ink); view-transition-name: zs-symbol; }
 .dossier__glyph .glyph { stroke-width: 1.7; }
 
 .dossier__evidence {
@@ -100,6 +100,7 @@
 @media (min-width: 62rem) {
   .dossier__hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); align-items: center; padding-top: var(--space-2xl); }
   .dossier__symbol { order: 0; width: min(100%, 24rem); }
+  .dossier__field { --fx: 78%; --fy: 50%; --fu: 9rem; }
   .dossier__section { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-2xl); align-items: start; }
 }
 
@@ -192,12 +193,7 @@
   .entry { grid-template-columns: 56px minmax(0, 1fr) 220px; }
 }
 
-@media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .dossier__orbits { animation: dossier-spin linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-  }
-}
-@keyframes dossier-spin { to { --spin: 120deg; } }
+
 @media (prefers-reduced-motion: reduce) {
   .dossier__ring { transform: none !important; }
 }
@@ -294,4 +290,71 @@
   color: var(--color-muted);
   font-size: var(--text-xs);
   text-align: left;
+}
+
+/* ---------- Local intelligence · the illustrative walkthrough (local-walk.js) ----------
+   A diagram of one deployment and a stepper that walks one request through it. Hairlines on paper,
+   the brand's frame corners as the building, ember only on what is moving now. */
+.walk { display: grid; gap: var(--space-xl); padding: var(--space-2xl) var(--page-pad); border-bottom: 1px solid var(--color-rule-2); background: var(--color-paper-2); }
+.walk__head { display: grid; gap: var(--space-sm); max-width: 62ch; }
+.walk__head h2 { font: 200 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.03em; }
+.walk__lede { color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.5; }
+.walk__stage { display: grid; gap: var(--space-xl); align-items: start; }
+.walk__figure { display: grid; gap: var(--space-sm); margin: 0; min-width: 0; }
+.walk__map { width: 100%; height: auto; overflow: visible; }
+.walk__map text { fill: var(--color-muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; }
+.walk__map .wm__note { fill: var(--color-muted); opacity: 0.7; font-size: 9px; }
+.wm__frame path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
+.wm__zone { fill: var(--color-ink-2) !important; }
+.wm__zone--out { fill: var(--color-muted) !important; }
+.wm__boundary { fill: none; stroke: var(--color-rule); stroke-width: 1; stroke-dasharray: 2 5; }
+.wm__links path { fill: none; stroke: var(--color-rule); stroke-width: 1.25; transition: stroke var(--dur-short) var(--ease-out); }
+.wm__links .wm__out { stroke-dasharray: 4 6; }
+.wm__links .wm__trace { stroke-dasharray: 1 4; }
+.wm__links path.is-on { stroke: var(--color-accent); }
+.wm__node circle, .wm__node rect, .wm__node path { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1.25; transition: stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out); }
+.wm__node--out circle, .wm__node--out path { stroke: var(--color-muted); }
+.walk:not(.walk--cloud) .wm__node--out, .walk.walk--live:not(.walk--cloud) .wm__out { opacity: 0.35; }
+.wm__node.is-lit circle, .wm__node.is-lit rect, .wm__node.is-lit > path { stroke: var(--color-ink); fill: var(--color-paper-3); }
+.wm__node.is-lit text { fill: var(--color-ink); }
+.wm__node.is-warn circle, .wm__node.is-warn rect, .wm__node.is-warn > path { stroke: var(--color-accent); stroke-dasharray: 3 3; }
+.wm__packet { fill: var(--color-accent); }
+.wm__packet.is-idle { opacity: 0.4; }
+.walk:not(.walk--live) .wm__packet { display: none; }
+.walk__label { display: flex; gap: var(--space-xs); align-items: center; color: var(--color-muted); font: 500 var(--text-2xs)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.walk__label span { color: var(--color-accent); }
+.walk__panel { display: grid; gap: var(--space-lg); min-width: 0; }
+.walk__controls { display: grid; gap: var(--space-md); }
+.walk__choice { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; border: 0; min-width: 0; }
+.walk__choice legend { margin-bottom: var(--space-2xs); color: var(--color-muted); font: 500 var(--text-2xs)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.walk__choice label { display: flex; gap: var(--space-xs); align-items: center; min-height: 32px; color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; }
+.walk__choice input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-accent); }
+.walk__steps { display: grid; gap: var(--space-md); padding-inline-start: 1.25em; color: var(--color-ink-2); }
+.walk__steps h3 { color: var(--color-ink); font-size: var(--text-md); font-weight: 500; }
+.walk__steps li::marker { color: var(--color-accent); font-family: var(--font-mono); }
+.walk__live { display: grid; gap: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.walk__count { color: var(--color-muted); font: 500 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.08em; }
+.walk__narration { display: grid; gap: var(--space-sm); min-height: 11.5rem; align-content: start; color: var(--color-ink-2); line-height: 1.55; outline: none; }
+.walk__narration h3 { color: var(--color-ink); font: 300 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.walk__narration .button { justify-self: start; }
+.walk__docs { display: grid; gap: var(--space-2xs); padding: 0; list-style: none; font: 400 var(--text-xs)/1.5 var(--font-mono); }
+.walk__docs span, .walk__summary span:first-child { color: var(--color-ink); }
+.walk__docs em { color: var(--color-accent); font-style: normal; }
+.walk__summary { padding-left: var(--space-sm); border-left: 1px solid var(--color-accent); font: 400 var(--text-sm)/1.5 var(--font-mono); }
+.walk__summary span:first-child { margin-right: var(--space-xs); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--text-2xs); }
+.walk__redact { color: var(--color-muted); }
+.walk__draft { margin: 0; padding-left: var(--space-sm); border-left: 1px solid var(--color-rule); color: var(--color-ink); }
+.walk__draft cite { color: var(--color-muted); font-style: normal; font-family: var(--font-mono); font-size: var(--text-xs); }
+.walk__ok { color: var(--color-ink); }
+.walk__ok::before { content: "✓ "; color: var(--color-accent); }
+.walk__buttons { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.walk__buttons .button[disabled] { opacity: 0.45; cursor: default; }
+.walk__log h3 { display: flex; gap: var(--space-xs); align-items: baseline; margin-bottom: var(--space-xs); color: var(--color-muted); font: 500 var(--text-2xs)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.walk__log h3 span { text-transform: none; letter-spacing: 0; }
+.walk__entries { display: grid; gap: var(--space-3xs); padding: 0; list-style: none; color: var(--color-ink-2); font: 400 var(--text-xs)/1.5 var(--font-mono); }
+.walk__t { display: inline-block; min-width: 4.5em; color: var(--color-muted); }
+.walk__fine { max-width: 62ch; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
+@media (min-width: 62rem) {
+  .walk__stage { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-2xl); }
+  .walk__figure { position: sticky; top: 96px; }
 }
