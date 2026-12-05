@@ -10,7 +10,7 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
 
-**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9, against a 9.5 target. Details and the latest round: `docs/redesign/scorecard.md`.
+**Score.** Independent reviews 6.9 → 7.4 (same reviewer), then fresh reviewers 7.4 → 7.9 → 7.6 (within reviewer spread), against a 9.5 target; the round-5 defects are fixed and not yet re-scored. Details and the latest round: `docs/redesign/scorecard.md`.
 
 **Owner's dynamism benchmark.** openrouter.ai (2026-12-04): a hero that never stops, live-feeling numbers, a working interface in each section — matched here with true material only (`design.md` § Dynamism benchmark).
 

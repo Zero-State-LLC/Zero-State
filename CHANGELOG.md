@@ -14,6 +14,9 @@ All notable changes to the Zero State public website are documented here.
 - **Motion system.** Tokens and four motion classes; one pause control on every page that follows `prefers-reduced-motion` until the visitor chooses; device quality tiers.
 - **Performance.** three.js never loads before the visitor acts (on first pointer move, scroll or key press on capable fine-pointer devices; on first touch of the mark elsewhere); the field renders in a Worker; responsive AVIF for the hero mark and dossier evidence on phones; field origins measured only near the viewport. Lab, home mobile: 47 → 99.
 - **Method chapter.** On wide screens the Method section pins for three beats of scrolling (calm, turbulent, settled) while its reference holds.
+- **The full stop is the reference.** The hero is the field, full-bleed, pinned to the full stop of “The reference remains.”; the mark stands in the world.
+- **Dynamism** (benchmark: openrouter.ai, owner's choice), from true material only: drifting portfolio glyphs, a numbers row counted from the portfolio, a status rail of real postures, a self-walking map readout, and a self-running request trace (illustrative) in Local intelligence.
+- **Social card** rebuilt from the headline, the mark and the field.
 - **Group colours** (owner decision): products, clients, community and agent skills each get a category hue on the map and the field index.
 - **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
 - **Deslop.** No frosted glass, drop shadows or glow filters; near-square frames; numbered text links instead of pill filters.

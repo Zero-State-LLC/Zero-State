@@ -1,6 +1,6 @@
 # Scorecard — the reference field (2026-12-04)
 
-**Verdict: the 9.5 target is not met.** Independent reviewers (a separate model, Claude Sonnet 5.5, briefed without this session's own assessment) scored the branch **6.9**, then **7.4** after one round of fixes; fresh reviewers then gave **7.4** and, after the hero was rebuilt as the field and the dynamism benchmark added, **7.9**. The lab numbers below meet every performance and accessibility target. What keeps the visual score down is listed at the end, with what would move it.
+**Verdict: the 9.5 target is not met.** Independent reviewers (a separate model, Claude Sonnet 5.5, briefed without this session's own assessment) scored the branch **6.9**, then **7.4** after one round of fixes; fresh reviewers then gave **7.4**, **7.9** after the hero was rebuilt as the field and the dynamism benchmark added, and **7.6** on the next pass (within reviewer spread). The lab numbers below meet every performance and accessibility target. What keeps the visual score down is listed at the end, with what would move it.
 
 References named in every score: Active Theory, Resn, Locomotive, Antinomy (expression); Linear, Vercel (product craft).
 
@@ -27,6 +27,8 @@ References named in every score: Active Theory, Resn, Locomotive, Antinomy (expr
 
 **Round 4 (another fresh reviewer, full live coverage at 1440 and 390, benchmarked on openrouter.ai for dynamism): 7.9.** Originality 8.5, brand coherence 9, typography 7.5, composition 7, motion 8, dynamism 6.5, interaction 8, storytelling 8, assets 7, technical sophistication 8.5, mobile 7, accessibility (observed) 7.5, performance (perceived) 8, commercial clarity 8. Acted on after round 4: a working interface in the home's Local intelligence section (the request trace), a halo that keeps contour lines out of the headline's letters, fewer drifting glyphs, evidence art in every field-index tile, the phone walkthrough's diagram clear of the dock, and the method field behind its copy. Not yet re-scored after these changes. Rejected from round 4: “make the numbers tick with plausible live values” (fabricated data).
 
+**Round 5 (another fresh reviewer, full live coverage, same brief as round 4): 7.6.** Rounds 4 and 5 differ by 0.3 with only small changes between them, which is the spread to expect between reviewers. Highest: originality 8, brand coherence 8.5, technical sophistication 8, performance 8. Lowest: dynamism 6.5, mobile 6.5, composition 7, storytelling 7. It found real defects, all fixed after round 5: a console error (the trace's packet could read a frame timestamp earlier than its start and set `cx` to NaN), the map walk stopping when the page scrolled under a resting cursor, the method beats changing only a bullet (each beat now brings its own part of the copy forward), a dark band under the hero, weak contrast of tile status over art. Its biggest lever, an OpenRouter-style module from true data only, became the status rail of real postures under the hero. Not re-scored after these fixes.
+
 Round-1 problems: nav overlap fixed; work tiles and duplicate catalogue fixed; map readout mostly fixed; walkthrough partly fixed (the failure state was not reached in the reviewer's scripted run; see the verification below); evidence-art mismatch, footer and document pages partly fixed; dead zones and partner-logo mismatch not fixed (the logos follow each partner's brand rules).
 
 ## Measured (lab), before → after
@@ -35,8 +37,8 @@ Lighthouse 12.3.0, mobile profile (Moto G Power emulation, simulated slow 4G, 4�
 
 | Page | Perf | A11y | LCP | TBT | CLS | Transfer |
 |---|---|---|---|---|---|---|
-| Home (mobile) | 47 → **98** (median of 3: 87/98/99) | 96 → **100** | 5.2 s → **1.8 s** | 2,410 → **130 ms** | 0 → 0 | 595 → **≈235 KiB** |
-| Home (desktop) | 94 → **100** | 96 → **100** | 1.0 s → **0.4 s** | 180 → **20 ms** | 0 → 0 | 591 → 239 KiB |
+| Home (mobile) | 47 → **99** (median of 3: 99/99/99) | 96 → **100** | 5.2 s → **1.9 s** | 2,410 → **0 ms** | 0 → 0 | 595 → **≈240 KiB** |
+| Home (desktop) | 94 → **100** | 96 → **100** | 1.0 s → **0.4 s** | 180 → **10 ms** | 0 → 0 | 591 → 240 KiB |
 | Work | 97 → **98** (median of 3: 78/98/99) | 100 → 100 | 2.1 s → **1.8 s** | 100 → **130 ms** | 0 → **0** (all three runs) | 2,033 → **≈200 KiB** |
 | Local intelligence | 96 → **96–97** | 96 → **100** | 1.8 s → **1.7 s** | 210 → **190 ms** | 0 → 0 | 283 → 119 KiB |
 | HexWire | 95 → **97** (median) | 96 → **100** | 2.8 s → **2.4 s** | 100 → **20 ms** | 0 → 0 | 479 → 228 KiB |
