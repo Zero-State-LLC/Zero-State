@@ -138,4 +138,11 @@
     node.addEventListener('pointerenter', () => show(node));
     node.addEventListener('focusin', () => show(node));
   });
+  // The readout is never an empty box: it opens on the first product, without announcing it.
+  const first = map.querySelector('.map__group--products .node');
+  if (first) {
+    readout.removeAttribute('aria-live');
+    show(first);
+    setTimeout(() => readout.setAttribute('aria-live', 'polite'), 0);
+  }
 })();

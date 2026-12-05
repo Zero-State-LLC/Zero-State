@@ -52,7 +52,8 @@
       const status = document.createElement('span'); status.className = 'idx__status';
       const statusSrc = a.querySelector('.entry__status');
       if (statusSrc) status.append(...[...statusSrc.childNodes].map((c) => c.cloneNode(true)));
-      text.append(name, type, status);
+      const head = document.createElement('span'); head.className = 'idx__headline'; head.append(name, type);
+      text.append(head, status);
       tile.append(field, glyph, text);
       li.append(tile);
       list.append(li);
@@ -60,6 +61,25 @@
     groupsOut.append(group);
   }
   host.hidden = false;
+
+  // One page, two views: the field index, or the plain catalogue (the no-JS page). A link to a
+  // catalogue section, or the catalogue's own jump links, open the catalogue.
+  const catalogue = [...document.querySelectorAll('.cat__group')];
+  const views = [...host.querySelectorAll('[data-view]')];
+  const setView = (v) => {
+    groupsOut.hidden = v !== 'index';
+    catalogue.forEach((g) => { g.hidden = v !== 'catalogue'; });
+    views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  };
+  views.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && catalogue.some((g) => g.id === id || g.querySelector(`[id="${CSS.escape(id)}"]`))) setView('catalogue');
+  };
+  setView('index');
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  document.querySelectorAll('.cat__jump a').forEach((a) => a.addEventListener('click', () => setView('catalogue')));
 
   // One live field at a time, on the tile under the pointer or in focus.
   const motion = window.zsMotion || { tier: 2, still: false };

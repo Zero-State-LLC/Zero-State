@@ -37,7 +37,7 @@
         html: `<p>The private reader searches your own records (email, files, books) on your machines and pulls the passages that answer it:</p>${passages()}`,
         log: '3 passages found in your records' };
       case 2: return fail === 'machine'
-        ? { lit: ['model'], warn: ['model'], path: ['wm-read'], title: 'Read · the AI machine is down',
+        ? { lit: ['model'], warn: ['model'], flag: ['model', 'STANDBY MODEL · WORK QUEUED'], path: ['wm-read'], title: 'Read · the AI machine is down',
           html: '<p>The AI machine is down. A standby model takes over, and work queues instead of failing.</p><p>No document leaves the building while it does.</p>',
           log: 'Primary model offline → standby model; work queued, then read locally' }
         : { lit: ['model'], path: ['wm-read'], title: 'Read',
@@ -47,23 +47,23 @@
         if (!cloud) return { lit: ['model'], path: [], title: 'Plan · fully local',
           html: '<p>Fully local: the reply is planned on your own model, with no cloud at all. Nothing crosses the boundary.</p>',
           log: 'No cloud call (fully local)' };
-        if (fail === 'internet') return { lit: ['guard'], warn: ['cloud'], path: ['wm-guard'], title: 'Plan · the internet drops',
+        if (fail === 'internet') return { lit: ['guard'], warn: ['cloud'], flag: ['guard', 'QUEUED · NO FALLBACK'], path: ['wm-guard'], title: 'Plan · the internet drops',
           html: '<p>The internet drops. The planning call waits in a queue and resumes when the line is back.</p><p>Nothing falls back to another cloud service.</p>',
           log: 'Frontier model unreachable → call queued; no fallback service used' };
-        if (fail === 'guard') return { lit: ['guard'], warn: ['guard'], path: ['wm-guard'], title: 'Plan · a safety check fails',
+        if (fail === 'guard') return { lit: ['guard'], warn: ['guard'], cut: true, flag: ['guard', 'STOPPED · NOTHING SENT'], path: ['wm-guard'], title: 'Plan · a safety check fails',
           html: '<p>The leak guard finds something it cannot remove safely, so the system stops rather than send anything out.</p><p>The person who asked is told why. Nothing was sent.</p>',
           log: 'Leak guard blocked the call; nothing sent' };
         return { lit: ['guard', 'cloud'], path: ['wm-guard', 'wm-cloud'], title: 'Plan · with a frontier model',
           html: `<p>The leak guard checks the call first. The frontier model you chose sees a summary only, never a document, a client name or an account number:</p><p class="walk__summary"><span>Sent</span> 2 of 3 files lack a signed income form. <span class="walk__redact">[file numbers and names removed]</span></p>`,
           log: 'Leak guard: names and file numbers removed; summary sent to the frontier model' };
       case 4: return stopped
-        ? { lit: ['person'], warn: ['guard'], path: [], title: 'Draft · stopped',
+        ? { lit: ['person'], warn: ['guard'], cut: true, flag: ['guard', 'STOPPED · NOTHING SENT'], path: [], title: 'Draft · stopped',
           html: '<p>No draft was made from the blocked call. The person sees that the safety check stopped it, and why.</p>', log: 'Draft withheld after the blocked call' }
         : { lit: ['person'], path: ['wm-draft'], title: 'Draft',
           html: '<p>A draft answer comes back to the person who asked, and every figure cites its document and page:</p><blockquote class="walk__draft"><p>Two files are missing a signed income form: File 2417 <cite>(income form, page 3)</cite> and File 2432 <cite>(no income form in the file)</cite>.</p></blockquote>',
           log: 'Draft created with 2 citations' };
       case 5: return stopped
-        ? { lit: ['person'], path: [], title: 'Approve · nothing to approve', html: '<p>Nothing was drafted, so nothing waits for approval, and nothing leaves.</p>', log: 'No approval needed; nothing left the building' }
+        ? { lit: ['person'], warn: ['guard'], cut: true, path: [], title: 'Approve · nothing to approve', html: '<p>Nothing was drafted, so nothing waits for approval, and nothing leaves.</p>', log: 'No approval needed; nothing left the building' }
         : { lit: ['person'], path: [], title: 'Approve', approve: true,
           html: `<p>Every draft waits for a person. Nothing leaves without someone signing off.</p>${state.approved ? '<p class="walk__ok">Approved by you.</p>' : '<button class="button" type="button" data-walk-approve>Approve the draft</button>'}`,
           log: state.approved ? 'Draft approved by a person' : null };
@@ -108,6 +108,21 @@
       n.classList.toggle('is-warn', (s.warn || []).includes(n.dataset.node));
     });
     svg.querySelectorAll('.wm__links path').forEach((p) => p.classList.toggle('is-on', s.path.includes(p.id)));
+    // failure: a flag on the node it happened to, and a severed outbound link when nothing may leave
+    root.classList.toggle('walk--cut', !!s.cut);
+    const flag = svg.querySelector('.wm__flag');
+    if (s.flag) {
+      const node = svg.querySelector(`[data-node="${s.flag[0]}"]`);
+      const box = node.getBBox();
+      const m = node.transform.baseVal.consolidate()?.matrix;
+      const x = box.x + box.width / 2 + (m ? m.e : 0), y = box.y + (m ? m.f : 0) - 30;
+      const t = flag.querySelector('text');
+      t.textContent = s.flag[1];
+      const w = t.getComputedTextLength() + 16;
+      flag.querySelector('rect').setAttribute('width', w);
+      flag.setAttribute('transform', `translate(${Math.max(4, Math.min(x - w / 2, parseFloat(svg.getAttribute('viewBox').split(' ')[2]) - w - 4))} ${Math.max(4, y)})`);
+      flag.classList.add('is-on');
+    } else flag.classList.remove('is-on');
     root.classList.toggle('walk--cloud', state.cloud === 'on');
     travel(s.path);
     // log: every step up to here, in order
@@ -125,19 +140,21 @@
 
   // Phones get their own diagram: the same nodes stacked tall, so labels stay readable at 360 px.
   const TALL = {
-    viewBox: '0 0 360 640',
-    move: { person: [-20, -90], reader: [0, -90], records: [-170, -70], model: [-140, 40], log: [-310, 50], guard: [-270, 350], cloud: [-390, 436] },
-    d: { 'wm-ask': 'M98 110H228', 'wm-docs': 'M98 228L232 126', 'wm-read': 'M250 132V218', 'wm-guard': 'M250 262V450', 'wm-cloud': 'M250 492V534', 'wm-draft': 'M228 238C170 236 116 186 92 128', 'wm-log': 'M228 250L98 350' },
+    viewBox: '0 0 360 680',
+    move: { person: [-20, -90], reader: [0, -90], records: [-170, -70], model: [-140, 40], log: [-310, 50], guard: [-270, 350], cloud: [-390, 466] },
+    d: { 'wm-ask': 'M98 110H228', 'wm-docs': 'M98 228L232 126', 'wm-read': 'M250 132V218', 'wm-guard': 'M250 262V450', 'wm-cloud': 'M250 520V562', 'wm-draft': 'M228 238C170 236 116 186 92 128', 'wm-log': 'M228 250L98 350' },
     frame: 'M20 76V20h56M284 20h56v56M340 414v56h-56M76 470H20v-56',
     boundary: 'M76 470H226M274 470H284',
-    zone: [34, 44], out: [340, 520]
+    cut: 'M240 531l20 20M260 531l-20 20',
+    zone: [34, 44], out: [34, 500], outAnchor: 'start'
   };
   const wide = {
     viewBox: svg.getAttribute('viewBox'),
     d: Object.fromEntries([...svg.querySelectorAll('.wm__links path')].map((p) => [p.id, p.getAttribute('d')])),
     frame: svg.querySelector('.wm__frame path').getAttribute('d'),
     boundary: svg.querySelector('.wm__boundary').getAttribute('d'),
-    zone: [58, 64], out: [700, 64]
+    cut: svg.querySelector('.wm__cut path').getAttribute('d'),
+    zone: [58, 64], out: [700, 64], outAnchor: 'end'
   };
   const narrow = matchMedia('(max-width: 39.99rem)');
   const layout = () => {
@@ -152,7 +169,8 @@
     svg.querySelector('.wm__boundary').setAttribute('d', L.boundary);
     const [zone, out] = svg.querySelectorAll('.wm__zone');
     zone.setAttribute('x', L.zone[0]); zone.setAttribute('y', L.zone[1]);
-    out.setAttribute('x', L.out[0]); out.setAttribute('y', L.out[1]);
+    out.setAttribute('x', L.out[0]); out.setAttribute('y', L.out[1]); out.setAttribute('text-anchor', L.outAnchor);
+    svg.querySelector('.wm__cut path').setAttribute('d', L.cut);
     svg.classList.toggle('walk__map--tall', narrow.matches);
   };
   layout();

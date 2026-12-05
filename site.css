@@ -126,7 +126,9 @@ a { color: inherit; }
 }
 .nav.is-floating {
   padding-block: 4px;
+  /* a veil, not a hard bar: content fades out before it passes under the floating pill */
   background-color: transparent;
+  background-image: linear-gradient(to bottom, var(--color-paper) 0, var(--color-paper) 58%, transparent);
   border-color: transparent;
   -webkit-backdrop-filter: blur(0);
   backdrop-filter: blur(0);
@@ -250,7 +252,8 @@ a { color: inherit; }
 .foot__legal + .foot__legal { grid-column: 1 / -1; max-width: 72ch; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); font-size: var(--text-2xs); }
 @media (min-width: 62rem) {
   .foot__meta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-xl); }
-  .foot__links { justify-content: center; }
+  /* an even grid, not a ragged cloud */
+  .foot__links { display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; gap: var(--space-xs) var(--space-xl); }
   .foot__legal { white-space: nowrap; }
   .foot__legal + .foot__legal { white-space: normal; }
 }

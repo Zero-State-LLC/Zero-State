@@ -76,16 +76,27 @@ export function mountField(host, opts = {}) {
   const onMove = (e) => {
     if (e.pointerType === 'touch' || still) return;
     const hr = host.getBoundingClientRect();
-    send({ push: { tx: ((e.clientX - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((e.clientY - hr.top) * geom.k - geom.oy) / geom.unit, ts: 0.55 } });
+    send({ push: { tx: ((e.clientX - hr.left) * geom.k - geom.ox) / geom.unit, ty: ((e.clientY - hr.top) * geom.k - geom.oy) / geom.unit, ts: 0.95 } });
   };
   const io = new IntersectionObserver(([e]) => send({ visible: e.isIntersecting }), { rootMargin: '80px' });
   const ro = new ResizeObserver(() => send({ geom: measure() }));
   const onVis = () => send({ hidden: document.hidden });
+  // Scroll-linked: leaving the field moves the world on (never the origin). Not a scroll hijack.
+  let scrollTick = 0;
+  const onScroll = () => {
+    if (scrollTick) return;
+    scrollTick = requestAnimationFrame(() => {
+      scrollTick = 0;
+      const hr = host.getBoundingClientRect();
+      send({ scroll: Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height))) });
+    });
+  };
   send({ geom: measure(), still, hidden: document.hidden });
   io.observe(host);
   ro.observe(host);
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   function destroy() {
     if (destroyed) return;
@@ -93,6 +104,7 @@ export function mountField(host, opts = {}) {
     io.disconnect(); ro.disconnect();
     document.removeEventListener('visibilitychange', onVis);
     window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('scroll', onScroll);
     try { stop?.(); } catch { /* already gone */ }
     if (worker) setTimeout(() => worker.terminate(), 500);
     host.classList.remove('field--live');

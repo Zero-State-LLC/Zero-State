@@ -80,7 +80,7 @@ test('every signature has a mode, a glyph and a static frame; every page key is 
 test('the GPU port carries the same constants as the CPU maths', () => {
   const src = fs.readFileSync(path.join(root, 'assets/field/field-core.js'), 'utf8');
   const cpu = src.slice(0, src.indexOf('export const fieldGLSL'));
-  for (const c of ['0.1031', '0.1030', '0.0973', '33.33', '0.70710678', '0.012', '0.35', '1.618', '2.03', '0.8660254', '2.0944', '5.2', '3.1', '0.82', '0.18', '5.5', '1.25', '1.7', '0.43']) {
+  for (const c of ['0.1031', '0.1030', '0.0973', '33.33', '0.70710678', '0.012', '0.6', '1.618', '2.03', '0.8660254', '2.0944', '5.2', '3.1', '0.82', '0.18', '5.5', '1.25', '1.7', '0.43']) {
     assert.ok(cpu.includes(c), `constant ${c} missing from the JS maths`);
     assert.ok(fieldGLSL.includes(c), `constant ${c} missing from the GLSL port`);
   }

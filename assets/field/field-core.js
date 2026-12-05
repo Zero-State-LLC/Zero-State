@@ -194,7 +194,7 @@ export function fieldValue(p, x, y, t, push) {
   let w = world(p, x, y, t) * p.amp;
   if (push && push.s) {
     const dx = x - push.x, dy = y - push.y;
-    w += Math.exp(-(dx * dx + dy * dy) / 0.35) * push.s;
+    w += Math.exp(-(dx * dx + dy * dy) / 0.6) * push.s;
   }
   return f + A * w;
 }
@@ -300,7 +300,7 @@ float fieldValue(vec2 xy, float t) {
   float f = r * (1.0 - A * (1.0 - uRadial)) + side * (uSplit / uDensity) * (1.0 - A);
   float w = world(xy, t) * uAmp;
   vec2 d = xy - uPush.xy;
-  w += exp(-dot(d, d) / 0.35) * uPush.z;
+  w += exp(-dot(d, d) / 0.6) * uPush.z;
   return f + A * w;
 }
 `;

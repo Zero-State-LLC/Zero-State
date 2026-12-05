@@ -245,7 +245,9 @@ The public surface of the method: software systems, client work, community entri
 ProductsClientsCommunitySkills
 
 ### Field index
-Every entry has its own field: the same reference at the centre, a different world around it. Groups stay apart; within a group, every entry gets the same size. Skip to the plain catalogue
+Every entry has its own field: the same reference at the centre, a different world around it. Groups stay apart; within a group, every entry gets the same size.
+Field index
+Plain catalogue
 
 ### Software systems
 Products · Apps, games, and platforms we are building. Equal footing — no featured claim.

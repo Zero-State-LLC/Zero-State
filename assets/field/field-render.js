@@ -84,7 +84,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
   const FPS_IDLE = [0, 24, 30, 30][tier] || 30;
   const FPS_ACTIVE = [0, 30, 60, 60][tier] || 60;
   const S = { visible: false, hidden: false, still: false, push: { x: 0, y: 0, s: 0, tx: 0, ty: 0, ts: 0, at: -1e9 } };
-  let id = 0, running = false, dirty = true, destroyed = false, worldT = 0, last = 0, shown = false, slow = 0, frames = 0;
+  let id = 0, running = false, dirty = true, destroyed = false, worldT = 0, scrollT = 0, last = 0, shown = false, slow = 0, frames = 0;
 
   const frame = (now) => {
     id = 0;
@@ -98,7 +98,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
     if (!S.still) worldT += Math.min(dt, 100) / 1000 * p.speed * 60;
     if (now - push.at > 900) push.ts = 0;
     push.x += (push.tx - push.x) * 0.12; push.y += (push.ty - push.y) * 0.12; push.s += (push.ts - push.s) * 0.06;
-    gl.uniform1f(U.uTime, worldT);
+    gl.uniform1f(U.uTime, worldT + scrollT);
     gl.uniform3f(U.uPush, push.x, push.y, push.s);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -131,6 +131,7 @@ export function createFieldRenderer(canvas, key, tier, emit) {
       if ('visible' in patch) S.visible = patch.visible;
       if ('hidden' in patch) S.hidden = patch.hidden;
       if ('still' in patch) { S.still = patch.still; if (S.still) { S.push.ts = 0; S.push.s = 0; } dirty = true; }
+      if ('scroll' in patch && !S.still) { scrollT = patch.scroll * 2.4; dirty = true; }
       if (patch.push && !S.still) { Object.assign(S.push, patch.push); S.push.at = performance.now(); }
       wake();
     },
