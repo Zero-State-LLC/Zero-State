@@ -18,22 +18,27 @@
     import('./marks-3d.js').catch(() => {});
   };
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const later = [...document.querySelectorAll('.method__mark, .enclosure')];
+  // the method and enclosure marks follow, once the visitor has acted and their sections are near
+  const nearMarks = () => {
+    if (!later.length || !('IntersectionObserver' in window)) return;
+    const near = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { near.disconnect(); loadMarks(); } }, { rootMargin: '600px' });
+    later.forEach((el) => near.observe(el));
+  };
   if (stage && fine && motion.tier >= 2) {
     const intents = ['pointermove', 'scroll', 'keydown'];
-    const later = [...document.querySelectorAll('.method__mark, .enclosure')];
     const wake = () => {
       intents.forEach((t) => removeEventListener(t, wake));
       loadHero(false);
-      // the method and enclosure marks follow, once the visitor has acted and their sections are near
-      if (later.length && 'IntersectionObserver' in window) {
-        const near = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { near.disconnect(); loadMarks(); } }, { rootMargin: '600px' });
-        later.forEach((el) => near.observe(el));
-      }
+      nearMarks();
     };
     intents.forEach((t) => addEventListener(t, wake, { passive: true }));
   } else if (stage && motion.tier > 0) {
     stage.classList.add('stage--wakeable');
     stage.addEventListener('pointerdown', () => { stage.classList.remove('stage--wakeable'); loadHero(true); }, { once: true });
+    // touch: the marks turn 3D (and drag) once the visitor scrolls near them, or on a tap of either
+    if (motion.tier >= 2) addEventListener('scroll', nearMarks, { once: true, passive: true });
+    later.forEach((el) => el.addEventListener('pointerdown', loadMarks, { once: true }));
   }
 
   // Drift (expressive, ambient): the portfolio's glyphs ride the hero field's contours once it is live.
