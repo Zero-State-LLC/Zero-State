@@ -78,8 +78,9 @@ Inventory:
 - **Load** (narrative): kicker, title lines, lede, doors rise 14 px in a 90 ms stagger; the instrument settles from 96.5 %.
 - **Scroll-linked** (narrative, ≥ 40 rem, no-preference, `@supports (animation-timeline: view())`): “The world moves.” drifts 26 % while “The reference remains.” holds still; the orbital map turns ±24° as it crosses the viewport (all rings rigidly); the principles mark turns.
 - **Reveal once** (narrative/expressive): the method glyph's passage; the enclosure's frame corners close in; the principles band clears around its mark.
-- **Drift** (ambient, expressive): on the home hero the portfolio's glyphs (group-coloured) ride the field's contour lines on the renderer's own world clock (`assets/field/drift.js`), keeping out of the reference zone, the text and the wordmark; 10 glyphs on tier 3, 7 on tier 2, 5 on phones; none on tier 0–1 or when paused.
+- **Drift** (ambient, expressive): on the home hero the portfolio's glyphs (group-coloured) ride the field's contour lines on the renderer's own world clock (`assets/field/drift.js`), keeping out of the reference zone, the text and the wordmark; 6 glyphs on tier 3, 5 on tier 2, 3 on phones; none on tier 0–1 or when paused.
 - **Hero numbers** (narrative, once): products, live now, agent skills and client builds count up from 0 in 900 ms when first seen; the HTML holds the final numbers and `npm test` keeps them equal to the map's own entries.
+- **Request trace** (ambient, home Local intelligence, `trace.js`): a miniature of the walkthrough cycles every 6.2 s through the deck's three cases (fully local; summary to a frontier model with names removed; a safety check that stops the call), the packet travelling the rail and the log lines rising in 520 ms steps; labelled illustrative and synthetic; still diagram without JS; stops offscreen, hidden or paused.
 - **Map readout** (ambient): walks the portfolio every 4.2 s while the map is on screen and motion is on, without announcing itself; the first point, focus or touch on the map stops it for good.
 - **Method chapter** (narrative, ≥ 60 rem wide and ≥ 44 rem tall, motion on): the section pins for three beats of the visitor's own scrolling (260 svh track, no hijack); its field's world amplitude follows calm 0.55 → turbulent 1.9 → settled 0.3 and its time advances 6 units; the active line lights; the reference around the method glyph never moves. Pausing keeps the layout and stills the field.
 - **Field** (ambient + interaction): world time advances at `speed` (studio 0.018/s); scrolling out of a field moves its world on (2.4 world-time units across the hero; never the origin; off when paused); the pointer push (a well of radius ~1 unit) eases in over ~200 ms and settles in ~1 s, with a soft lens that brightens the contours it bends — both weighted to zero inside the reference; static frame → live cross-fade `--dur-reveal`.
@@ -93,7 +94,7 @@ Inventory:
 
 ## Dynamism benchmark
 
-The owner named OpenRouter's site (2026-12-04) as the benchmark for how alive the experience should feel: a hero that never stops, live-feeling numbers, and a small working interface in every section. Zero State's answer uses only true material: the field and the drifting portfolio glyphs, numbers counted from the portfolio itself, the self-walking map readout, the method chapter, and the Local intelligence walkthrough. Nothing is a fabricated metric.
+The owner named OpenRouter's site (2026-12-04) as the benchmark for how alive the experience should feel: a hero that never stops, live-feeling numbers, and a small working interface in every section. Zero State's answer uses only true material: the field and the drifting portfolio glyphs, numbers counted from the portfolio itself, the self-walking map readout, the method chapter, the request trace (illustrative, labelled), and the Local intelligence walkthrough. Nothing is a fabricated metric; simulated or “plausible” live values are ruled out.
 
 ## Rendering architecture
 
@@ -106,7 +107,7 @@ The owner named OpenRouter's site (2026-12-04) as the benchmark for how alive th
 ## Interactive patterns
 
 - **Walkthrough** (`local-walk.js`): a diagram and a stepper; choices are radio groups; the narration is a polite live region; approval is a real button that gates the next step; a sample audit log grows as you go; phones get their own tall diagram. It is labelled “Illustrative · synthetic data · connects to nothing” and makes no network request (tested).
-- **Field index** (`work-index.js`): built from the catalogue at run time; status is always visible (never hover-only); a skip link goes to the plain catalogue.
+- **Field index** (`work-index.js`): built from the catalogue at run time; each tile carries the entry's own evidence art, dimmed under its signature field; the full posture line is always visible (never hover-only); a toggle switches to the plain catalogue.
 - **Business path**: every page reaches contact in one step (nav *Begin here*, footer, the walkthrough's sibling CTA) without passing through any experimental UI.
 
 ## Microinteractions stance

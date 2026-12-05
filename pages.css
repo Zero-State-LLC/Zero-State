@@ -376,6 +376,8 @@
 html[data-portfolio="pending"] .cat__group { display: none; }
 /* reserve the index's space while it builds, so nothing below it moves (CLS) */
 html[data-portfolio="pending"] .idx[hidden] { display: grid !important; min-height: 160svh; }
+/* rows never stretch into the reserved height, so nothing moves when the tiles arrive */
+.idx, .idx__head { align-content: start; }
 
 /* ---------- Portfolio · field index (work-index.js) ----------
    Built from the plain catalogue. Each entry is its own field with the glyph on the origin; groups keep

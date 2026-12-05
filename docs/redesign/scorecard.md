@@ -1,6 +1,6 @@
 # Scorecard — the reference field (2026-12-04)
 
-**Verdict: the 9.5 target is not met.** An independent reviewer (a separate model, Claude Sonnet 5.5, briefed without this session's own assessment) scored the branch **6.9** on the first pass and **7.4** after one round of fixes. The lab numbers below meet every performance and accessibility target. What keeps the visual score down is listed at the end, with what would move it.
+**Verdict: the 9.5 target is not met.** Independent reviewers (a separate model, Claude Sonnet 5.5, briefed without this session's own assessment) scored the branch **6.9**, then **7.4** after one round of fixes; fresh reviewers then gave **7.4** and, after the hero was rebuilt as the field and the dynamism benchmark added, **7.9**. The lab numbers below meet every performance and accessibility target. What keeps the visual score down is listed at the end, with what would move it.
 
 References named in every score: Active Theory, Resn, Locomotive, Antinomy (expression); Linear, Vercel (product craft).
 
@@ -24,6 +24,8 @@ References named in every score: Active Theory, Resn, Locomotive, Antinomy (expr
 | **Overall** | **6.9** | **7.4** | “Clearly tighter and more consistent, but still short of 9.5.” |
 
 **Round 3 (a fresh reviewer instance, not shown rounds 1–2): 7.4.** Highest: brand coherence 8.5 (“the line is literally enacted: the ring stays, the field changes”), commercial clarity 8. Lowest: composition 6.5 (“the hero is composed exactly like production, so the redesign reads as a skin”), assets 6.5. Its single biggest lever: make the hero itself the field. Acted on after round 3: the hero is now the field, full-bleed, with its origin pinned to the headline's full stop; field edges fade instead of stopping; the hex lattice bug (banding) is fixed; the phone walkthrough docks its controls; the work tiles show full posture lines and the index starts above the fold. Not yet re-scored by a reviewer after these changes.
+
+**Round 4 (another fresh reviewer, full live coverage at 1440 and 390, benchmarked on openrouter.ai for dynamism): 7.9.** Originality 8.5, brand coherence 9, typography 7.5, composition 7, motion 8, dynamism 6.5, interaction 8, storytelling 8, assets 7, technical sophistication 8.5, mobile 7, accessibility (observed) 7.5, performance (perceived) 8, commercial clarity 8. Acted on after round 4: a working interface in the home's Local intelligence section (the request trace), a halo that keeps contour lines out of the headline's letters, fewer drifting glyphs, evidence art in every field-index tile, the phone walkthrough's diagram clear of the dock, and the method field behind its copy. Not yet re-scored after these changes. Rejected from round 4: “make the numbers tick with plausible live values” (fabricated data).
 
 Round-1 problems: nav overlap fixed; work tiles and duplicate catalogue fixed; map readout mostly fixed; walkthrough partly fixed (the failure state was not reached in the reviewer's scripted run; see the verification below); evidence-art mismatch, footer and document pages partly fixed; dead zones and partner-logo mismatch not fixed (the logos follow each partner's brand rules).
 
