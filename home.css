@@ -14,8 +14,8 @@
   .nav__menu { margin-inline-start: 0; }
 }
 
-/* Sections below the fold skip layout and paint until they near the viewport. */
-.method, .evidence, .local, .programs, .principles, .closing { content-visibility: auto; contain-intrinsic-size: auto 56rem; }
+/* No content-visibility here: its skipped-subtree geometry made contrast tooling report overlaps that
+   never render (2026-12-04), and lazy measurement already keeps first layout cheap. */
 
 /* ---------- hero ---------- */
 .hero {
@@ -171,7 +171,7 @@
    The section becomes a scroll track; its stage pins for the length of three beats. Scrolling stays the
    visitor's own (no hijack): each beat is a third of the track. Beat 1 calm, beat 2 turbulent, beat 3
    settled; the reference around the glyph never moves. Without JS, paused or narrow: the plain layout. */
-.method.is-chapter { content-visibility: visible; height: 260svh; padding-block: 0; }
+.method.is-chapter { height: 260svh; padding-block: 0; }
 .method.is-chapter .method__stage { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-block: var(--space-2xl); }
 .method.is-chapter .method__mark { position: relative; top: auto; }
 .method.is-chapter .method__field { opacity: 1; }

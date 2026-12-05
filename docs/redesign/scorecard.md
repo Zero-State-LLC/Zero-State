@@ -42,6 +42,8 @@ Best practices reads 96 locally only because the Ask widget probes its local dev
 
 ## Verified behaviour
 
+- **The reference remains, in rendered pixels**: two frames of the live hero 12 s apart, compared pixel by pixel: **0.00 %** of pixels inside the reference ring changed, against 8.9 % of the world beyond 2.4 R0 ([`evidence/motion-time.jpg`](evidence/motion-time.jpg), the black disc in the difference map). Pointer response: [`evidence/motion-pointer.jpg`](evidence/motion-pointer.jpg). Method chapter beats: [`evidence/motion-chapter.jpg`](evidence/motion-chapter.jpg).
+
 - **axe-core 4.10 (WCAG 2.0/2.1/2.2 A/AA + best practice)**: no violations on 17 pages at 1440 and 390 px (34 renders) in one run on the final branch: home, work, local intelligence, HexWire, Noema, Pawl, Autogive, Kubrick, SUAS, about, contact, philosophy, collaborators, privacy, terms, media/HexWire, 404.
 - **Layout sweep**: 33 pages × 320, 390, 834, 1440, 2560 px = 165 renders; no horizontal overflow, no unexpected console errors; network hosts: the site and the local Ask probe only.
 - **Motion**: the field animates; *Pause motion* stops it (pixel-identical frames 1.5 s after pressing); the choice persists across reloads; resuming restarts it; no page errors. Reduced motion and no-JS render the designed static compositions (`fallback/` screenshots).

@@ -22,13 +22,17 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (stage && fine && motion.tier >= 2) {
     const intents = ['pointermove', 'scroll', 'keydown'];
-    const wake = () => { intents.forEach((t) => removeEventListener(t, wake)); loadHero(false); };
-    intents.forEach((t) => addEventListener(t, wake, { passive: true }));
     const later = [...document.querySelectorAll('.method__mark, .enclosure')];
-    if (later.length && 'IntersectionObserver' in window) {
-      const near = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { near.disconnect(); loadMarks(); } }, { rootMargin: '600px' });
-      later.forEach((el) => near.observe(el));
-    }
+    const wake = () => {
+      intents.forEach((t) => removeEventListener(t, wake));
+      loadHero(false);
+      // the method and enclosure marks follow, once the visitor has acted and their sections are near
+      if (later.length && 'IntersectionObserver' in window) {
+        const near = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { near.disconnect(); loadMarks(); } }, { rootMargin: '600px' });
+        later.forEach((el) => near.observe(el));
+      }
+    };
+    intents.forEach((t) => addEventListener(t, wake, { passive: true }));
   } else if (stage && motion.tier > 0) {
     stage.classList.add('stage--wakeable');
     stage.addEventListener('pointerdown', () => { stage.classList.remove('stage--wakeable'); loadHero(true); }, { once: true });

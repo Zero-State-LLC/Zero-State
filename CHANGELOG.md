@@ -12,7 +12,9 @@ All notable changes to the Zero State public website are documented here.
 - **Work.** A field index (every entry as its field, built from the catalogue) above the plain catalogue.
 - **Local intelligence.** An illustrative, synthetic walkthrough of one request — documents, private reader and model, optional frontier model behind the leak guard, citations, human approval, audit log, and three failure cases — that connects to nothing.
 - **Motion system.** Tokens and four motion classes; one pause control on every page that follows `prefers-reduced-motion` until the visitor chooses; device quality tiers.
-- **Performance.** three.js no longer loads on first view (after idle on capable fine-pointer devices, on first touch elsewhere); responsive AVIF for the hero mark and dossier evidence on phones; `content-visibility` below the fold. Lab, home mobile: 47 → 98–100.
+- **Performance.** three.js never loads before the visitor acts (on first pointer move, scroll or key press on capable fine-pointer devices; on first touch of the mark elsewhere); the field renders in a Worker; responsive AVIF for the hero mark and dossier evidence on phones; field origins measured only near the viewport. Lab, home mobile: 47 → 99.
+- **Method chapter.** On wide screens the Method section pins for three beats of scrolling (calm, turbulent, settled) while its reference holds.
+- **Group colours** (owner decision): products, clients, community and agent skills each get a category hue on the map and the field index.
 - **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
 - **Deslop.** No frosted glass, drop shadows or glow filters; near-square frames; numbered text links instead of pill filters.
 - **Docs.** `design.md` matches the build; superseded specs moved to `docs/archive/`; `assets/PROVENANCE.md`; `docs/redesign/`.
