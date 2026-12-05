@@ -134,7 +134,8 @@ a { color: inherit; }
   backdrop-filter: blur(0);
 }
 .nav.is-floating .nav__inner {
-  max-width: 60rem;
+  /* never wider than the screen less a small margin, so the pill's border is whole on phones */
+  max-width: min(60rem, calc(100% - 1rem));
   min-height: 52px;
   padding-block: 4px;
   padding-inline: var(--space-xs);
@@ -247,15 +248,22 @@ a { color: inherit; }
 .foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
 .foot__links a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .foot__links a:hover { color: var(--color-accent); }
+/* grouped by kind without new markup: the site's pages, then elsewhere (external), then legal */
+.foot__links a[href^="http"] { order: 2; color: var(--color-muted); }
+.foot__links a[href*="privacy"], .foot__links a[href*="terms"] { order: 3; color: var(--color-muted); }
 .foot__legal { color: var(--color-muted); font: 400 var(--text-xs)/1.4 var(--font-mono); }
 /* Trademark notices sit on their own full-width row under the meta line. */
 .foot__legal + .foot__legal { grid-column: 1 / -1; max-width: 72ch; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); font-size: var(--text-2xs); }
 @media (min-width: 62rem) {
   .foot__meta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-xl); }
-  /* an even grid, not a ragged cloud */
-  .foot__links { display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; gap: var(--space-xs) var(--space-xl); }
+  /* an even table, not a ragged cloud: one row per kind (pages, elsewhere, legal), columns shared */
+  .foot__links { display: grid; grid-template-columns: repeat(7, max-content); justify-content: start; gap: var(--space-xs) var(--space-lg); }
+  .foot__links a { grid-row: 1; }
+  .foot__links a[href^="http"] { grid-row: 2; }
+  .foot__links a[href*="privacy"], .foot__links a[href*="terms"] { grid-row: 3; }
   .foot__legal { white-space: nowrap; }
-  .foot__legal + .foot__legal { white-space: normal; }
+  /* the trademark notice reads under the links it belongs with, not as a stray line */
+  .foot__legal + .foot__legal { grid-column: 2; white-space: normal; padding-top: 0; border-top: 0; }
 }
 
 /* ---------- motion: one orchestrated load ---------- */

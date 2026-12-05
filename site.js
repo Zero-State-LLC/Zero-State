@@ -1,5 +1,8 @@
 // Zero State · shared chrome — nav morph, menu sheet, reveal-once, symbol hand-off between pages.
 (() => {
+  // JS is running: the home also sets this in its head; inner pages rely on it here (the pause control
+  // is hidden without JS, since only JS can pause anything)
+  document.documentElement.classList.add('js');
   // Ask Zero State: the chat widget lives in its own file and shows itself only when its Worker answers.
   const self = document.currentScript;
   if (self) {

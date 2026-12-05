@@ -668,6 +668,14 @@ if (!/<button class="motion-toggle"[^>]*data-motion-toggle[^>]*aria-pressed=/.te
 if (!/localStorage\.getItem\('zs-motion'\)/.test(siteJs) || !/prefers-reduced-motion: reduce/.test(siteJs) || !/foot__meta/.test(siteJs)) {
   fail('site.js', 'the motion preference must follow the OS, remember the visitor\'s choice, and add the pause control to every footer');
 }
+// The pause control is hidden while <html> lacks the js class; only the home sets it in its head, so site.js
+// (on every page) must set it too, or inner pages with live fields lose their only pause control.
+{
+  const siteCss = fs.readFileSync(path.join(root, 'site.css'), 'utf8');
+  if (/html:not\(\.js\)\s*\.motion-toggle\s*\{[^}]*display:\s*none/.test(siteCss) && !/document\.documentElement\.classList\.add\('js'\)/.test(siteJs)) {
+    fail('site.js', 'site.css hides the pause control until <html> has the js class, so site.js must add it on every page (WCAG 2.2.2)');
+  }
+}
 // Performance budget: nothing from three.js on the first view; first-party JS on the home stays small.
 if (/<script[^>]*type="module"[^>]*src="(?:aperture-3d|marks-3d)\.js"/.test(index)) fail('index.html', 'three.js marks must load lazily from home.js, not as module tags');
 const homeBoot = ['site.js', 'home.js', 'assets/ask/ask.js', 'assets/field/field-gl.js', 'assets/field/field-render.js', 'assets/field/field-worker.js', 'assets/field/field-core.js'];
