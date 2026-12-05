@@ -6,7 +6,11 @@ The current hand-off: latest review verdict and the next work order. Whoever fin
 
 **State.** Review-ready pull request, not merged, not deployed. Merging to `main` deploys GitHub Pages, needs a code-owner approval, and this PR changes identity motion, so it also needs the owner's brand review (AGENTS.md). Auto-merge is deliberately off.
 
-**Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). See the PR for the end SHA.
+**PR.** https://github.com/Zero-State-LLC/Zero-State/pull/98 (ready for review; `build` and `pawl` green).
+
+**Start / end.** Started from `main` at `a2864800275cdecface35d2d8185c8d3699c0cc8` (what production served). The PR head is the end SHA (this file is committed in it).
+
+**Score.** Independent review 6.9 → 7.4 against a 9.5 target; lab perf 47 → 99 on the home (mobile). Details: `docs/redesign/scorecard.md`.
 
 **What the owner decides on the PR.**
 1. Brand review: the field as the hero environment (it replaces the perspective grid and the orbit rings) and the per-entry signatures.
