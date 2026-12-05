@@ -11,7 +11,8 @@
 const f32 = Math.fround;
 const fract32 = (x) => f32(x - Math.floor(x));
 
-// Dave Hoskins' hash33 without sine, evaluated in float32 so the CPU matches the GPU closely.
+// hash33 from “Hash without Sine”, Copyright (c) 2014 David Hoskins, MIT (assets/THIRD_PARTY_NOTICES.md),
+// evaluated in float32 so the CPU matches the GPU closely.
 function hash33(x, y, z) {
   let a = fract32(f32(x * 0.1031)), b = fract32(f32(y * 0.1030)), c = fract32(f32(z * 0.0973));
   const d = f32(f32(f32(a * f32(b + 33.33)) + f32(b * f32(a + 33.33))) + f32(c * f32(c + 33.33)));
