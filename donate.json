@@ -1,0 +1,55 @@
+{
+  "x402Version": 2,
+  "endpoint": "https://zs-ask.zer0state-noema.workers.dev/donate",
+  "method": "POST",
+  "resource": {
+    "url": "https://zs-ask.zer0state-noema.workers.dev/donate",
+    "description": "Fund zer0state.com with USDC on Base. A donation buys nothing.",
+    "mimeType": "application/json"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "5000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "20000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "headers": {
+    "challenge": "PAYMENT-REQUIRED",
+    "payment": "PAYMENT-SIGNATURE",
+    "receipt": "PAYMENT-RESPONSE"
+  },
+  "discovery": "https://zer0state.com/donate.json",
+  "note": "A donation buys nothing: no quota, no priority, no moderation waiver, no write access."
+}

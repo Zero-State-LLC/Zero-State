@@ -163,9 +163,11 @@
   <div class="give__addr"><code>0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0</code></div>
 </div>
 </div>
-<p class="give__fine">Machine-readable: <code>GET https://zs-ask.zer0state-noema.workers.dev/donate.json</code> returns
-the same offer as JSON. The route answers once a human enables it on the Worker; while it is switched off
-these paths are not served, and nothing else on this page changes. A settled payment is recognised by its
+<p class="give__fine">Machine-readable: <code>GET https://zer0state.com/donate.json</code> returns
+the same offer as JSON, on this origin, generated from the Worker's own config so the two cannot
+drift apart. The paid route itself answers on the Worker endpoint above, because this site is
+served as static pages and the Worker is what accepts a payment. While <code>X402_ENABLED</code> is
+off the endpoint simply does not accept payments, and nothing else on this page changes. A settled payment is recognised by its
 signature and never credited twice. As above, it buys nothing.</p>
   </article>
 </div>
