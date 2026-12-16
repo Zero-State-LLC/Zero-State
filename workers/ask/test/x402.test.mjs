@@ -22,7 +22,7 @@ import {
 // page. A test that hardcodes them fails if either address is ever edited on only one side.
 const PAY_TO = '0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0';
 const USDC_BASE = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
-const AMOUNTS = ['1000000', '5000000', '2000000'];
+const AMOUNTS = ['1000000', '5000000', '20000000'];
 const PAYER = '0x857b06519E91e3A54538791bDbb0E22373e36b66';
 
 function env(overrides = {}) {
@@ -139,7 +139,7 @@ test('the challenge names Base, this property\'s USDC, its address and the three
     // The exact scheme signs the EIP-3009 authorization under the token's own EIP-712 domain.
     assert.deepEqual(terms.extra, { name: 'USD Coin', version: '2' });
   }
-  assert.deepEqual(challenge.accepts.map((t) => t.amount), ['1000000', '5000000', '2000000']);
+  assert.deepEqual(challenge.accepts.map((t) => t.amount), ['1000000', '5000000', '20000000']);
 });
 
 test('the 402 is not cached and tells a browser which payment headers it may read', async () => {

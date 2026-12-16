@@ -200,7 +200,7 @@ Everything a client could pay for comes from `wrangler.jsonc`, never from the re
 | `X402_ENABLED` | `"false"` | the switch, off until a human turns it on |
 | `X402_NETWORK` | `"base"` | Base mainnet, `eip155:8453`; `base-sepolia` is the testnet |
 | `X402_PAY_TO` | `0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0` | zer0state.com's own wallet. Each property has its own address: an ERC-20 transfer carries no memo, so a shared address cannot say which product a donation was for |
-| `X402_AMOUNTS_ATOMIC` | `"1000000,5000000,2000000"` | $1, $5, $20 in USDC atomic units (6 decimals) |
+| `X402_AMOUNTS_ATOMIC` | `"1000000,5000000,20000000"` | $1, $5, $20 in USDC atomic units (6 decimals) |
 | `X402_MAX_TIMEOUT_SECONDS` | `"60"` | how fresh a signed authorization must still be |
 | `X402_FACILITATOR_URL` | `https://facilitator.payai.network` | the one observed to serve this exact offer (see below). No key, and it holds nothing |
 | `X402_VERIFY_MODE` | `"facilitator"` | `local` checks the payment structurally and settles nothing on chain |

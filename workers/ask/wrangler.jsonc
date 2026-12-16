@@ -38,7 +38,7 @@
 		// transfer carries no memo and a shared address cannot say which product paid it.
 		"X402_PAY_TO": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0",
 		// $1, $5 and $20 in USDC atomic units (6 decimals). A client picks one; it is not a range.
-		"X402_AMOUNTS_ATOMIC": "1000000,5000000,2000000",
+		"X402_AMOUNTS_ATOMIC": "1000000,5000000,20000000",
 		"X402_MAX_TIMEOUT_SECONDS": "60",
 		// The facilitator that actually serves this offer today. Verified from this machine on
 		// 2026-12-16: it took a real EIP-3009 signature over the offer below, replayed
