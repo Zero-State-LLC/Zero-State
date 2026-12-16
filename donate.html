@@ -135,8 +135,38 @@
 <p>We do not issue receipts, and we do not claim a tax position on your behalf. This is a transfer of stablecoin to a wallet we control, nothing more.</p>
 
 <h2 id="agents">For agents</h2>
-<p>These wallets accept <a href="https://www.x402.org/" rel="noopener noreferrer">x402</a> payments, so an agent can pay for access with the same client it already uses to make requests. Machine-metered routes are being specified now; a donation is a human gesture, and no agent is ever asked to pay to read.</p>
+<p>These wallets accept <a href="https://www.x402.org/" rel="noopener noreferrer">x402</a> payments, so an agent can pay for access with the same client it already uses to make requests. A donation is a human gesture, and no agent is ever asked to pay to read.</p>
 <p class="give__fine">Settlement currency is USDC on Base. Wallets are Coinbase CDP smart accounts, verified on testnet before any mainnet use.</p>
+<div class="give__row">
+  <p class="give__label kicker">Agent endpoint</p>
+  <div class="give__addr"><code>POST https://zs-ask.zer0state-noema.workers.dev/donate</code></div>
+</div>
+<p>The offer, the payment and the receipt are the three x402 v2 headers: a call with no payment gets
+<code>402</code> and a Base64 <code>PAYMENT-REQUIRED</code> header; retry it with a Base64
+<code>PAYMENT-SIGNATURE</code> header; a settled payment answers <code>200</code> with a Base64
+<code>PAYMENT-RESPONSE</code> receipt. Nothing is served free when the facilitator cannot be reached.</p>
+<div class="give__ledger">
+<div class="give__row">
+  <p class="give__label kicker">Network</p>
+  <div class="give__addr"><code>Base — eip155:8453 (chain ID 8453)</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">Asset</p>
+  <div class="give__addr"><code>USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (6 decimals)</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">Amounts (atomic USDC)</p>
+  <div class="give__addr"><code>1000000 = $1 · 5000000 = $5 · 2000000 = $20</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">payTo</p>
+  <div class="give__addr"><code>0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0</code></div>
+</div>
+</div>
+<p class="give__fine">Machine-readable: <code>GET https://zs-ask.zer0state-noema.workers.dev/donate.json</code> returns
+the same offer as JSON. The route answers once a human enables it on the Worker; while it is switched off
+these paths are not served, and nothing else on this page changes. A settled payment is recognised by its
+signature and never credited twice. As above, it buys nothing.</p>
   </article>
 </div>
 </main>
