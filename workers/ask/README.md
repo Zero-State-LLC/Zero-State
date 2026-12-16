@@ -10,7 +10,10 @@ Intent: [`intent/2026-10-31-ask-zero-state.md`](../../intent/2026-10-31-ask-zero
 - `src/index.js`: checks the request's origin, validates the conversation, refuses obvious
   off-topic requests for free (`src/scope.mjs`), admits the request through the `AskBudget`
   Durable Object (strict per-visitor limits and the monthly spend cap, `src/budget.mjs` and
-  `src/budget-do.js`), and streams the model's answer as plain text.
+  `src/budget-do.js`), and streams the model's answer as plain text. Before all of that it gives
+  the x402 donate route a chance to answer (`src/x402.mjs`); with the flag off, which is the
+  default, that call returns `null` and nothing about the ask flow changes.
+- `src/x402.mjs`: the agent-payable donate route. See "Donate route (x402)" below.
 - Model: `@cf/deepseek-ai/deepseek-v4.1-flash-1017` on Workers AI with reasoning off.
   No API key; billed to the Cloudflare account (Workers Paid plan). The knowledge prefix is
   identical on every request, so it is billed at the cached-input rate: about $0.0003 to $0.0005
@@ -152,6 +155,128 @@ The Worker stops calling the model once its estimated Workers AI spend for the m
   `rate_limited`. Add `--var SITE_PER_MINUTE:2` (local only) and send from two addresses (set
   `CF-Connecting-IP` on each request) to see the 3rd return 429 `busy`. Unit tests:
   `node scripts/validate-site.js` (also `npm test`) runs every `workers/ask/test/*.test.mjs`.
+
+## Donate route (x402)
+
+An agent can fund zer0state.com the way it pays any other x402 resource, with USDC on Base.
+`donate.html` keeps the human QR flow exactly as it was; this is the machine path beside it.
+Intent: the same page's "For agents" block, which states the endpoint, chain, asset and amounts.
+
+| | |
+| --- | --- |
+| `POST /donate` | the paid route |
+| `GET /donate.json` | the same offer as JSON, for discovery |
+
+Behind the `X402_ENABLED` var, which ships `"false"`. While it is anything but `"true"`, neither
+path is a route: the request falls through to the ask flow exactly as it does today, so deploying
+this changes nothing until a human flips the var and redeploys.
+
+### The three headers
+
+Names and shapes are the x402 v2 HTTP transport (`x402-foundation/x402`,
+`specs/transports-v2/http.md`) and match the Cloudflare x402 docs. Each header is Base64-encoded
+JSON. Nothing about the protocol travels in the body.
+
+| Header | Direction | Carries |
+| --- | --- | --- |
+| `PAYMENT-REQUIRED` | Worker → client, on the 402 | the `PaymentRequired` offer: `x402Version: 2`, the resource, and one `accepts` entry per price |
+| `PAYMENT-SIGNATURE` | client → Worker, on the retry | the `PaymentPayload`: the terms accepted, plus the EIP-3009 authorization and its signature |
+| `PAYMENT-RESPONSE` | Worker → client, on the outcome | the `SettlementResponse`: `{ success, transaction, network, payer }`, plus `errorReason` when it failed |
+
+The v1 spellings were the `X-` prefixed ones (`X-PAYMENT` on the request, `X-PAYMENT-RESPONSE` on
+the answer). A client that sends `X-PAYMENT` with a v2 payload is still paid for, and all five names
+are named in the CORS lists, so neither generation of client fails at the preflight. A v1 *payload*
+(`x402Version: 1`) is not: it comes back 400 `payment_version_unsupported`.
+
+Unpaid `POST /donate` → `402` with `PAYMENT-REQUIRED` and `Retry-After: 60`. A payment that verifies
+and settles → `200` with `PAYMENT-RESPONSE` and `{"status":"received",...}`.
+
+### What the offer says
+
+Everything a client could pay for comes from `wrangler.jsonc`, never from the request:
+
+| Var | Shipped value | |
+| --- | --- | --- |
+| `X402_ENABLED` | `"false"` | the switch, off until a human turns it on |
+| `X402_NETWORK` | `"base"` | Base mainnet, `eip155:8453`; `base-sepolia` is the testnet |
+| `X402_PAY_TO` | `0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0` | zer0state.com's own wallet. Each property has its own address: an ERC-20 transfer carries no memo, so a shared address cannot say which product a donation was for |
+| `X402_AMOUNTS_ATOMIC` | `"1000000,5000000,2000000"` | $1, $5, $20 in USDC atomic units (6 decimals) |
+| `X402_MAX_TIMEOUT_SECONDS` | `"60"` | how fresh a signed authorization must still be |
+| `X402_FACILITATOR_URL` | `https://facilitator.payai.network` | the one observed to serve this exact offer (see below). No key, and it holds nothing |
+| `X402_VERIFY_MODE` | `"facilitator"` | `local` checks the payment structurally and settles nothing on chain |
+| `X402_REPLAY_WINDOW_HOURS` | `"720"` | how long a settled payment stays recognised (30 days) |
+
+### The facilitator, and why not the one in the docs
+
+`https://x402.org/facilitator` is the facilitator the Cloudflare x402 examples name. Tested from a
+developer machine on 2026-12-16 with this Worker's own offer — a real EIP-3009 signature over
+`{scheme:"exact", network:"eip155:8453"}` — it answered HTTP 500
+`No facilitator registered for scheme: exact and network: eip155:8453`. It speaks x402; it does not
+serve this scheme on this chain. This repo therefore ships the facilitator that was observed to work,
+and fails closed rather than optimistically naming one.
+
+`https://facilitator.payai.network/verify` accepted the same call, recovered the payer from the
+signature, and replayed `transferWithAuthorization` against the real USDC contract on Base mainnet.
+It refused with `invalid_exact_evm_insufficient_balance` because the signing wallet held 0 USDC, which
+is the correct answer, not a protocol failure: the offer, the domain and the signature all validated.
+Re-test any facilitator before pointing `X402_FACILITATOR_URL` at it. The CDP facilitator is the
+account-billed option (1,000 settlements a month, then per-settlement) and needs its key as a Worker
+*secret*, not a var.
+
+### The EIP-712 domain in `extra`
+
+The exact scheme's EIP-3009 signature is hashed under the token contract's own EIP-712 domain, and
+the two USDC contracts here do not agree:
+
+| Network | `extra` that matches the contract's `DOMAIN_SEPARATOR()` |
+| --- | --- |
+| Base mainnet (`eip155:8453`, `0x8335...2913`) | `{"name":"USD Coin","version":"2"}` |
+| Base Sepolia (`eip155:84532`, `0x036C...CF7e`) | `{"name":"USDC","version":"2"}` |
+
+Both were checked by reading `DOMAIN_SEPARATOR()` over RPC and recomputing it. The spec's worked
+example is the testnet token, so copying `USDC` onto a mainnet offer silently breaks it: the signature
+still looks well-formed, but it recovers to the wrong address and every real payment is rejected.
+`src/x402.mjs` picks the domain per network instead of taking one from a var.
+
+A payment is refused with 400 `payment_not_this_offer` if it names another network, another token,
+another `payTo`, an amount that was never offered, or signs for less than the amount it accepted.
+Refusing is not a failure: the response repeats the current `PAYMENT-REQUIRED` so the client can pay
+the right thing.
+
+### Replay, and failing closed
+
+A settled payment is recorded by the SHA-256 of its signature in the `payment` table of the same
+`AskBudget` Durable Object that gates model calls (`src/budget-do.js`), using the same one-statement
+check-and-insert that `admit()` uses in `budget.mjs`. It is deliberately not a second scheme: one
+object, one decision per statement. A replay of a settled payment returns the stored answer with
+`X-Donate-Replay: settled` and the original receipt, and credits nothing again. A payment still
+mid-settlement gets 409 `payment_in_flight` rather than a second broadcast. A payment that fails or
+never settles is deleted from the table, so the same transfer can settle once the facilitator is back.
+
+No donation calls the model, so a donation never spends the monthly Workers AI budget, and the
+donate route never calls `admit()` — it shares the object for replay only.
+
+If the facilitator cannot be reached, times out (8 s), answers non-2xx, or answers non-JSON, the
+route returns 503 `payment_unavailable` with `Retry-After: 60`. It never serves a free pass, and a
+503 body carries no transaction, so it cannot be misread as a received donation. A bad or missing
+`X402_PAY_TO`, an unknown network, or a malformed amount list is also 503 — the Worker will not
+guess an address to be paid at.
+
+### Testing it locally
+
+```bash
+cd workers/ask && npx wrangler@4 dev --port 8787 --var X402_ENABLED:true --var X402_VERIFY_MODE:local
+```
+
+```bash
+curl -s -D - -o /dev/null -X POST http://localhost:8787/donate      # 402 + PAYMENT-REQUIRED
+curl -s http://localhost:8787/donate.json | head -c 400            # the same offer as JSON
+```
+
+`X402_VERIFY_MODE:local` is for mechanics only: it moves no funds, asks no chain, and every 200 body
+says `"settlement": "local-mode-not-on-chain"`. It is never proof of a settlement. Unit tests —
+including the 402 challenge's encoding, the flag-off fallthrough, replay, and the fail-closed paths
+— are `workers/ask/test/x402.test.mjs`, run by `npm test`.
 
 ## Deploy (human step)
 

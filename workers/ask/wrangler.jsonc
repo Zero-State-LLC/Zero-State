@@ -28,6 +28,32 @@
 		"PRICE_INPUT_PER_M": "0.30",
 		"PRICE_CACHED_INPUT_PER_M": "0.006",
 		"PRICE_OUTPUT_PER_M": "1.20",
+		// x402 donate route (src/x402.mjs). OFF by default: with X402_ENABLED not "true", POST /donate
+		// is not a route and the Worker behaves exactly as it did before it existed. A human flips this
+		// to "true" and redeploys to turn agent payments on.
+		"X402_ENABLED": "false",
+		// "base" is mainnet (chain ID 8453, USDC 0x8335...2913); "base-sepolia" is the testnet.
+		"X402_NETWORK": "base",
+		// zer0state.com's own receiving wallet. Each property has its own address, because an ERC-20
+		// transfer carries no memo and a shared address cannot say which product paid it.
+		"X402_PAY_TO": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0",
+		// $1, $5 and $20 in USDC atomic units (6 decimals). A client picks one; it is not a range.
+		"X402_AMOUNTS_ATOMIC": "1000000,5000000,2000000",
+		"X402_MAX_TIMEOUT_SECONDS": "60",
+		// The facilitator that actually serves this offer today. Verified from this machine on
+		// 2026-12-16: it took a real EIP-3009 signature over the offer below, replayed
+		// transferWithAuthorization against USDC on Base mainnet, and answered
+		// invalid_exact_evm_insufficient_balance for a wallet holding 0 USDC. Coinbase's public
+		// https://x402.org/facilitator spoke x402 but answered "No facilitator registered for
+		// scheme: exact and network: eip155:8453" for the same call, so test before pointing this
+		// there. The CDP facilitator (api.coinbase.com) is the account-billed option and needs the
+		// CDP key set as a secret, not a var. Anything unreachable fails closed: never free.
+		"X402_FACILITATOR_URL": "https://facilitator.payai.network",
+		// "facilitator" verifies and settles for real. "local" checks the payment structurally and
+		// settles nothing on chain: it proves the route mechanics and says so in every response body.
+		"X402_VERIFY_MODE": "facilitator",
+		// How long a settled payment stays recognised as already-paid, so a retry cannot credit twice.
+		"X402_REPLAY_WINDOW_HOURS": "720",
 		"ALLOWED_ORIGINS": "https://zer0state.com,https://www.zer0state.com,http://localhost:8080,http://127.0.0.1:8080"
 	},
 	"observability": { "enabled": true }
