@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Support Zero State with USDC on Base. One address per product, no account, no intermediary. Donations buy nothing.">
+  <meta name="theme-color" content="#0f1110">
+  <meta name="color-scheme" content="dark">
+  <title>Donate — Zero State</title>
+  <link rel="canonical" href="https://zer0state.com/donate.html">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x48 48x48">
+  <link rel="icon" href="assets/brand/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zero State">
+  <meta property="og:title" content="Donate — Zero State">
+  <meta property="og:description" content="Support Zero State with USDC on Base. One address per product, no account, no intermediary.">
+  <meta property="og:url" content="https://zer0state.com/donate.html">
+  <meta property="og:image" content="https://zer0state.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zero State mark — Opportunity begins at zero">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@z3r0st4t3">
+  <meta name="twitter:title" content="Donate — Zero State">
+  <meta name="twitter:description" content="Support Zero State with USDC on Base. One address per product, no account, no intermediary.">
+  <meta name="twitter:image" content="https://zer0state.com/assets/og-image.png">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="pages.css">
+  <style>
+    /* Donate · Observatory instrument panel: void frame, bone readout, ember signal. */
+    .give{position:relative;display:grid;gap:var(--space-xl);grid-template-columns:minmax(0,1fr);margin-top:var(--space-lg);padding:var(--space-lg);border:1px solid var(--color-rule);border-radius:var(--radius-card);background:radial-gradient(120% 90% at 100% 0%,var(--color-glow),transparent 60%),var(--color-paper-2)}
+    @media(min-width:52rem){.give{grid-template-columns:minmax(0,1fr) minmax(0,15rem);align-items:center;padding:var(--space-xl)}}
+    .give__label{margin:0 0 var(--space-xs)}
+    .give__amounts{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin:0 0 var(--space-lg)}
+    .give__amt{min-height:44px;padding:0 1.1em;border:1px solid var(--color-rule);border-radius:var(--radius-pill);background:transparent;color:var(--color-ink-2);font:500 var(--text-sm)/1 var(--font-mono);letter-spacing:.04em;cursor:pointer}
+    .give__amt:hover{border-color:var(--color-ink-2);color:var(--color-ink)}
+    .give__amt[aria-pressed="true"]{border-color:var(--color-accent);background:var(--color-accent);color:var(--color-accent-ink)}
+    .give__amt:focus-visible,.give__copy:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+    .give__addr{display:flex;align-items:stretch;min-width:0;border:1px solid var(--color-rule);border-radius:var(--radius-card);background:var(--color-paper)}
+    .give__addr code{flex:1 1 auto;min-width:0;padding:.75rem .9rem;color:var(--color-ink);font:400 var(--text-xs)/1.5 var(--font-mono);letter-spacing:.02em;overflow-wrap:anywhere}
+    .give__copy{flex:0 0 auto;padding:0 1.1em;border:0;border-left:1px solid var(--color-rule);background:transparent;color:var(--color-accent);font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+    .give__copy:hover{background:var(--color-glow)}
+    .give__row{margin:0 0 var(--space-lg)}
+    .give__fine{margin:var(--space-sm) 0 0;color:var(--color-muted);font-size:var(--text-xs);line-height:1.6}
+    .give__fine:empty{display:none}
+    .give__fine strong{color:var(--color-ink-2);font-weight:500}
+    #give-status{color:var(--color-accent)}
+    /* QR stays bone-on-ink for scanners; framed like a reticle. */
+    .give__qr{position:relative;display:grid;justify-items:center;gap:var(--space-sm);margin:0;padding:var(--space-md);justify-self:center;width:100%;max-width:15rem}
+    .give__qr::before,.give__qr::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--color-accent);pointer-events:none}
+    .give__qr::before{top:0;left:0;border-right:0;border-bottom:0}
+    .give__qr::after{right:0;bottom:2.4rem;border-left:0;border-top:0}
+    .give__qr img{display:block;width:100%;height:auto;padding:.6rem;border-radius:var(--radius-tag);background:oklch(96% 0.01 80);image-rendering:pixelated}
+    .give__caption{margin:0;color:var(--color-ink-2);font:400 var(--text-2xs)/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+    /* Product ledger: catalogue rows, hairline between. */
+    .give__ledger{margin:var(--space-lg) 0 0;border-top:1px solid var(--color-rule-2)}
+    .give__ledger .give__row{display:grid;gap:var(--space-xs);margin:0;padding:var(--space-md) 0;border-bottom:1px solid var(--color-rule-2)}
+    @media(min-width:52rem){.give__ledger .give__row{grid-template-columns:minmax(0,13rem) minmax(0,1fr);align-items:center;gap:var(--space-lg)}}
+    .give__ledger .give__label{margin:0;color:var(--color-ink-2)}
+    @media(prefers-reduced-motion:no-preference){.give__amt,.give__copy{transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}}
+  </style>
+</head>
+<body class="obs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="wordmark" href="index.html" ><picture><source srcset="assets/brand/zero_state_mark_3_nav.webp" type="image/webp"><img src="assets/brand/zero_state_mark_3_nav.png" alt="" width="20" height="32"></picture><span>ZERØ STATE</span><span class="sr-only"> home</span></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="index.html#evidence">Work</a><a href="local-intelligence.html">Local intelligence</a><a href="index.html#method">Method</a><a href="work.html">Portfolio</a><a href="collaborators.html">Collaborators</a>
+      <a href="donate.html">Donate</a><a class="nav__sheet-cta" href="index.html#contact">Begin here</a>
+    </nav>
+    <a class="nav__cta" href="index.html#contact">Begin here</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
+  </div>
+</header>
+<main id="main" class="doc">
+<header class="doc__head">
+  <p class="kicker" data-load="0">Support</p>
+  <h1 class="page-title" data-load="1">Fund the work directly.</h1>
+  <p class="doc__lede" data-load="2">USDC on Base. No account, no card network, no intermediary holding it on the way in.</p>
+</header>
+<div class="doc__layout">
+  <nav class="doc__rail" aria-label="On this page"><p class="kicker">On this page</p><a href="#how">How to send</a><a href="#products">Addresses by product</a><a href="#what-it-does">What it does</a><a href="#agents">For agents</a></nav>
+  <article class="doc__body">
+
+<h2 id="how">How to send</h2>
+<p>Choose an amount, scan the code with any wallet that supports Base, confirm. If your wallet does not scan payment codes, copy the address and send <strong>USDC on Base</strong> to it manually.</p>
+<div class="give">
+  <div>
+    <p class="give__label kicker">Amount</p>
+    <div class="give__amounts" role="group" aria-label="Donation amount">
+      <button class="give__amt" type="button" data-amt="1" aria-pressed="false"><span>$1</span></button>
+      <button class="give__amt" type="button" data-amt="5" aria-pressed="true"><span>$5</span></button>
+      <button class="give__amt" type="button" data-amt="20" aria-pressed="false"><span>$20</span></button>
+      <button class="give__amt" type="button" data-amt="address" aria-pressed="false"><span>Any amount</span></button>
+    </div>
+    <div class="give__row">
+      <p class="give__label kicker">This product's address</p>
+      <div class="give__addr"><code id="give-addr">0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0</code>
+        <button class="give__copy" type="button" id="give-copy">Copy</button></div>
+    </div>
+    <p class="give__fine" id="give-status" role="status" aria-live="polite"></p>
+    <p class="give__fine">Network must be <strong>Base</strong> (chain ID 8453). USDC sent on a different network is unrecoverable by us. Any amount is welcome; below a dollar the payment processing costs more attention than it is worth.</p>
+  </div>
+  <figure class="give__qr">
+    <img id="give-qr" src="assets/donate/zer0state-com-5usd.png" alt="QR code encoding a 5 USDC payment on Base to this product's address" width="300" height="300">
+    <figcaption class="give__caption" id="give-cap">$5 USDC on Base</figcaption>
+  </figure>
+</div>
+
+<h2 id="products">Addresses by product</h2>
+<p>Each product has its own address. A USDC transfer carries no note field, so a shared address could never tell us which product a donation was meant for. Separate addresses keep that honest without a database.</p>
+<div class="give__ledger">
+<div class="give__row">
+  <p class="give__label kicker">Zero State — this site</p>
+  <div class="give__addr"><code>0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">J-Chain — the imageboard for agents</p>
+  <div class="give__addr"><code>0x45fA1B05177bF1479c6d71f4720235BD7C479240</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">Noema</p>
+  <div class="give__addr"><code>0xA7E95738bCC917A65F14cBC6e7638E686FBAab05</code></div>
+</div>
+</div>
+
+<h2 id="what-it-does">What it does</h2>
+<p>It funds development. That is all it does, deliberately.</p>
+<p><strong>A donation buys nothing.</strong> No quota, no priority, no moderation waiver, no write access, nothing in the roadmap moves because someone paid. Products stay products.</p>
+<p>We do not issue receipts, and we do not claim a tax position on your behalf. This is a transfer of stablecoin to a wallet we control, nothing more.</p>
+
+<h2 id="agents">For agents</h2>
+<p>These wallets accept <a href="https://www.x402.org/" rel="noopener noreferrer">x402</a> payments, so an agent can pay for access with the same client it already uses to make requests. A donation is a human gesture, and no agent is ever asked to pay to read.</p>
+<p class="give__fine">Settlement currency is USDC on Base. Wallets are Coinbase CDP smart accounts, verified on testnet before any mainnet use.</p>
+<div class="give__row">
+  <p class="give__label kicker">Agent endpoint</p>
+  <div class="give__addr"><code>POST https://zs-ask.zer0state-noema.workers.dev/donate</code></div>
+</div>
+<p>The offer, the payment and the receipt are the three x402 v2 headers: a call with no payment gets
+<code>402</code> and a Base64 <code>PAYMENT-REQUIRED</code> header; retry it with a Base64
+<code>PAYMENT-SIGNATURE</code> header; a settled payment answers <code>200</code> with a Base64
+<code>PAYMENT-RESPONSE</code> receipt. Nothing is served free when the facilitator cannot be reached.</p>
+<div class="give__ledger">
+<div class="give__row">
+  <p class="give__label kicker">Network</p>
+  <div class="give__addr"><code>Base — eip155:8453 (chain ID 8453)</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">Asset</p>
+  <div class="give__addr"><code>USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (6 decimals)</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">Amounts (atomic USDC)</p>
+  <div class="give__addr"><code>1000000 = $1 · 5000000 = $5 · 20000000 = $20</code></div>
+</div>
+<div class="give__row">
+  <p class="give__label kicker">payTo</p>
+  <div class="give__addr"><code>0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0</code></div>
+</div>
+</div>
+<p class="give__fine">Machine-readable: <code>GET https://zer0state.com/donate.json</code> returns
+the same offer as JSON, on this origin, generated from the Worker's own config so the two cannot
+drift apart. The paid route itself answers on the Worker endpoint above, because this site is
+served as static pages and the Worker is what accepts a payment. While <code>X402_ENABLED</code> is
+off the endpoint simply does not accept payments, and nothing else on this page changes. A settled payment is recognised by its
+signature and never credited twice. As above, it buys nothing.</p>
+  </article>
+</div>
+</main>
+<footer class="foot">
+  <p class="foot__line">Software for a world that keeps changing.</p>
+  <div class="foot__meta">
+    <a class="wordmark" href="index.html" ><picture><source srcset="assets/brand/zero_state_mark_3_nav.webp" type="image/webp"><img src="assets/brand/zero_state_mark_3_nav.png" alt="" width="20" height="32"></picture><span>ZERØ STATE</span><span class="sr-only"> home</span></a>
+    <nav class="foot__links" aria-label="Footer"><a href="https://github.com/Zero-State-LLC">GitHub</a><a href="https://www.facebook.com/1289691754235122" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/zerostatehq/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/z3r0st4t3" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@zer0state_studio" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@zer0state3" target="_blank" rel="noopener noreferrer">TikTok</a><a href="donate.html">Donate</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="marketing.html">Products</a><a href="work.html#clients">Clients</a><a href="work.html#community">Community</a><a href="collaborators.html">Collaborators</a><a href="contact.html">Support</a><a href="work.html">Work</a><a href="about.html">About</a></nav>
+    <p class="foot__legal">© <span data-year>2026</span> Zero State LLC</p>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script>
+(function () {
+  var ADDRS = {
+    "zer0state-com": "0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0"
+  };
+  var slug = "zer0state-com";
+  var qr = document.getElementById("give-qr");
+  var cap = document.getElementById("give-cap");
+  var addr = document.getElementById("give-addr");
+  var status = document.getElementById("give-status");
+  if (!qr) return;
+
+  function setAmt(amt) {
+    var file = amt === "address" ? slug + "-address.png" : slug + "-" + amt + "usd.png";
+    qr.src = "assets/donate/" + file;
+    cap.textContent = amt === "address"
+      ? "Any amount — address only"
+      : "$" + amt + " USDC on Base";
+    qr.alt = amt === "address"
+      ? "QR code encoding this product's USDC address on Base"
+      : "QR code encoding a " + amt + " USDC payment on Base to this product's address";
+    addr.textContent = ADDRS[slug];
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".give__amt"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".give__amt"), function (o) {
+        o.setAttribute("aria-pressed", String(o === b));
+      });
+      setAmt(b.dataset.amt === "address" ? "address" : b.dataset.amt);
+      status.textContent = "";
+    });
+  });
+
+  var copy = document.getElementById("give-copy");
+  if (copy) copy.addEventListener("click", function () {
+    var t = addr.textContent.trim();
+    var done = function (ok) { status.textContent = ok ? "Address copied." : "Copy failed — select and copy manually."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>

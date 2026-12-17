@@ -3,6 +3,7 @@
 import KNOWLEDGE from '../knowledge.md';
 import { costMicros, inputTokenBound, readConfig, reserveMicros, secondsUntilNextDay, secondsUntilNextMonth } from './budget.mjs';
 import { CONTACT, REFUSAL, extractTopics, precheck } from './scope.mjs';
+import { donateRoute } from './x402.mjs';
 import { visitorKey } from './visitor.mjs';
 
 export { AskBudget } from './budget-do.js';
@@ -41,6 +42,13 @@ ${KNOWLEDGE}
 
 export default {
 	async fetch(request, env, ctx) {
+		// The x402 donate route, in front of everything: it answers POST /donate and GET /donate.json
+		// only when X402_ENABLED is "true", and returns null otherwise, so with the flag off (the
+		// default) every request takes exactly the path it takes today. A donation never calls the model
+		// and never spends the ask budget; it shares the AskBudget Durable Object for replay only.
+		const donate = await donateRoute(request, env, ctx);
+		if (donate) return donate;
+
 		const origin = request.headers.get('Origin') || '';
 		const allowed = env.ALLOWED_ORIGINS.split(',').includes(origin);
 		const cors = allowed
