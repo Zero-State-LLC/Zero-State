@@ -444,14 +444,18 @@ Email zer0state@zer0state.com (mailto:zer0state@zer0state.com?subject=Local%20in
 ## Contact & Support — Zero State
 URL: https://zer0state.com/contact.html
 
-Contact & support
+Contact · Zero State
 
-## We’re here to help.
-App support, product questions, partnerships, and press for Zero State LLC — one clear email.
+## Start a conversation.
+Local AI deployments, studio partnerships, press, and app support for Zero State LLC — one direct address, read by the team.
 zer0state@zer0state.com (mailto:zer0state@zer0state.com)
-Primary support and contact address. We read every message.
+Primary contact and support address. We read every message.
 On this page
-How to get a fast replyWhat we can help withRelated linksCompany
+Work with usHow to get a fast replyWhat we can help withRelated linksCompany
+
+### Work with us
+- Local intelligence deployments: private AI installed on hardware you own. Start with a two-week document audit or read how a deployment works (https://zer0state.com/local-intelligence.html).
+- Partnerships & studio builds: share the problem, constraints, and any target timeline.
 
 ### How to get a fast reply
 - App support: include the app name (for example Marigold Market), device model, iOS version, and a short description of what happened.
@@ -773,7 +777,7 @@ Works on
 - LinkedIn (https://www.linkedin.com/in/badri-rajendran)
 - GitHub (https://github.com/Badri-Rajendran)
 The work itself · Portfolio (https://zer0state.com/work.html)
-Begin here (https://zer0state.com/index.html#contact)
+Contact (https://zer0state.com/contact.html)
 
 ## Waykin — Zero State
 URL: https://zer0state.com/products/waykin.html
