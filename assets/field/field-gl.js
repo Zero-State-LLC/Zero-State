@@ -5,8 +5,10 @@ import { createFieldRenderer } from './field-render.js';
 import { preset } from './field-core.js';
 
 const canWorker = () => typeof Worker === 'function' && typeof OffscreenCanvas === 'function' && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
+let unsupported = false;
 
 export function mountField(host, opts = {}) {
+  if (unsupported) return null;
   const key = host.dataset.field || 'studio';
   const tier = opts.tier ?? 2;
   const originEl = opts.origin || host;
@@ -28,7 +30,7 @@ export function mountField(host, opts = {}) {
     if (type === 'time') { clock = { t: data.t, at: performance.now(), still: data.still }; return; }
     if (type === 'shown') host.classList.add('field--live');
     else if (type === 'slow' && scale > 0.4) { scale = Math.max(0.4, scale * 0.75); send({ geom: measure() }); }
-    else if (type === 'unsupported') destroy();
+    else if (type === 'unsupported') { unsupported = true; destroy(); }
   };
 
   // One renderer, two homes.

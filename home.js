@@ -265,7 +265,7 @@
       <h3 class="readout__name"></h3>
       <p class="readout__type"></p>
       <p class="readout__status"></p>
-      ${source ? '<figure class="readout__evidence"><img alt="" width="1200" height="750" decoding="async"></figure>' : ''}
+      ${source ? '<figure class="readout__evidence"><img alt="" width="1200" height="750" loading="lazy" decoding="async"></figure>' : ''}
       <a class="text-link"></a>`;
     card.querySelector('.readout__group').textContent = groupName(node);
     card.querySelector('.readout__name').textContent = name;
