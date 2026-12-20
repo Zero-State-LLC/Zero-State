@@ -3,14 +3,9 @@
   // JS is running: the home also sets this in its head; inner pages rely on it here (the pause control
   // is hidden without JS, since only JS can pause anything)
   document.documentElement.classList.add('js');
-  // Ask Zero State: the chat widget lives in its own file and shows itself only when its Worker answers.
+  // Ask Zero State: capture script base synchronously; inject after load/idle so chat never contends with LCP.
   const self = document.currentScript;
-  if (self) {
-    const ask = document.createElement('script');
-    ask.src = new URL('assets/ask/ask.js', self.src).href;
-    ask.defer = true;
-    document.body.appendChild(ask);
-  }
+  const askSrc = self ? new URL('assets/ask/ask.js', self.src).href : '';
 
   // Cloudflare Web Analytics (privacy.html §2.3), production host only: paste the site token from the Cloudflare
   // dashboard; while it is empty nothing loads (Cloudflare may still inject its beacon at the edge).
@@ -103,6 +98,14 @@
     const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   };
+  if (askSrc) {
+    idle(() => {
+      const ask = document.createElement('script');
+      ask.src = askSrc;
+      ask.defer = true;
+      document.body.appendChild(ask);
+    });
+  }
   let fieldModule = null;
   const startFields = () => {
     if (!fields.length || motion.tier === 0 || !('WebGL2RenderingContext' in window) || !self) return;
