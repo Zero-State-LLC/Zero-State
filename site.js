@@ -1,26 +1,21 @@
 // Zero State · shared chrome — nav morph, menu sheet, reveal-once, symbol hand-off between pages.
 (() => {
-  // JS is running: the home also sets this in its head; inner pages rely on it here (the pause control
-  // is hidden without JS, since only JS can pause anything)
   document.documentElement.classList.add('js');
-  // Ask Zero State: capture script base synchronously; inject after load/idle so chat never contends with LCP.
   const self = document.currentScript;
   const askSrc = self ? new URL('assets/ask/ask.js', self.src).href : '';
+  const cMod = self ? new URL('contact-modal.js', self.src).href : '';
 
-  // Cloudflare Web Analytics (privacy.html §2.3), production host only: paste the site token from the Cloudflare
-  // dashboard; while it is empty nothing loads (Cloudflare may still inject its beacon at the edge).
+  // Cloudflare Web Analytics (privacy.html §2.3), production host only.
   const CF_WEB_ANALYTICS_TOKEN = '';
   if (CF_WEB_ANALYTICS_TOKEN && location.hostname === 'zer0state.com') {
-    const beacon = document.createElement('script');
-    beacon.defer = true;
-    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
-    document.body.appendChild(beacon);
+    const b = document.createElement('script');
+    b.defer = true;
+    b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
+    document.body.appendChild(b);
   }
 
-  // Motion — one preference for every ambient and expressive motion on the site (design.md § Motion system).
-  // Default follows the OS (prefers-reduced-motion); the visitor's own choice, once made, wins and is
-  // remembered on this device. `still` stops ambient motion; functional feedback (focus, state) stays.
+  // Motion preference (design.md § Motion system): follows OS unless visitor overrides.
   const html = document.documentElement;
   const osStill = matchMedia('(prefers-reduced-motion: reduce)');
   const readPref = () => { try { return localStorage.getItem('zs-motion'); } catch { return null; } };
@@ -98,13 +93,28 @@
     const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   };
+  let askLoaded = false;
+  const loadAsk = () => {
+    if (!askSrc || askLoaded) return;
+    askLoaded = true;
+    const ask = document.createElement('script');
+    ask.src = askSrc;
+    ask.defer = true;
+    document.body.appendChild(ask);
+  };
   if (askSrc) {
-    idle(() => {
-      const ask = document.createElement('script');
-      ask.src = askSrc;
-      ask.defer = true;
-      document.body.appendChild(ask);
-    });
+    idle(loadAsk);
+    document.addEventListener('zs:load-ask', loadAsk, { once: true });
+  }
+  const hub = document.querySelector('[data-contact-hub]');
+  if (cMod) {
+    if (hub) import(cMod).then((m) => m.mountContactHub(hub)).catch(() => {});
+    document.querySelectorAll('.nav__cta,.nav__sheet-cta').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      if (hub) { hub.scrollIntoView({ behavior: 'smooth' }); return; }
+      import(cMod).then((m) => m.openContact(a)).catch(() => { location.href = a.href; });
+    }));
   }
   let fieldModule = null;
   const startFields = () => {
@@ -132,7 +142,7 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // N10 morph: floats past 80 px, told by a marker and an observer (reading scrollY forced a full layout at load)
+  // N10 nav morph past 80 px without layout reads at load.
   const nav = document.querySelector('[data-nav]');
   if (nav) {
     const mark = document.createElement('div');

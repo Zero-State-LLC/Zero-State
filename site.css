@@ -334,3 +334,57 @@ a { color: inherit; }
 html:not(.js) .motion-toggle { display: none; }
 /* Paused: ambient loops stop where they are; load reveals, state changes and focus are untouched. */
 html[data-motion="still"] [data-ambient], html[data-motion="still"] [data-ambient] * { animation-play-state: paused !important; }
+
+/* ---------- Contact modal & contact.html hub ---------- */
+.zsc-dialog {
+  width: min(36rem, calc(100vw - 2 * var(--gutter)));
+  max-height: min(88dvh, 42rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(32rem 20rem at 95% -15%, var(--color-glow), transparent 65%),
+    var(--color-paper-2);
+  color: var(--color-ink);
+  box-shadow: 0 24px 64px var(--color-shadow);
+  overflow: auto;
+}
+.zsc-dialog::backdrop { background: oklch(5% 0.008 65 / 0.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.zsc-shell { display: grid; gap: var(--space-lg); padding: var(--space-xl); }
+.zsc-head { display: flex; align-items: start; justify-content: space-between; gap: var(--space-md); }
+.zsc-titles { display: grid; gap: var(--space-3xs); }
+.zsc-eyebrow { color: var(--color-accent); font: 500 var(--text-2xs)/1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.zsc-title { font: 200 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.03em; }
+.zsc-close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--color-rule); border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-ink); font: 400 var(--text-md)/1 var(--font-body); cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.zsc-close:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.zsc-composer { display: grid; gap: var(--space-md); }
+.zsc-topics { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.zsc-topic {
+  min-height: 44px; padding: 0 1rem;
+  border: 1px solid var(--color-rule); border-radius: var(--radius-pill);
+  background: var(--color-paper); color: var(--color-ink-2);
+  font: 500 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.04em; cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.zsc-topic:hover { border-color: var(--color-accent); color: var(--color-ink); }
+.zsc-topic.is-active { border-color: var(--color-accent); background: linear-gradient(var(--color-glow), var(--color-glow)), var(--color-paper-3); color: var(--color-ink); }
+.zsc-hint { color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.55; max-width: 52ch; }
+.zsc-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.zsc-bridge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);
+  padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2);
+}
+.zsc-ask {
+  min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-muted);
+  font: 400 var(--text-sm)/1.4 var(--font-body); cursor: pointer; text-align: left;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.zsc-ask span { color: var(--color-accent); font-weight: 500; }
+.zsc-ask:hover { color: var(--color-ink); }
+[data-contact-hub].zsc-composer { margin-top: var(--space-sm); max-width: 40rem; }
