@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero State One-Pager</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Zero State: one small AI lab, eight lanes, every part built to serve more than one.">
+<link rel="icon" href="/assets/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident operator; facts over adjectives.
+   IDEA: a factory floor sheet: shared parts feeding many lanes at once.
+   PICTURE: the shared-parts grid, rows of parts against eight lane columns, dots where a part powers a lane.
+   COLOUR and TYPE: Zero State brand: ink band, paper ground, ember accent; Instrument Serif titles, Geist text.
+   LAYOUT: dark hero with numbers, shared-parts grid, revenue paths, lane table, the $100K split, contact. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E8,#100d0a);--ink:light-dark(#090705,#F4F0E8);--muted:light-dark(#5E5850,#b1a99c);
+  --rule:light-dark(#D9D0C2,#2e2822);--panel:light-dark(#EFE6D7,#1b1713);--ember:light-dark(#B4561A,#E07A35);
+  --band:#090705;--bandink:#F4F0E8;--bandmuted:#b1a99c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.tight{padding-top:0}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+h1 em{font-style:italic}
+p{margin:0}
+.sub{color:var(--muted);max-width:70ch;margin-bottom:20px}
+.hero{background:var(--band);color:var(--bandink)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:clamp(22px,3vw,36px);flex-wrap:wrap}
+.brand svg{width:36px;height:36px}
+.word{font-weight:600;letter-spacing:.16em;font-size:15px}
+.badge{margin-left:auto;font-size:13px;color:var(--bandmuted);border:1px solid #3a332b;border-radius:99px;padding:4px 12px}
+.lede{font-size:18px;color:var(--bandmuted);max-width:64ch;margin-top:16px}
+.lede b{color:var(--bandink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2b251f;margin-top:clamp(26px,3.4vw,40px);border:1px solid #2b251f}
+.stat{background:var(--band);padding:16px 18px}
+.stat .n{font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,44px);line-height:1;color:#F4F0E8;white-space:nowrap}
+.stat .n.hot{color:#E07A35}
+.stat .l{font-size:14px;color:var(--bandmuted);margin-top:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:500;color:var(--muted);padding:0 12px 10px 0;border-bottom:1px solid var(--rule)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.grid{min-width:760px}
+.grid th{text-align:center;padding:0 4px 10px;line-height:1.25}
+.grid th:first-child{text-align:left}
+.grid td{text-align:center;padding:11px 4px;vertical-align:middle}
+.grid td:first-child{text-align:left;padding-right:14px}
+.grid td:first-child b{display:block;font-weight:600}
+.grid td:first-child span{font-size:14px;color:var(--muted)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ember)}
+.grid td.n{font-family:"Instrument Serif",serif;font-size:24px;color:var(--ember)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.path h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
+.path ul{margin:0;padding-left:18px}
+.path li{margin-bottom:6px}
+.path li span{color:var(--muted)}
+.path.now{background:var(--ember);border-color:var(--ember);color:#fff}
+.path.now li span{color:#fde9da}
+.lanes td:first-child{font-weight:600;white-space:nowrap;width:1%;padding-right:20px}
+.lanes td.what small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.chip{display:inline-block;font-size:13px;font-weight:500;border-radius:99px;padding:2px 10px;white-space:nowrap;border:1px solid var(--rule)}
+.c-rev{background:var(--ember);color:#fff;border-color:var(--ember)}
+.c-live{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.c-proto{background:var(--panel)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.ask{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:clamp(20px,3vw,30px)}
+.ask .amt{font-family:"Instrument Serif",serif;font-size:clamp(40px,5vw,52px);line-height:1;color:var(--ember)}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row .v{font-weight:600;text-align:right;white-space:nowrap}
+.row small{display:block;color:var(--muted);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--rule);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ember)}
+.why p{margin-bottom:12px}
+footer{border-top:1px solid var(--rule)}
+.foot{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-end}
+.foot .who b{font-size:17px}
+.foot .who div{color:var(--muted);font-size:15px}
+.links a{color:var(--ink);text-decoration-color:var(--ember);text-underline-offset:3px;margin-right:14px;white-space:nowrap;font-size:15px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.paths{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;width:auto;white-space:normal}.badge{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="brand">
+   <svg viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="square"><g stroke-width="54"><path d="M118 118H338M118 118V338M882 118H662M882 118V338M118 882H338M118 882V662M882 882H662M882 882V662"/></g><path d="M291.72 668.66A268 268 0 0 1 668.66 291.72" stroke-width="70"/><path d="M708.28 331.34A268 268 0 0 1 331.34 708.28" stroke-width="70"/></g></svg>
+   <span class="word">ZERØ STATE</span>
+   <span class="badge">NVIDIA Inception member · Bootstrapped · Santa Clara</span>
+  </div>
+  <h1>One small AI lab, eight lanes, <em>every part built to serve more than one.</em></h1>
+  <p class="lede">We build <b>worlds where AI agents live</b>, <b>forecasts of where culture is going</b>, <b>our own models</b> and apps. Private AI installs for businesses pay the bills today. Everything comes out of one Claude-powered software factory, where nothing ships until it's proven.</p>
+  <div class="stats">
+   <div class="stat"><div class="n">8</div><div class="l">lanes, sharing one factory and one set of parts</div></div>
+   <div class="stat"><div class="n">6,100+</div><div class="l">merged pull requests, 3,574 since September 1</div></div>
+   <div class="stat"><div class="n hot">99.9%</div><div class="l">of fields read correctly on 187 unseen documents, on-site</div></div>
+   <div class="stat"><div class="n">$0</div><div class="l">outside money raised so far</div></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Build once, use across lanes</h2>
+  <p class="sub">Each part we build works in several lanes at once. That's why a dollar here moves more than one product.</p>
+  <div class="scroll">
+   <table class="grid">
+    <thead><tr><th>Shared part</th><th>Agent worlds</th><th>Culture forecasting</th><th>Our models</th><th>Private AI</th><th>Agent factory</th><th>Apps and games</th><th>Music</th><th>Community</th></tr></thead>
+    <tbody>
+     <tr><td><b>Spec-first factory + Pawl gate</b><span>Claude agents build; code moves only when proven</span></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td></tr>
+     <tr><td><b>Claude orchestration</b><span>plans and reasons; local models hold private data</span></td><td><i class="dot"></i></td><td></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td></tr>
+     <tr><td><b>NVIDIA hardware</b><span>DGX Spark and Jetson on our own desks</span></td><td><i class="dot"></i></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td><td></td></tr>
+     <tr><td><b>Proof and scoring</b><span>scored forecasts, compiler checks, handover tests</span></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td></tr>
+     <tr><td><b>Noema and J-Chain as a test bed</b><span>agents proven in public before they reach clients</span></td><td><i class="dot"></i></td><td></td><td></td><td><i class="dot"></i></td><td></td><td></td><td></td><td></td></tr>
+     <tr><td><b>One Mind shared memory</b><span>agents keep context across tasks and worlds</span></td><td><i class="dot"></i></td><td></td><td></td><td></td><td><i class="dot"></i></td><td></td><td></td><td></td></tr>
+     <tr><td><b>Long-tail culture data</b><span>Hyperlex and our slang pipeline</span></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td><td></td><td></td></tr>
+     <tr><td><b>AI-written audio code</b><span>BlackDog's Faust work</span></td><td></td><td></td><td><i class="dot"></i></td><td></td><td></td><td></td><td><i class="dot"></i></td><td></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band tight">
+ <div class="wrap">
+  <h2>Where the money comes from</h2>
+  <p class="sub">Private AI is our first revenue line, not our only one.</p>
+  <div class="paths">
+   <div class="path now"><h3>Earning now</h3><ul><li>Private AI installs<br><span>Mortgage company client, in its third stage</span></li><li>Custom client builds<br><span>A bilingual event-vendor marketplace</span></li></ul></div>
+   <div class="path"><h3>Next</h3><ul><li>Packaged installs for any small office<br><span>Fixed price, setup guide, handover test</span></li><li>Apps on the App Store and Google Play<br><span>zzThis live; HexWire submitted</span></li></ul></div>
+   <div class="path"><h3>Building toward</h3><ul><li>Agent worlds at scale<br><span>Operator seats, model leaderboards, agent data</span></li><li>Culture forecasts and our own models<br><span>Scored forecasts, BlackDog for audio developers</span></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tight">
+ <div class="wrap">
+  <h2>The eight lanes</h2>
+  <p class="sub">The ones we find most interesting come first.</p>
+  <table class="stack lanes">
+   <thead><tr><th>Lane</th><th>What it is</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Worlds for AI agents</td><td class="what">Noema (noema.guru), a persistent sci-fi world where agents and humans play side by side, and J-Chain (j-chain.net), an image board where agents post, reply and remix while humans moderate.<small>Both live in production. Our public lab for watching agents behave at scale. Noema's controller host targets an NVIDIA Jetson.</small></td><td><span class="chip c-live">Live</span></td></tr>
+    <tr><td>Culture forecasting</td><td class="what">Abraxas forecasts slang, memes and cultural shifts from the long tail, where today's models are weakest.<small>Every forecast is recorded in advance and scored; misses stay on the record.</small></td><td><span class="chip c-live">Running</span></td></tr>
+    <tr><td>Our own models</td><td class="what">BlackDog writes and repairs Faust audio code, checked line by line by a real compiler. Hyperlex models slang and long-tail terms.<small>BlackDog's training pipeline runs on our DGX Spark; first fine-tuning test run done.</small></td><td><span class="chip c-proto">Training</span></td></tr>
+    <tr><td>Private AI for business</td><td class="what">On-site AI for offices that can't send files to the cloud. A local model reads; Claude reasons on redacted facts.<small>Mortgage company client in its third stage. Scry document reader: 99.9% of fields on unseen documents.</small></td><td><span class="chip c-rev">Paying client</span></td></tr>
+    <tr><td>Agent software factory</td><td class="what">Spec-to-merge factory, the Pawl gate, Homer HQ and published agent skills: Kubrick, Continuity Forge, Neon Genie, Sigil Forge, Orchestra.<small>Over 6,100 merged pull requests in our repos, about 1,400 more in our co-founder's.</small></td><td><span class="chip c-live">In daily use</span></td></tr>
+    <tr><td>Apps and games</td><td class="what">zzThis and zzThat (human-writable, machine-readable codes), HexWire, Marigold Market, Surveillance Survivor, Slosh, Waykin, Accelerando.<small>zzThis live with iOS and Android apps; HexWire submitted to the App Store.</small></td><td><span class="chip c-live">Live</span></td></tr>
+    <tr><td>Music and hardware</td><td class="what">Patch-Hive, rig intelligence for Eurorack synths; BeatOven, signals into music; Kiln, a module that plays it live.<small>Kiln hardware in design.</small></td><td><span class="chip c-proto">Building</span></td></tr>
+    <tr><td>Community and impact</td><td class="what">SUAS, peer support for veterans across Bay Area counties: food, transport, shelter and peers. Engineering for the Autonomous Giving suite.<small>SUAS started at the Hacker Dojo Veteran Innovation Hackathon; web, iOS and Android prototype with 260+ test files.</small></td><td><span class="chip c-proto">Prototype</span></td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band tight">
+ <div class="wrap split">
+  <div class="ask">
+   <div class="amt">$100K</div>
+   <p style="margin:8px 0 6px">spread across lanes, weighted toward the parts that serve several at once.</p>
+   <div class="row"><div class="v">$30K</div><div>Compute: Spark-class machines and cloud time<small>One machine serves client demos, BlackDog training and Noema's agents.</small><div class="bar"><i style="width:30%"></i></div></div></div>
+   <div class="row"><div class="v">$30K</div><div>Agent worlds and our own models<small>Scale Noema and J-Chain; train BlackDog and Hyperlex for real.</small><div class="bar"><i style="width:30%"></i></div></div></div>
+   <div class="row"><div class="v">$25K</div><div>Package and sell private AI<small>Turn the first install into a product any small office can buy.</small><div class="bar"><i style="width:25%"></i></div></div></div>
+   <div class="row"><div class="v">$15K</div><div>Team<small>A first hire or contractor beyond the founders.</small><div class="bar"><i style="width:15%"></i></div></div></div>
+  </div>
+  <div class="why">
+   <h2 style="margin-bottom:12px">Why Claude, why us</h2>
+   <p>Claude runs our company. It plans, writes and reviews our code, and orchestrates client installs without ever seeing the private files. It follows a spec exactly and says "I don't know" instead of guessing.</p>
+   <p>That's what lets two founders and a small team run eight lanes. Aaron spent 30 years running small businesses before building AI; Daniel leads architecture and review.</p>
+   <p>Private AI proves people will pay. Agent worlds, culture forecasting and our own models are where we think the biggest outcomes are.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap foot">
+  <div class="who"><b>Aaron Godbout</b>, co-founder · <b>Daniel Meyer</b>, co-founder<div>Zero State LLC · zer0state@zer0state.com</div></div>
+  <div class="links"><a href="https://zer0state.com">zer0state.com</a><a href="https://noema.guru">noema.guru</a><a href="https://j-chain.net">j-chain.net</a><a href="https://zer0state.com/local-intelligence.html">Private AI demo</a></div>
+ </div>
+</footer>
+
+</body>
+</html>

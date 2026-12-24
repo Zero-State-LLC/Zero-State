@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "description": "Marks this folder as ES modules for Node (scripts/field/build.mjs). Browsers ignore it." }

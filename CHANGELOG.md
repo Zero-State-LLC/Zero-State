@@ -2,6 +2,70 @@
 
 All notable changes to the Zero State public website are documented here.
 
+## Unreleased
+
+### Mobile QA, second pass (2026-12-05)
+
+- Buttons take the site's font: the solid "Take the two-minute tour" button fell back to the browser's 13 px Arial at every width; it now matches "Talk about a deployment" beside it.
+- Diagram labels read at about 10 px on phones instead of 7–8 px: the request trace's stages, the Local intelligence enclosure (flat and in 3D) and the walkthrough map's OPTIONAL note.
+- The footer keeps one row per kind on phones too (pages, elsewhere, legal), as on wide screens.
+- Wrapped bullet lines start under their text, not under the bullet (the enclosure's three promises, the request log).
+- The method mark sits in from the edge on narrow screens, so its copper passage line is no longer cut off at the left.
+
+### Mobile QA: larger marks, 3D enclosure on phones (2026-12-05)
+
+- The monolith is larger: the home hero mark grows from 178 to 240 px wide on a 375 px phone and from 455 to 528 px at 1440 px (it may now reach a little past its column), and the nav mark from 20 to 24 px wide on every page.
+- Phones get the 3D marks too: the home's Local intelligence triangle (the enclosure) and the method mark turn 3D once the visitor scrolls near them, and turn under a drag as on desktop. Nothing extra loads before that first scroll.
+- Footer links, the dossier back links and the hero's email link are at least 24 px tall to tap (WCAG 2.5.8); the footer's "X" link was 9 px wide.
+
+### Google Analytics 4 removed (2026-12-05)
+
+- The site no longer loads Google Analytics 4 (`gtag.js`, 180 KB, and its cookie). Cloudflare Web Analytics, which is cookieless and aggregate-only, still counts visits. The privacy policy (§2.3, §12) and the Ask assistant's knowledge base say so, and `npm test` fails if the policy mentions GA4 while `site.js` doesn't load it.
+
+### Lighter drift (2026-12-05)
+
+- The hero's drifting glyphs use about half the main-thread time: 30 fps, the field's direction sampled ten times a second, styles written only when they change. They look and move the same.
+
+### Dynamism without live data (deployed 2026-12-05, #99)
+
+- **Strike the world.** A tap or click on the home hero sends a ripple through the field; the reference never feels it.
+- **Steps draw.** The Local intelligence steps draw their rule and light their numbers as they scroll in.
+- **Work spotlight.** While nobody points at a tile, the visible tiles take the live field in turn, with a clock; on phones too.
+- **Performance.** The per-entry signatures load only where they are drawn, never on the home (1.2 KB less JS there).
+- **Analytics timing.** Google Analytics 4 (production host only, as before) now loads its 180 KB tag after the page has loaded and the browser is idle, instead of during the first render.
+
+### The reference field (deployed 2026-12-05, #98)
+
+- **Identity.** A generative field built from “The world moves. The reference remains.”: contour lines around a fixed origin, split on the mark's 45° axis; the pointer bends the world, never the origin. One deterministic module (`assets/field/field-core.js`) drives a WebGL2 renderer (in a Worker on an OffscreenCanvas) and the static SVG frames shown with no JS, no WebGL, or motion paused.
+- **Home.** The field replaces the perspective grid and the orbit rings around the mark; the headline sits on quiet paper; the principles band's TV static and scanlines become a still field frame.
+- **Every dossier** (products, clients, community, skills) opens on its own signature field instead of the shared orbit art.
+- **Work.** A field index (every entry as its field, built from the catalogue) above the plain catalogue.
+- **Local intelligence.** An illustrative, synthetic walkthrough of one request — documents, private reader and model, optional frontier model behind the leak guard, citations, human approval, audit log, and three failure cases — that connects to nothing.
+- **Motion system.** Tokens and four motion classes; one pause control on every page that follows `prefers-reduced-motion` until the visitor chooses; device quality tiers.
+- **Performance.** three.js never loads before the visitor acts (on first pointer move, scroll or key press on capable fine-pointer devices; on first touch of the mark elsewhere); the field renders in a Worker; responsive AVIF for the hero mark and dossier evidence on phones; field origins measured only near the viewport. Lab, home mobile: 47 → 99.
+- **Method chapter.** On wide screens the Method section pins for three beats of scrolling (calm, turbulent, settled) while its reference holds.
+- **The full stop is the reference.** The hero is the field, full-bleed, pinned to the full stop of “The reference remains.”; the mark stands in the world.
+- **Dynamism** (benchmark: openrouter.ai, owner's choice), from true material only: drifting portfolio glyphs, a numbers row counted from the portfolio, a status rail of real postures, a self-walking map readout, and a self-running request trace (illustrative) in Local intelligence.
+- **Phones and tablets.** The hero leads with the claim, so the full stop and its field are in the first view; the method becomes a flow (the field wakes round the mark, each line lights as it is reached) where the pinned chapter does not fit.
+- **The map's field.** On wide screens the portfolio map stands on its own field, its reference the zero at the centre; the world bends round whichever entry the readout shows.
+- **Work and dossiers.** Tile art reads at rest and at full strength on hover or focus, the field kept to the rim; wide key art is no longer cropped. Dossier headings stay beside their sections, with a reading line, over the entry's own world, which now continues behind the document's left column.
+- **Method beats.** Three distinct worlds: calm, turbulent, then the reference widening into calm rings; the pinned track is shorter (200 svh).
+- **Chrome.** The pause control shows on every page (inner pages were hiding it); the phone nav pill keeps clear of the screen edges; the footer reads as one row per kind of link.
+- **Map walk.** The readout shows its clock (a hairline that fills until the next entry) and no longer stops when the page scrolls a node under a resting cursor.
+- **Closing bookend.** “Return to zero. Begin again.” carries its own field, which drains to the bare reference as the visitor arrives.
+- **About.** One line of the page's own copy pulled onto a live field, its origin on the full stop.
+- **Budgets.** Every script the home runs is counted (boot path ≤ 64 KB, ambient modules ≤ 10 KB, uncompressed).
+- **Social card** rebuilt from the headline, the mark and the field.
+- **Group colours** (owner decision): products, clients, community and agent skills each get a category hue on the map and the field index.
+- **Accessibility.** Wordmark name includes its visible text; footer contrast; landmark fix; pause control (WCAG 2.2.2).
+- **Deslop.** No frosted glass, drop shadows or glow filters; near-square frames; numbered text links instead of pill filters.
+- **Docs.** `design.md` matches the build; superseded specs moved to `docs/archive/`; `assets/PROVENANCE.md`; `docs/redesign/`.
+
+### AWS Activate mention parked (2026-11-26)
+
+- The homepage "Supported by" wall no longer names AWS Activate. It shipped as plain text in #94 and was reverted the same day at the owner's direction: a text-only entry reads as a placeholder sitting next to real program badges, and the AWS mark itself cannot be used to fix that — AWS licenses its marks to customers, APN partners and SCA signatories and requires prior written permission for anything else, which includes the Activate mark (Trademark Guidelines §3(d), §4, §9).
+- The citation trail and the permission request live in `intent/2026-11-26-aws-activate-mention.md`. Land the AWS-supplied artwork in one change once that permission is on file.
+
 ## 0.3.2 — 2026-08-07
 
 Cumulative release since `v0.3.0`: official dark home, social preview, and Hermes/OpenClaw skills portfolio.
@@ -22,6 +86,13 @@ Cumulative release since `v0.3.0`: official dark home, social preview, and Herme
 - `site-manifest.json` records `skill_repos` and `official_home: dark`.
 
 ## Unreleased
+
+### Local intelligence two-minute tour (2026-11-23)
+
+- Add a "Take the two-minute tour" button to the homepage `#local` section. It opens a full-screen, 13-slide summary of the Zero State Private AI client deck: swipe, scroll, arrow keys or buttons, with a progress bar and counter.
+- `local-intelligence.html` links to it with `index.html#tour`, which opens the player on arrival.
+- The player is a native `<dialog>`; slide content stays visible without the script, and motion is skipped under reduced-motion settings.
+- The Evidence and Packages slides carry the owner-approved disclosures: a `$15,000` starting price, first-pass document-reader accuracy (99.3% of fields, 99.7% of amounts and dates, 187 unseen documents) with its caveat, and an unnamed mortgage-lender reference. A 2026-11-23 review pass removed these under the 2026-11-22 public-disclosure line; the owner restored them on 2026-11-26.
 
 ### AEO baseline fixes (2026-11-22)
 

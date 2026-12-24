@@ -101,7 +101,7 @@ The exercises demonstrate simplified versions of the concepts implemented in zer
 2. Examine the changes in:
    - `index.html`: Container name attributes on work-list elements
    - `styles.css`: Modern CSS features including cascade layers, subgrid, :has(), container queries, and view transitions
-   - `CUTTING_EDGE_2026_CSS_IMPLEMENTATION.md`: Detailed documentation
+   - `docs/archive/CUTTING_EDGE_2026_CSS_IMPLEMENTATION.md` (archived 2026-12-04): Detailed documentation
 
 ## Applying to Client Projects
 

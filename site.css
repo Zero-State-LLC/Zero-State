@@ -71,9 +71,11 @@ a { color: inherit; }
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-pill);
   color: var(--color-ink);
+  font: inherit;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 .button:active { transform: translateY(1px); }
@@ -98,12 +100,11 @@ a { color: inherit; }
   top: 0;
   z-index: var(--z-sticky);
   padding-block: 0;
-  background-color: var(--color-veil);
+  /* an opaque veil, not frosted glass: the field never shows through the chrome */
+  background-color: var(--color-paper);
   border-block-end: 1px solid var(--color-rule-2);
-  -webkit-backdrop-filter: saturate(1.3) blur(14px);
-  backdrop-filter: saturate(1.3) blur(14px);
   transition: padding-block var(--dur-morph) var(--ease-out), background-color var(--dur-morph) var(--ease-out),
-    border-color var(--dur-morph) var(--ease-out), backdrop-filter var(--dur-morph) var(--ease-out);
+    border-color var(--dur-morph) var(--ease-out);
 }
 .nav__inner {
   position: relative;
@@ -127,21 +128,22 @@ a { color: inherit; }
 }
 .nav.is-floating {
   padding-block: 4px;
+  /* a veil, not a hard bar: content fades out before it passes under the floating pill */
   background-color: transparent;
+  background-image: linear-gradient(to bottom, var(--color-paper) 0, var(--color-paper) 58%, transparent);
   border-color: transparent;
   -webkit-backdrop-filter: blur(0);
   backdrop-filter: blur(0);
 }
 .nav.is-floating .nav__inner {
-  max-width: 60rem;
+  /* never wider than the screen less a small margin, so the pill's border is whole on phones */
+  max-width: min(60rem, calc(100% - 1rem));
   min-height: 52px;
   padding-block: 4px;
   padding-inline: var(--space-xs);
   border-radius: var(--radius-pill);
-  background-color: var(--color-veil-2);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: inset 0 0 0 1px var(--color-rule), 0 18px 40px -18px var(--color-shadow);
+  background-color: var(--color-paper-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
   transform: translateY(10px);
 }
 .wordmark {
@@ -155,7 +157,7 @@ a { color: inherit; }
   letter-spacing: 0.32em;
   white-space: nowrap;
 }
-.wordmark img { width: 20px; height: auto; }
+.wordmark img { width: 24px; height: auto; }
 .nav__links {
   display: none;
   margin-inline-start: auto;
@@ -212,7 +214,6 @@ a { color: inherit; }
   background: var(--color-paper-2);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-card);
-  box-shadow: 0 24px 48px -24px var(--color-shadow);
   visibility: hidden;
   opacity: 0;
   transform: translateY(-6px);
@@ -247,16 +248,30 @@ a { color: inherit; }
 .foot__line { max-width: 22ch; font: 200 clamp(1.75rem, 3.6vw, 3rem)/1.05 var(--font-display); letter-spacing: -0.03em; }
 .foot__meta { display: grid; gap: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); }
 .foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
-.foot__links a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+/* every footer link is at least a 24 px target (WCAG 2.5.8), "X" included */
+.foot__links a { min-width: 24px; padding-block: 1px; text-align: center; color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .foot__links a:hover { color: var(--color-accent); }
+/* grouped by kind without new markup: the site's pages, then elsewhere (external), then legal */
+.foot__links a[href^="http"] { order: 2; color: var(--color-muted); }
+.foot__links a[href*="privacy"], .foot__links a[href*="terms"] { order: 3; color: var(--color-muted); }
+/* line breaks between the kinds (pages · elsewhere · legal), so narrow screens keep the rows wide ones have */
+.foot__links::before, .foot__links::after { content: ""; flex-basis: 100%; height: 0; }
+.foot__links::before { order: 1; }
+.foot__links::after { order: 2; }
 .foot__legal { color: var(--color-muted); font: 400 var(--text-xs)/1.4 var(--font-mono); }
 /* Trademark notices sit on their own full-width row under the meta line. */
-.foot__legal + .foot__legal { grid-column: 1 / -1; max-width: 72ch; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); font-size: 0.6875rem; opacity: 0.8; }
+.foot__legal + .foot__legal { grid-column: 1 / -1; max-width: 72ch; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2); font-size: var(--text-2xs); }
 @media (min-width: 62rem) {
   .foot__meta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-xl); }
-  .foot__links { justify-content: center; }
+  /* an even table, not a ragged cloud: one row per kind (pages, elsewhere, legal), columns shared */
+  .foot__links { display: grid; grid-template-columns: repeat(7, max-content); justify-content: start; gap: var(--space-xs) var(--space-lg); }
+  .foot__links a { grid-row: 1; justify-self: start; }
+  .foot__links::before, .foot__links::after { display: none; }
+  .foot__links a[href^="http"] { grid-row: 2; }
+  .foot__links a[href*="privacy"], .foot__links a[href*="terms"] { grid-row: 3; }
   .foot__legal { white-space: nowrap; }
-  .foot__legal + .foot__legal { white-space: normal; }
+  /* the trademark notice reads under the links it belongs with, not as a stray line */
+  .foot__legal + .foot__legal { grid-column: 2; white-space: normal; padding-top: 0; border-top: 0; }
 }
 
 /* ---------- motion: one orchestrated load ---------- */
@@ -281,5 +296,95 @@ a { color: inherit; }
 }
 
 /* LIVE tag: one component for every project with a public URL that answered 200 (see site-manifest.json "live") */
-.live-tag { display: inline-block; margin-right: 0.45em; padding: 0.05em 0.5em; border: 1px solid var(--color-live); border-radius: 999px; color: var(--color-live); font: 700 var(--text-2xs)/1.5 var(--font-mono); letter-spacing: 0.1em; vertical-align: baseline; white-space: nowrap; }
+.live-tag { display: inline-block; margin-right: 0.45em; padding: 0.05em 0.5em; border: 1px solid var(--color-live); border-radius: var(--radius-tag); color: var(--color-live); font: 700 var(--text-2xs)/1.5 var(--font-mono); letter-spacing: 0.1em; vertical-align: baseline; white-space: nowrap; }
 .live-tag::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; border-radius: 50%; background: var(--color-live); }
+
+/* Text for assistive technology only. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* The hidden attribute always wins over a component's display. */
+[hidden] { display: none !important; }
+
+/* ---------- the reference field (design.md § The reference field) ----------
+   A [data-field] host holds the static frame (an SVG generated from field-core.js, origin at its centre)
+   and, when motion and the device allow, a live canvas that cross-fades in over it. --fx/--fy place the
+   origin and --fu is one field unit, in px; site.js measures them, the defaults here hold without JS. */
+/* a size container, so the no-JS defaults below can use cqw/cqh (percentages inside translate would resolve against the image) */
+.field { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; container-type: size; --fx: 50cqw; --fy: 50cqh; --fu: 12rem; }
+/* positioned by transform only, so measuring the origin late can never register as a layout shift */
+.field__static { position: absolute; left: 0; top: 0; width: calc(var(--fu) * 16); max-width: none; height: auto; translate: calc(var(--fx) - 50%) calc(var(--fy) - 50%); transition: opacity var(--dur-reveal) var(--ease-out); }
+.field__live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out); }
+.field--live .field__live { opacity: 1; }
+.field--live .field__static { opacity: 0; }
+
+/* ---------- motion preference: one control on every page ---------- */
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  justify-self: start; min-height: 44px; padding: 0 var(--space-2xs);
+  border: 0; background: none; color: var(--color-muted);
+  font: 500 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.motion-toggle:hover { color: var(--color-ink); }
+.motion-toggle__icon { position: relative; width: 10px; height: 10px; }
+.motion-toggle__icon::before, .motion-toggle__icon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: currentColor; }
+.motion-toggle__icon::before { left: 1px; }
+.motion-toggle__icon::after { right: 1px; }
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::before { left: 1px; width: 0; height: 0; background: none; border-style: solid; border-width: 5px 0 5px 9px; border-color: transparent transparent transparent currentColor; }
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::after { display: none; }
+html:not(.js) .motion-toggle { display: none; }
+/* Paused: ambient loops stop where they are; load reveals, state changes and focus are untouched. */
+html[data-motion="still"] [data-ambient], html[data-motion="still"] [data-ambient] * { animation-play-state: paused !important; }
+
+/* ---------- Contact modal & contact.html hub ---------- */
+.zsc-dialog {
+  width: min(36rem, calc(100vw - 2 * var(--gutter)));
+  max-height: min(88dvh, 42rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(32rem 20rem at 95% -15%, var(--color-glow), transparent 65%),
+    var(--color-paper-2);
+  color: var(--color-ink);
+  box-shadow: 0 24px 64px var(--color-shadow);
+  overflow: auto;
+}
+.zsc-dialog::backdrop { background: oklch(5% 0.008 65 / 0.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.zsc-shell { display: grid; gap: var(--space-lg); padding: var(--space-xl); }
+.zsc-head { display: flex; align-items: start; justify-content: space-between; gap: var(--space-md); }
+.zsc-titles { display: grid; gap: var(--space-3xs); }
+.zsc-eyebrow { color: var(--color-accent); font: 500 var(--text-2xs)/1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.zsc-title { font: 200 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.03em; }
+.zsc-close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--color-rule); border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-ink); font: 400 var(--text-md)/1 var(--font-body); cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.zsc-close:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.zsc-composer { display: grid; gap: var(--space-md); }
+.zsc-topics { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.zsc-topic {
+  min-height: 44px; padding: 0 1rem;
+  border: 1px solid var(--color-rule); border-radius: var(--radius-pill);
+  background: var(--color-paper); color: var(--color-ink-2);
+  font: 500 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.04em; cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.zsc-topic:hover { border-color: var(--color-accent); color: var(--color-ink); }
+.zsc-topic.is-active { border-color: var(--color-accent); background: linear-gradient(var(--color-glow), var(--color-glow)), var(--color-paper-3); color: var(--color-ink); }
+.zsc-hint { color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.55; max-width: 52ch; }
+.zsc-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.zsc-bridge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);
+  padding-top: var(--space-md); border-top: 1px solid var(--color-rule-2);
+}
+.zsc-ask {
+  min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-muted);
+  font: 400 var(--text-sm)/1.4 var(--font-body); cursor: pointer; text-align: left;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.zsc-ask span { color: var(--color-accent); font-weight: 500; }
+.zsc-ask:hover { color: var(--color-ink); }
+[data-contact-hub].zsc-composer { margin-top: var(--space-sm); max-width: 40rem; }

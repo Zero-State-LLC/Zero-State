@@ -48,8 +48,8 @@ links, product posture, identity-motion constraints). Dev server:
   / `NOT_COMPUTABLE`. App Store and production product URLs stay
   `NOT_READY` until a release is ready.
 - Do not put secrets, tokens, or live credentials in the tree.
-- Human yes on deploy, spend, and legal. Agents do not dispatch
-  production deploys.
+- Human yes on deploy, spend, and legal (the Pages deploy of a merge the standing
+  grant pre-authorizes is covered by it). Agents do not dispatch production deploys.
 
 ## Docs
 
@@ -93,13 +93,13 @@ This section is my standing authorization. Do not ask me to approve anything lis
 - Read anything in this repo; run tests, linters, builds and type checks.
 - Create branches and worktrees, commit, and push branches (never force-push `main`).
 - Open, update and close your own pull requests; fix CI on them.
-- Merge your own PR by squash once every required check is green, using GitHub auto-merge.
+- Merge your own PR by squash once every required check is green: with GitHub auto-merge, or, while auto-merge is unavailable, with my branch-protection bypass. The GitHub Pages deploy that the merge triggers is covered by this line. Not covered, so they still need my yes per PR: changes to the static mark or identity motion, legal or licensing copy (`privacy.html`, `terms.html`), deploy and infrastructure files (`.github/workflows/`, `workers/`), and this file.
 - Update docs, the board and `docs/handoff/NEXT.md`.
 - Production dry-runs that change nothing.
 
 ### Needs me, once per occurrence
-- Any production deploy, migration or data load. Give me one summary (what changes, staging result, rollback) and ask once; after my yes, apply and record without further questions.
-- Admin bypass or merging with a failing or skipped required check.
+- Any production deploy, migration or data load, other than the Pages deploy a pre-authorized merge triggers. Give me one summary (what changes, staging result, rollback) and ask once; after my yes, apply and record without further questions.
+- Admin bypass outside the pre-authorized merge above, or merging with a failing or skipped required check.
 - Changing branch protection, rulesets, CI secrets or repository settings.
 - Adding, rotating or deleting secrets; changing DNS, billing or access.
 - Deleting data, history, branches that are not yours, or anything not recoverable from git.

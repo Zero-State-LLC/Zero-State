@@ -1,62 +1,155 @@
 // Zero State · shared chrome — nav morph, menu sheet, reveal-once, symbol hand-off between pages.
 (() => {
-  // Ask Zero State: the chat widget lives in its own file and shows itself only when its Worker answers.
+  document.documentElement.classList.add('js');
   const self = document.currentScript;
-  if (self) {
-    const ask = document.createElement('script');
-    ask.src = new URL('assets/ask/ask.js', self.src).href;
-    ask.defer = true;
-    document.body.appendChild(ask);
-  }
+  const askSrc = self ? new URL('assets/ask/ask.js', self.src).href : '';
+  const cMod = self ? new URL('contact-modal.js', self.src).href : '';
 
-  // Cloudflare Web Analytics: cookieless, aggregate visits only (privacy.html §2.3). Paste the site token from
-  // the Cloudflare dashboard (Web Analytics → zer0state.com). While it is empty, nothing loads. Counts the
-  // production host only, never a local preview.
+  // Cloudflare Web Analytics (privacy.html §2.3), production host only.
   const CF_WEB_ANALYTICS_TOKEN = '';
   if (CF_WEB_ANALYTICS_TOKEN && location.hostname === 'zer0state.com') {
-    const beacon = document.createElement('script');
-    beacon.defer = true;
-    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
-    document.body.appendChild(beacon);
+    const b = document.createElement('script');
+    b.defer = true;
+    b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN }));
+    document.body.appendChild(b);
   }
 
-  // Google Analytics 4 (privacy.html §2.3): first-party loader, production host only.
-  // Not loaded on localhost or github.io. The gtag URL stays out of HTML.
-  const GA_MEASUREMENT_ID = 'G-VLZZK7RHW2';
-  if (location.hostname === 'zer0state.com') {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-    document.head.appendChild(loader);
-    window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID);
+  // Motion preference (design.md § Motion system): follows OS unless visitor overrides.
+  const html = document.documentElement;
+  const osStill = matchMedia('(prefers-reduced-motion: reduce)');
+  const readPref = () => { try { return localStorage.getItem('zs-motion'); } catch { return null; } };
+  const motion = {
+    still: readPref() ? readPref() === 'still' : osStill.matches,
+    // Quality tier: 0 static only · 1 light · 2 standard · 3 full. Save-Data and weak devices step down.
+    tier: (() => {
+      const c = navigator.connection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return 0;
+      const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (cores >= 8 && mem >= 8 && fine) return 3;
+      if (cores >= 4 && mem >= 4) return 2;
+      return 1;
+    })(),
+    listeners: new Set(),
+    set(still, remember) {
+      motion.still = still;
+      html.dataset.motion = still ? 'still' : 'on';
+      if (remember) { try { localStorage.setItem('zs-motion', still ? 'still' : 'on'); } catch { /* private mode: session only */ } }
+      document.querySelectorAll('[data-motion-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(still)));
+      motion.listeners.forEach((fn) => fn(still));
+      document.dispatchEvent(new CustomEvent('zs:motion', { detail: { still } }));
+    }
+  };
+  window.zsMotion = motion;
+  html.dataset.motion = motion.still ? 'still' : 'on';
+  html.dataset.tier = String(motion.tier);
+  osStill.addEventListener('change', (e) => { if (!readPref()) motion.set(e.matches, false); });
+
+  // Every page gets a pause control in the footer; pages with a field also carry one beside it.
+  const footMeta = document.querySelector('.foot__meta');
+  if (footMeta && !footMeta.querySelector('[data-motion-toggle]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'motion-toggle';
+    b.dataset.motionToggle = '';
+    b.innerHTML = '<span class="motion-toggle__icon" aria-hidden="true"></span><span>Pause motion</span>';
+    footMeta.append(b);
   }
+  document.querySelectorAll('[data-motion-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(motion.still));
+    b.addEventListener('click', () => motion.set(!motion.still, true));
+  });
+
+  // The reference field: place the static frame on its origin now; draw it live later, if allowed.
+  const fields = [...document.querySelectorAll('[data-field]')];
+  const originOf = (host) => (host.dataset.fieldOrigin && document.querySelector(host.dataset.fieldOrigin)) || host;
+  const atOf = (host) => (host.dataset.fieldAt || '0.5 0.5').split(/\s+/).map(Number);
+  const unitOf = (host) => {
+    const k = parseFloat(host.dataset.fieldUnit || '0.5');
+    const min = parseFloat(host.dataset.fieldUnitMin || '40');
+    return (or) => Math.max(min, or.width * k);
+  };
+  const place = (host) => {
+    const hr = host.getBoundingClientRect(), or = originOf(host).getBoundingClientRect();
+    if (!hr.width || !or.width) return;
+    const [ax, ay] = atOf(host);
+    host.style.setProperty('--fx', `${or.left + or.width * ax - hr.left}px`);
+    host.style.setProperty('--fy', `${or.top + or.height * ay - hr.top}px`);
+    host.style.setProperty('--fu', `${unitOf(host)(or)}px`);
+  };
+  if (fields.length && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
+    // measure a field only once it nears the viewport (below-the-fold sections skip layout until then)
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => { const h = e.target.closest('[data-field]') || fields.find((f) => originOf(f) === e.target); if (h) place(h); }));
+    const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      place(e.target); ro.observe(e.target); ro.observe(originOf(e.target));
+    }), { rootMargin: '400px' });
+    fields.forEach((host) => near.observe(host));
+  }
+  const live = [];
+  const idle = (fn) => {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  };
+  let askLoaded = false;
+  const loadAsk = () => {
+    if (!askSrc || askLoaded) return;
+    askLoaded = true;
+    const ask = document.createElement('script');
+    ask.src = askSrc;
+    ask.defer = true;
+    document.body.appendChild(ask);
+  };
+  if (askSrc) {
+    idle(loadAsk);
+    document.addEventListener('zs:load-ask', loadAsk, { once: true });
+  }
+  const hub = document.querySelector('[data-contact-hub]');
+  if (cMod) {
+    if (hub) import(cMod).then((m) => m.mountContactHub(hub)).catch(() => {});
+    document.querySelectorAll('.nav__cta,.nav__sheet-cta').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      if (hub) { hub.scrollIntoView({ behavior: 'smooth' }); return; }
+      import(cMod).then((m) => m.openContact(a)).catch(() => { location.href = a.href; });
+    }));
+  }
+  let fieldModule = null;
+  const startFields = () => {
+    if (!fields.length || motion.tier === 0 || !('WebGL2RenderingContext' in window) || !self) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        // pages with a per-entry field (dossiers, the field index) also load the signatures; the home never does
+        fieldModule = fieldModule || Promise.all([import(new URL('assets/field/field-gl.js', self.src).href),
+          fields.some((f) => !/^(studio|reference)$/.test(f.dataset.field)) && import(new URL('assets/field/field-signatures.js', self.src).href)]).then(([m]) => m);
+        fieldModule.then((m) => {
+          const c = m.mountField(entry.target, { tier: motion.tier, still: motion.still, origin: originOf(entry.target), at: atOf(entry.target), unit: unitOf(entry.target) });
+          if (c) { live.push(c); (window.zsFields = window.zsFields || new Map()).set(entry.target, c); entry.target.dispatchEvent(new CustomEvent('zs:field-ready')); }
+        }).catch(() => { /* static frame stays */ });
+      });
+    }, { rootMargin: '200px' });
+    fields.filter((f) => f.dataset.fieldLive !== 'off').forEach((f) => io.observe(f));
+  };
+  let fieldsStarted = false;
+  const maybeStart = () => { if (!fieldsStarted && !motion.still) { fieldsStarted = true; idle(startFields); } };
+  maybeStart();
+  motion.listeners.add((still) => { live.forEach((c) => c.setStill(still)); if (!still) maybeStart(); });
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // N10 floating-on-scroll morph: one DOM, one class, boolean-flip guard.
+  // N10 nav morph past 80 px without layout reads at load.
   const nav = document.querySelector('[data-nav]');
   if (nav) {
-    const THRESHOLD = 80;
-    let floating = false;
-    let ticking = false;
-    const update = () => {
-      const next = window.scrollY > THRESHOLD;
-      if (next !== floating) {
-        floating = next;
-        nav.classList.toggle('is-floating', floating);
-      }
-    };
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => { update(); ticking = false; });
-    }, { passive: true });
-    update();
+    const mark = document.createElement('div');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:80px;visibility:hidden;pointer-events:none';
+    document.body.prepend(mark);
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-floating', !e.isIntersecting)).observe(mark);
 
     const menu = nav.querySelector('[data-menu]');
     const close = () => { nav.classList.remove('is-open'); menu?.setAttribute('aria-expanded', 'false'); };

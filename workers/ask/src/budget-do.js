@@ -6,6 +6,7 @@
 // changes. Site-wide counts use the same tables under the key '*site*' (see budget.mjs).
 import { DurableObject } from 'cloudflare:workers';
 import { admit, dayKey, monthKey, reserve, settle } from './budget.mjs';
+import { claimPayment, finishPayment } from './x402.mjs';   // the donate replay gate's pure logic
 
 export class AskBudget extends DurableObject {
 	constructor(ctx, env) {
@@ -29,6 +30,33 @@ export class AskBudget extends DurableObject {
 				sql.exec('DELETE FROM ipday WHERE day < ?', day);   // ISO dates sort as strings; never drops today
 			},
 		};
+		// Settled x402 donations (src/x402.mjs). Keyed by the signed transfer, so a replayed payment
+		// replays the stored answer instead of crediting twice. Kept in this same object for the same
+		// reason the limits are: one DO, one SQL statement per decision, so the check and the insert
+		// cannot interleave with each other.
+		sql.exec('CREATE TABLE IF NOT EXISTS payment (key TEXT PRIMARY KEY, status TEXT NOT NULL, status_code INTEGER, body TEXT, expires INTEGER NOT NULL)');
+		this.payments = {
+			payment: (key) => {
+				const row = sql.exec('SELECT status, status_code, body FROM payment WHERE key = ?', key).toArray()[0];
+				if (!row) return null;
+				return { status: row.status, status_code: row.status_code, body: row.body === null ? null : JSON.parse(row.body) };
+			},
+			insertPayment: (key, status, body, expires) => sql.exec('INSERT INTO payment (key, status, status_code, body, expires) VALUES (?, ?, ?, ?, ?)', key, status, null, body === null ? null : JSON.stringify(body), expires),
+			finishPayment: (key, status, body) => sql.exec('INSERT INTO payment (key, status, status_code, body, expires) VALUES (?, ?, ?, ?, 0) ON CONFLICT(key) DO UPDATE SET status = excluded.status, status_code = excluded.status_code, body = excluded.body', key, status, body?.status ?? 200, body === null ? null : JSON.stringify(body)),
+			deletePayment: (key) => sql.exec('DELETE FROM payment WHERE key = ?', key),
+			prunePayments: (now) => sql.exec('DELETE FROM payment WHERE expires > 0 AND expires <= ?', now),
+		};
+	}
+
+	// The donate route's replay gate (see src/x402.mjs claimPayment). Runs on the Durable Object's
+	// clock so a delayed retry cannot slip past a window another instance computed.
+	claimPayment({ key, windowMs }) {
+		const now = Date.now();
+		return claimPayment(this.payments, { key, now, windowMs });
+	}
+
+	finishPayment({ key, status, body }) {
+		finishPayment(this.payments, { key, status, body });
 	}
 
 	// Time, month and day come from the Durable Object's own clock at admission, never from the caller,

@@ -4,7 +4,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Motion: the OS setting or the site's pause control (site.js, design.md § Motion system) stops ambient motion.
+let reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'still';
+document.addEventListener('zs:motion', (e) => { reduceMotion = e.detail.still; });
 const deg = THREE.MathUtils.degToRad;
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -345,12 +347,14 @@ function buildEnclosure(root, mat, figure) {
   dot.position.set(M.x, M.y, 2.5);
   root.add(dot);
 
-  // Labels, at the SVG's text positions (already in centred units).
+  // Labels, at the SVG's text positions (already in centred units), at the SVG's own label size
+  // (larger on phones, home.css), so they read the same in 3D as flat.
   const col = '#9a938a';
-  root.add(label('MODELS', 0, 80, 'middle', 11, col));
-  root.add(label('AGENTS', -72, -76, 'middle', 11, col));
-  root.add(label('YOUR DATA', 72, -76, 'middle', 11, col));
-  root.add(label('CLOUD', 265, 82, 'end', 11, col));
+  const fs = parseFloat(getComputedStyle(figure.querySelector('.enclosure__art text')).fontSize) || 11;
+  root.add(label('MODELS', 0, 80, 'middle', fs, col));
+  root.add(label('AGENTS', -72, -76, 'middle', fs, col));
+  root.add(label('YOUR DATA', 72, -76, 'middle', fs, col));
+  root.add(label('CLOUD', 265, 82, 'end', fs, col));
 
   const stops = [M, A, D];
   const TRAVEL = 2.8, HOLD = 1.6, LEG = TRAVEL + HOLD;

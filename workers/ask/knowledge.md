@@ -13,7 +13,15 @@ We build thoughtful, adaptable software by returning to first principles—then 
 - For business Local intelligence, deployed on your hardware. → (https://zer0state.com/local-intelligence.html)
 - For players and partners Products, games, and agent skills in motion. →
 zer0state@zer0state.com (mailto:zer0state@zer0state.com)
-Software for a world that keeps changing
+Products
+12
+Live now
+5
+Agent skills
+5
+Client builds
+2
+Pause motion
 
 ### Zero is not emptiness. It is clarity before commitment.
 - Not another layer of noise.
@@ -62,6 +70,7 @@ Point at a symbol to read it. Every symbol opens its page.
 ### Local intelligence.
 Local intelligence on your own hardware.
 Private AI that runs on hardware you control, such as NVIDIA GPUs. We set up models, agents, and retrieval inside your walls, designed so the work gets sharper and the data stays home.
+Take the two-minute tour
 Talk about a deployment → (mailto:zer0state@zer0state.com?subject=Local%20intelligence%20deployment)
 How a deployment works → (https://zer0state.com/local-intelligence.html)
 -
@@ -96,6 +105,126 @@ Installed on your machines, on your network, under your access rules.
 
 #### Hand over
 Documented, observable, and yours to run.
+Private AI, in two minutes Zero State Private AI
+✕
+-
+Zero State · On-premise private AI
+
+#### Big-company AI that keeps your files in your building.
+A private AI system installed on hardware you own. It reads, checks and drafts. Your clients’ files never leave the office.
+Swipe, scroll or use the arrow keys →
+-
+01 · The problem
+
+#### Every firm wants AI. Few can send it their files.
+- It’s already happening Staff paste client documents into personal AI accounts nobody controls or logs.
+- The files can’t leave Privacy rules, client contracts and plain trust say sensitive files stay with you.
+- The hours keep leaking Reading, re-typing, checking and chasing the same paperwork, every day.
+-
+02 · Keep what works
+
+#### Keep your AI tools. Keep your files private.
+- Keep using ChatGPT, Claude, Copilot and Gemini stay on for general work. The system plans and writes with the frontier model you choose, on your own account.
+- Kept private Client documents, names and account numbers are read only by the private model in your office.
+-
+03 · How it works
+
+#### Frontier brain, local hands.
+- Your records email, files, books
+- Private reader reads in your office
+- Leak guard checks every cloud call
+- Frontier AI sees summaries only
+The frontier model never receives a document, a client name or an account number. Fully local, with no cloud at all, is an option.
+-
+04 · What it does
+
+#### The work it takes off your desk.
+- Document intake
+- Cross-checks
+- Follow-up chasers
+- Ask your files, with sources
+- Daily briefs
+- Drafts to approve
+Every draft waits for a person. The system reads, sorts, checks and drafts; your people make every decision on credit, care, legal advice and money.
+-
+05 · Who it is for
+
+#### Firms with files that can’t leave.
+- Mortgage and lending
+- Accounting and tax
+- Law firms
+- Medical and dental
+- Insurance agencies
+- Real estate
+- Financial advisors
+- Appraisal
+Not on the list? If it involves information you wouldn’t paste into ChatGPT, it fits.
+-
+06 · When something breaks
+
+#### It fails safe. Nothing leaks.
+The AI machine goes down
+A standby model takes over, and work queues instead of failing.
+The internet drops
+Work queues and resumes. Nothing falls back to another cloud service.
+A safety check fails
+The system stops rather than send anything out.
+-
+07 · Included in every install
+
+#### Two things most firms have never had done.
+- A security audit Where your data goes today, who can see what, and the leaks closed first, with a one-page summary for your auditor or insurer.
+- A business analysis Drawing on 30 years of running small-business operations, so the first assistants go where your hours go.
+-
+08 · Ground rules
+
+#### Four rules every build keeps.
+You own it
+The hardware, the code and your data.
+People approve
+Nothing leaves without a person signing off.
+Every answer is checkable
+Each figure cites its document and page.
+Everything is logged
+Every question, draft and approval.
+-
+09 · Evidence
+
+#### Already being built for a mortgage lender.
+99.3%
+of fields read correctly
+99.7%
+of amounts and dates
+187
+test documents it had never seen
+First-pass results from our local document reader on a mixed test set, not your files. The audit measures it on your own documents.
+-
+10 · How a build runs
+
+#### Three stages, each delivered on its own.
+- 1 Document audit Two weeks, ending in a fixed-price plan.
+- 2 Install and build First assistants live in about six weeks.
+- 3 Handoff You own it. Support by the hour, or an optional care plan.
+-
+11 · Packages
+
+#### Start small. Grow to the whole firm.
+$15,000
+installs start here
+Fixed
+price per stage, half to start
+At cost
+hardware, sized to the work
+Firm-wide programs for larger teams and several offices are quoted after the audit.
+-
+Next step
+
+#### Start with a document audit.
+Two weeks with your team. You get a map of where your hours go, any data leaks closed, and a fixed-price plan you can take or leave.
+Book a walkthrough → (mailto:zer0state@zer0state.com?subject=Zero%20State%20Private%20AI%20walkthrough)How a deployment works → (https://zer0state.com/local-intelligence.html)
+←
+01 / 13
+→
 
 ### Supported by
 - Startup Grants
@@ -121,6 +250,11 @@ Zero State LLC · Portfolio
 ## Products and skills are the evidence.
 The public surface of the method: software systems, client work, community entries, and installable agent skills. Each product entry opens a parent-brand page with the current product posture. Client entries are not Zero State products. Community entries are civic and hackathon work, not products for sale. Heroes come from each project’s own source of truth.
 ProductsClientsCommunitySkills
+
+### Field index
+Every entry has its own field: the same reference at the centre, a different world around it. Groups stay apart; within a group, every entry gets the same size.
+Field index
+Plain catalogue
 
 ### Software systems
 Products · Apps, games, and platforms we are building. Equal footing — no featured claim.
@@ -219,8 +353,55 @@ For business
 ## Local intelligence on your own hardware.
 Private AI that runs on hardware you control, such as NVIDIA GPUs. We set up models, agents, and retrieval inside your walls, designed so the work gets sharper and the data stays home.
 Talk about a deployment → (mailto:zer0state@zer0state.com?subject=Local%20intelligence%20deployment)
+Take the two-minute tour → (https://zer0state.com/index.html#tour)
+Illustrative walkthrough
+
+### Follow one request through a deployment.
+One question, from the person who asks it to the log that records it. The data is made up, the walkthrough runs only in your browser, and it connects to nothing.
+Frontier model
+Fully local
+Plan with a frontier model
+Something breaks
+Nothing
+The AI machine goes down
+The internet drops
+A safety check fails
+-
+
+#### Ask
+Someone in your office asks a question in plain words: Which loan files this week are missing a signed income form? It arrives on your network, not in a personal cloud account.
+-
+
+#### Find
+The private reader searches your own records (email, files, books) on your machines and pulls the passages that answer it.
+-
+
+#### Read
+A private model on hardware you own reads those passages. No document leaves the building.
+-
+
+#### Plan
+Fully local is an option, with no cloud at all. If you choose a frontier model to plan the reply, the leak guard checks every call first: it never receives a document, a client name or an account number, only a summary.
+-
+
+#### Draft
+A draft answer comes back to the person who asked. Every figure cites its document and page, so it can be checked.
+-
+
+#### Approve
+Every draft waits for a person. Nothing leaves without someone signing off.
+-
+
+#### Log
+Every question, draft and approval is logged on your machines, for review.
+1 / 7
+← Back
+Next step →
+
+#### Audit log (sample)
+When something breaks, a deployment is designed to fail safe: a standby model takes over and work queues; when the internet drops, work queues and resumes with no fallback to another cloud service; when a safety check fails, the system stops rather than send anything out.
 On this page
-What it isHow a deployment is builtCost against cloud APIsQuestionsStart a conversation
+Follow one requestWhat it isHow a deployment is builtCost against cloud APIsQuestionsStart a conversation
 
 ### What it is
 Local intelligence is Zero State's private AI service. It is installed on machines you own or lease, on your network, under your access rules.
@@ -263,14 +444,18 @@ Email zer0state@zer0state.com (mailto:zer0state@zer0state.com?subject=Local%20in
 ## Contact & Support — Zero State
 URL: https://zer0state.com/contact.html
 
-Contact & support
+Contact · Zero State
 
-## We’re here to help.
-App support, product questions, partnerships, and press for Zero State LLC — one clear email.
+## Start a conversation.
+Local AI deployments, studio partnerships, press, and app support for Zero State LLC — one direct address, read by the team.
 zer0state@zer0state.com (mailto:zer0state@zer0state.com)
-Primary support and contact address. We read every message.
+Primary contact and support address. We read every message.
 On this page
-How to get a fast replyWhat we can help withRelated linksCompany
+Work with usHow to get a fast replyWhat we can help withRelated linksCompany
+
+### Work with us
+- Local intelligence deployments: private AI installed on hardware you own. Start with a two-week document audit or read how a deployment works (https://zer0state.com/local-intelligence.html).
+- Partnerships & studio builds: share the problem, constraints, and any target timeline.
 
 ### How to get a fast reply
 - App support: include the app name (for example Marigold Market), device model, iOS version, and a short description of what happened.
@@ -304,7 +489,7 @@ How Zero State LLC handles personal information across our website, apps, and re
 On this page
 1. Scope2. Information we collect3. How we use information4. Legal bases (where applicable)5. How we share information6. Retention7. Security8. Children9. International transfers10. Your privacy rights11. Push notifications, tracking, and platform settings12. Do Not Track13. Third-party links and SDKs14. Changes to this policy15. ContactAppendix A — App-specific disclosures
 Effective date: November 19, 2026
-Last updated: November 21, 2026
+Last updated: December 5, 2026
 This Privacy Policy describes how Zero State LLC (“Zero State,” “we,” “us,” or “our”), a company organized in the United States, collects, uses, shares, and protects information when you use our websites, mobile applications, and related services (collectively, the “Services”).
 If you have questions or want to exercise privacy rights, contact us at zer0state@zer0state.com (mailto:zer0state@zer0state.com).
 
@@ -335,7 +520,6 @@ Where an app stores progress primarily on device, that data may remain local unl
 #### 2.3 Website visitors
 This marketing website does not currently provide account registration forms or advertising trackers that we control. The site is hosted on GitHub Pages. GitHub may process standard server and request logs (such as IP address, user agent, and timestamps) as part of delivering the site. See GitHub’s Privacy Statement (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 The site uses Cloudflare Web Analytics, a privacy-focused, cookieless analytics service from Cloudflare, Inc. For each page view, its script sends Cloudflare the page address, the referring page, and performance measurements. Cloudflare works out the browser, operating system, device type, and country from that request, then discards the IP address, and shows us only aggregate reports. Cloudflare states that the script stores nothing in your browser (no cookies or local storage) and that it does not track visitors across sites. This data is processed by Cloudflare. See Cloudflare’s Privacy Policy (https://www.cloudflare.com/privacypolicy/).
-On the production host zer0state.com only (not on localhost, and not on github.io), the site also loads Google Analytics 4. A script on this site injects Google’s gtag.js from googletagmanager.com with measurement ID G-VLZZK7RHW2, then sends a page view to Google. Google may set a first-party analytics cookie and process the page address, the referring page, and technical details of the visit. This data is processed by Google. See Google’s Privacy Policy (https://policies.google.com/privacy).
 Ask Zero State. If you type a question into the Ask box, your question and the earlier messages of that conversation (at most eight) are sent to a Zero State Cloudflare Worker and answered by an AI model on Cloudflare Workers AI, using only information published on this site. Our code does not store the conversation; Cloudflare processes it to run the model and may keep standard request logs. To enforce usage limits, the Worker keeps a one-way hash of your IP address (or of its IPv6 /64 network) with a count of recent questions, never the address itself. Per-minute entries are deleted after 60 seconds and daily counts when the UTC day ends. Please do not include personal information in questions.
 If we add forms or further analytics later, we will update this policy before those features go live.
 
@@ -404,7 +588,7 @@ EEA/UK residents: You may lodge a complaint with your local supervisory authorit
 Where an app uses push notifications, you can disable them in system settings. On Apple platforms, App Tracking Transparency and system privacy settings control certain advertising and tracking identifiers. Use your device’s Settings app to review permissions for each Zero State app.
 
 ### 12. Do Not Track
-There is no consistent industry standard for browser Do Not Track signals. Our marketing website does not respond to DNT signals in a special way. The Cloudflare Web Analytics described in section 2.3 is cookieless, gives us aggregate reports only, and does not track visitors across sites. Google Analytics 4, also described in section 2.3, loads only on zer0state.com and does not treat Do Not Track as an opt-out. App-level tracking follows platform rules and any in-app disclosures.
+There is no consistent industry standard for browser Do Not Track signals. Our marketing website does not respond to DNT signals in a special way. The Cloudflare Web Analytics described in section 2.3 is cookieless, gives us aggregate reports only, and does not track visitors across sites. App-level tracking follows platform rules and any in-app disclosures.
 
 ### 13. Third-party links and SDKs
 Apps or pages may link to third-party content (documentation, stores, social profiles). We are not responsible for third-party privacy practices. If an app embeds third-party SDKs, those providers may process data under their policies; we will identify material SDKs in app disclosures or updates to this policy when they are introduced.
@@ -593,7 +777,7 @@ Works on
 - LinkedIn (https://www.linkedin.com/in/badri-rajendran)
 - GitHub (https://github.com/Badri-Rajendran)
 The work itself · Portfolio (https://zer0state.com/work.html)
-Begin here (https://zer0state.com/index.html#contact)
+Contact (https://zer0state.com/contact.html)
 
 ## Waykin — Zero State
 URL: https://zer0state.com/products/waykin.html
@@ -951,7 +1135,7 @@ Haptics and sound are part of the game, not polish bolted on later.
 
 ### In short
 Cozy shelf-sorting on iPhone: match triples, restock rooms, clear levels without timers or lives. Feel-good juice is the product, not an afterthought.
-Item sets in flight include Pantry, Café, Craft room, and Vanity. Stack is SwiftUI, SpriteKit, pure-Swift GameCore, and XcodeGen. Home-screen label: Marigold.
+Item sets in flight include Pantry, Café, Craft room, and Vanity. Stack is SwiftUI, SpriteKit, pure-Swift GameCore, and XcodeGen. Public beta is open on TestFlight (https://testflight.apple.com/join/dWUvXb6W); App Store listing pending. Home-screen label: Marigold.
 
 ### Built with
 - Swift language for the puzzle rules and app
@@ -974,8 +1158,7 @@ Milestones in plain English, newest first, to Nov 7, 2026
 
 ### Roadmap
 No public roadmap yet.
-Return to the evidence
-All projects ↖ (https://zer0state.com/index.html#evidence)
+Media kit ↗ (https://zer0state.com/media/marigold.html) · All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## Slosh — Zero State
 URL: https://zer0state.com/products/slosh.html
