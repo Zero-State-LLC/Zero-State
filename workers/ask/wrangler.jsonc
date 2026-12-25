@@ -28,10 +28,10 @@
 		"PRICE_INPUT_PER_M": "0.30",
 		"PRICE_CACHED_INPUT_PER_M": "0.006",
 		"PRICE_OUTPUT_PER_M": "1.20",
-		// x402 donate route (src/x402.mjs). OFF by default: with X402_ENABLED not "true", POST /donate
-		// is not a route and the Worker behaves exactly as it did before it existed. A human flips this
-		// to "true" and redeploys to turn agent payments on.
-		"X402_ENABLED": "false",
+		// x402 donate route (src/x402.mjs). With X402_ENABLED not "true", POST /donate is not a route
+		// and the Worker behaves exactly as it did before the route existed. Turned on 2026-12-25:
+		// agent payments are live. Set back to "false" and redeploy to stop taking payments.
+		"X402_ENABLED": "true",
 		// "base" is mainnet (chain ID 8453, USDC 0x8335...2913); "base-sepolia" is the testnet.
 		"X402_NETWORK": "base",
 		// zer0state.com's own receiving wallet. Each property has its own address, because an ERC-20

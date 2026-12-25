@@ -391,10 +391,10 @@ test('a bad config fails closed instead of guessing a network or an address', ()
   assert.deepEqual(paymentRequired(sep, 'https://x/donate').accepts[0].extra, { name: 'USDC', version: '2' });
 });
 
-test('the shipped wrangler vars say off, Base mainnet, and this property\'s wallet', () => {
+test('the shipped wrangler vars say on, Base mainnet, and this property\'s wallet', () => {
   const raw = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
   const vars = Object.fromEntries([...raw.matchAll(/"([A-Z0-9_]+)": "([^"]*)"/g)].map((m) => [m[1], m[2]]));
-  assert.equal(vars.X402_ENABLED, 'false', 'the route must ship switched off');
+  assert.equal(vars.X402_ENABLED, 'true', 'agent payments are on; flip the var and redeploy to stop them');
   assert.equal(vars.X402_NETWORK, 'base');
   assert.equal(vars.X402_PAY_TO, PAY_TO);
   assert.equal(vars.X402_AMOUNTS_ATOMIC, AMOUNTS.join(','));

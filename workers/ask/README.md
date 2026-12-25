@@ -167,9 +167,9 @@ Intent: the same page's "For agents" block, which states the endpoint, chain, as
 | `POST /donate` | the paid route |
 | `GET /donate.json` | the same offer as JSON, for discovery |
 
-Behind the `X402_ENABLED` var, which ships `"false"`. While it is anything but `"true"`, neither
-path is a route: the request falls through to the ask flow exactly as it does today, so deploying
-this changes nothing until a human flips the var and redeploys.
+Behind the `X402_ENABLED` var, which ships `"true"` since 2026-12-25. While it is anything but
+`"true"`, neither path is a route: the request falls through to the ask flow exactly as it does
+today, so setting it back to `"false"` and redeploying stops taking payments with no other change.
 
 ### The three headers
 
@@ -197,7 +197,7 @@ Everything a client could pay for comes from `wrangler.jsonc`, never from the re
 
 | Var | Shipped value | |
 | --- | --- | --- |
-| `X402_ENABLED` | `"false"` | the switch, off until a human turns it on |
+| `X402_ENABLED` | `"true"` | the switch; on since 2026-12-25 |
 | `X402_NETWORK` | `"base"` | Base mainnet, `eip155:8453`; `base-sepolia` is the testnet |
 | `X402_PAY_TO` | `0xA1165841a3A492C22Cc979E56D0b02FF7508E9D0` | zer0state.com's own wallet. Each property has its own address: an ERC-20 transfer carries no memo, so a shared address cannot say which product a donation was for |
 | `X402_AMOUNTS_ATOMIC` | `"1000000,5000000,20000000"` | $1, $5, $20 in USDC atomic units (6 decimals) |
