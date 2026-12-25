@@ -489,7 +489,7 @@ How Zero State LLC handles personal information across our website, apps, and re
 On this page
 1. Scope2. Information we collect3. How we use information4. Legal bases (where applicable)5. How we share information6. Retention7. Security8. Children9. International transfers10. Your privacy rights11. Push notifications, tracking, and platform settings12. Do Not Track13. Third-party links and SDKs14. Changes to this policy15. ContactAppendix A — App-specific disclosures
 Effective date: November 19, 2026
-Last updated: December 5, 2026
+Last updated: December 24, 2026
 This Privacy Policy describes how Zero State LLC (“Zero State,” “we,” “us,” or “our”), a company organized in the United States, collects, uses, shares, and protects information when you use our websites, mobile applications, and related services (collectively, the “Services”).
 If you have questions or want to exercise privacy rights, contact us at zer0state@zer0state.com (mailto:zer0state@zer0state.com).
 
@@ -654,7 +654,8 @@ partners Google works with. To serve, measure and limit ads, Google's SDK may co
 advertising identifier (IDFA) only if you allow tracking , identifiers
 scoped to the app or developer, your IP address (which may be used to estimate a general
 location), device and app information, which ads were shown and how you interacted with
-them, and diagnostics about the ad SDK. Zero State receives aggregate reports and
+them, crash data, and performance data such as launch time, hangs and energy use, which Google
+may also use for advertising and analytics. Zero State receives aggregate reports and
 per-impression revenue, not this data. See
 Google's Privacy Policy (https://policies.google.com/privacy) and
 how Google uses information from apps that use its services (https://policies.google.com/technologies/partner-sites).
@@ -694,7 +695,8 @@ advertising. You can turn them off in the game's Settings (“Send crash
 reports”).
 - Remote configuration. The game fetches tuning values, such as coin
 prices and how often ads may appear, from Firebase Remote Config. The request carries a
-Firebase installation ID.
+Firebase installation ID and basic device and app details: country, language, time zone,
+operating system version and the app's identifier.
 - In-app purchases. Coin packs, a starter bundle and the weekly VIP and
 Ad-Free subscriptions are processed entirely by Apple. Zero State never receives payment
 details. Purchases and their prices are also recorded in analytics, as above.
