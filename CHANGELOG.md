@@ -4,6 +4,10 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Marigold Market: 1.0 submitted (2026-12-24)
+
+- The product page, home, work, products and media kit pages say Marigold Market is coming soon to the App Store for iPhone and iPad, instead of "Pre-release 0.1.x" or "listing pending". The product page also describes the four rooms, special editions and shop cat, says the game is free with ads and optional purchases, and lists November and December milestones.
+
 ### Mobile QA, second pass (2026-12-05)
 
 - Buttons take the site's font: the solid "Take the two-minute tour" button fell back to the browser's 13 px Arial at every width; it now matches "Talk about a deployment" beside it.
