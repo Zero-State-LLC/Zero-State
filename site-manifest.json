@@ -89,6 +89,14 @@
       "note": "App Store"
     },
     {
+      "page": "products/marigold-market.html",
+      "name": "Marigold Market",
+      "url": "https://apps.apple.com/us/app/marigold-market/id6801319708",
+      "http": 200,
+      "checked": "2026-12-26",
+      "note": "App Store"
+    },
+    {
       "page": "products/noema.html",
       "name": "Noema",
       "url": "https://noema.guru",

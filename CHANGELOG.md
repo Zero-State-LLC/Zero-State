@@ -4,6 +4,11 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Marigold Market is live (2026-12-26)
+
+- Marigold Market 1.0 is on the App Store. Its product, home, work and products entries carry the LIVE tag, the product and media kit pages carry the App Store badge, and `llms.txt`, `site-manifest.json`, the About page and the one-pager list it as live. The one-pager also stops saying HexWire is only submitted. The TestFlight links are gone from the product and media kit pages.
+- `npm test` now fails if the product page loses its App Store link or its structured data, or if `llms.txt` drops the link.
+
 ### Marigold Market: 1.0 submitted (2026-12-24)
 
 - The product page, home, work, products and media kit pages say Marigold Market is coming soon to the App Store for iPhone and iPad, instead of "Pre-release 0.1.x" or "listing pending". The product page also describes the four rooms, special editions and shop cat, says the game is free with ads and optional purchases, and lists November and December milestones.
