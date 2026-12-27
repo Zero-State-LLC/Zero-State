@@ -16,7 +16,7 @@ zer0state@zer0state.com (mailto:zer0state@zer0state.com)
 Products
 12
 Live now
-5
+6
 Agent skills
 5
 Client builds
@@ -42,7 +42,7 @@ Apps, games, and platforms we are building.
 - Surveillance Survivor Satirical survivor roguelite Active pre-alpha · simulator-ready · not release-ready (https://zer0state.com/products/surveillance-survivor.html)
 - HexWire Tactical cyberpunk RPG LIVE Live on the App Store · iPhone and iPad · $3.99 (https://zer0state.com/products/hexwire.html)
 - Hollersports Deterministic sports analysis On hold · v0.5.0 advisory beta (https://zer0state.com/products/hollersports.html)
-- Marigold Market Hybrid-casual sorting puzzle Coming soon to the App Store · iPhone and iPad (https://zer0state.com/products/marigold-market.html)
+- Marigold Market Hybrid-casual sorting puzzle LIVE Live on the App Store · iPhone and iPad · Free (https://zer0state.com/products/marigold-market.html)
 - Slosh Interactive water for Apple Watch Active development · watchOS + iOS (https://zer0state.com/products/slosh.html)
 - Noema Persistent shared world LIVE Public world · humans watch (https://zer0state.com/products/noema.html)
 - Pawl Agent coding integrity gate v0.5.0 · public PyPI release (https://zer0state.com/products/pawl.html)
@@ -264,7 +264,7 @@ Products · Apps, games, and platforms we are building. Equal footing — no fea
 - Satirical survivor roguelite Surveillance Survivor WIP · Active pre-alpha · simulator-ready · not release-ready · approx. Q1 2027 (TestFlight target) (https://zer0state.com/products/surveillance-survivor.html)
 - Tactical cyberpunk RPG HexWire LIVE Live on the App Store · iPhone and iPad · $3.99 (https://zer0state.com/products/hexwire.html)
 - Deterministic sports analysis Hollersports WIP · v0.5.0 advisory beta · on hold · no estimate (https://zer0state.com/products/hollersports.html)
-- Hybrid-casual sorting puzzle Marigold Market Coming soon to the App Store · iPhone and iPad (https://zer0state.com/products/marigold-market.html)
+- Hybrid-casual sorting puzzle Marigold Market LIVE Live on the App Store · iPhone and iPad · Free (https://zer0state.com/products/marigold-market.html)
 - Interactive water for Apple Watch Slosh WIP · Active development · approx. H1 2027+ (Phase 0 device validation not started) (https://zer0state.com/products/slosh.html)
 - Persistent shared world Noema LIVE Public world · humans watch (https://zer0state.com/products/noema.html)
 - Agent coding integrity gate Pawl v0.5.0 · public PyPI release (https://zer0state.com/products/pawl.html)
@@ -337,7 +337,7 @@ We begin from reality, remove expired assumptions, preserve what remains true, a
 We allow the quality, coherence, and durability of the work to reveal whether the philosophy has value.
 
 ### Public sources
-Product work is developed under the Zero State brand. Portfolio pages present the current product posture; HexWire is live on the App Store; other products are listed with their current status, and we link to a store or production URL only once a release is live.
+Product work is developed under the Zero State brand. Portfolio pages present the current product posture; HexWire and Marigold Market are live on the App Store; other products are listed with their current status, and we link to a store or production URL only once a release is live.
 
 ### Listings
 Zero State is listed as an AI services provider on the MultiExpertHub Network (https://multiexperthub.com/network/zero-state). MultiExpertHub Network is a directory of IT service providers and AI service companies.
@@ -1129,7 +1129,7 @@ Hybrid-casual sorting puzzle
 
 ## Marigold Market
 Cozy ASMR shelf-sorting for iPhone and iPad. Match triples, restock rooms, and clear levels without timers or lives.
-Coming soon to the App Store · iPhone and iPad · Free to play
+LIVE Out now on the App Store · iPhone and iPad · Free to play
 
 ### What it is
 Marigold Market is a cozy shelf-sorting puzzle for iPhone and iPad. Drag goods from shelf to shelf, line up three of a kind to clear them, and restock the shop. There are no timers and no lives.
@@ -1137,7 +1137,10 @@ Haptics and sound are part of the game, not polish bolted on later.
 
 ### In short
 Four rooms to restock: Pantry, Café, Craft room and Vanity, each with its own music. Coins decorate the shop, stars turn everyday goods into 56 special editions, and a shop cat naps on the counter.
-Marigold Market is free to play. It contains ads and offers optional in-app purchases, including weekly subscriptions. Version 1.0 is with Apple for App Store review; until it is out, the public beta is open on TestFlight (https://testflight.apple.com/join/dWUvXb6W). Privacy details (https://zer0state.com/privacy.html#marigold-market-ios) · Support (https://zer0state.com/contact.html)
+Marigold Market is free to play. It contains ads and offers optional in-app purchases, including weekly subscriptions. Privacy details (https://zer0state.com/privacy.html#marigold-market-ios) · Support (https://zer0state.com/contact.html)
+
+### Where to get it
+Marigold Market is live now on the App Store for iPhone and iPad. Download it here: apps.apple.com/us/app/marigold-market/id6801319708 (https://apps.apple.com/us/app/marigold-market/id6801319708).
 
 ### Built with
 - Swift language for the puzzle rules and app
@@ -1147,10 +1150,10 @@ Marigold Market is free to play. It contains ads and offers optional in-app purc
 - XcodeGen generates the Xcode project from one file
 
 ### Changelog
-Milestones in plain English, newest first, to Dec 24, 2026
+Milestones in plain English, newest first, to Dec 26, 2026
 
 #### December 2026
-- Version 1.0 sent to Apple for App Store review.
+- Marigold Market 1.0 released on the App Store, free to play.
 - Stars now turn everyday goods into 56 special editions, from wildflower jam jars to pearl perfume bottles.
 - Each room's makeover now builds up piece by piece as you clear levels.
 

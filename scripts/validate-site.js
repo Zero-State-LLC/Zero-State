@@ -157,6 +157,7 @@ if (!/Active pre-alpha · simulator-ready · not release-ready/.test(work) && !/
 if (!/Live on the App Store · iPhone and iPad · \$3\.99/.test(work)) {
   fail('work.html', 'HexWire live App Store status is missing');
 }
+if (!marigold.includes('https://apps.apple.com/us/app/marigold-market/id6801319708')) fail('products/marigold-market.html', 'Marigold Market App Store link is missing');
 if (!hexwire.includes('https://apps.apple.com/us/app/hexwire/id6800604898')) fail('products/hexwire.html', 'HexWire App Store link is missing');
 if (!/iPhone-first satirical survivor roguelite/.test(surveillance)) fail('products/surveillance-survivor.html', 'canonical README description is missing');
 if (!/tactical cyberpunk hex-grid RPG/.test(hexwire)) fail('products/hexwire.html', 'canonical HexWire README description is missing');
@@ -594,7 +595,8 @@ else {
     'https://zer0state.com/local-intelligence.html',
     'pawl-gate',
     'https://github.com/Zero-State-LLC/pawl',
-    'https://apps.apple.com/us/app/hexwire/id6800604898'
+    'https://apps.apple.com/us/app/hexwire/id6800604898',
+    'https://apps.apple.com/us/app/marigold-market/id6801319708'
   ]) {
     if (!llms.includes(needle)) fail('llms.txt', `must mention ${needle}`);
   }
@@ -620,6 +622,9 @@ if (/ulukaya\/pawl/.test(pawlPage) || /github\.com\/pawl-gate\/pawl/.test(pawlPa
 }
 if (!/application\/ld\+json/.test(hexwire) || !/"@type":\s*"VideoGame"/.test(hexwire) || !/"price":\s*"3\.99"/.test(hexwire)) {
   fail('products/hexwire.html', 'VideoGame Offer JSON-LD with price 3.99 is missing');
+}
+if (!/application\/ld\+json/.test(marigold) || !/"@type":\s*"VideoGame"/.test(marigold) || !/"price":\s*"0"/.test(marigold)) {
+  fail('products/marigold-market.html', 'VideoGame Offer JSON-LD with price 0 is missing');
 }
 if (!/application\/ld\+json/.test(jchain) || !/"@type":\s*"SoftwareApplication"/.test(jchain)) {
   fail('products/j-chain.html', 'SoftwareApplication JSON-LD is missing');
