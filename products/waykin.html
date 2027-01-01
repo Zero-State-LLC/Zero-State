@@ -30,8 +30,10 @@
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/waykin/waykin.css">
 </head>
-<body class="obs">
+<body class="obs stage-page waykin">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -44,36 +46,61 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-waykin.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="waykin" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-waykin.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Audio-first adaptive walking</p>
-    <h1 class="page-title" id="page-title" data-load="1">Waykin</h1>
-    <p class="dossier__lede" data-load="2">You move. Lira moves with you. The world responds. Bond grows.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title" data-ink="light">
+  <div class="stage__device"><div class="lira"><img class="is-on" src="../stage/waykin/sanctuary-veil.webp" alt="Lira, a long-necked spectral companion, lying down, calm, its head raised" width="900" height="900" fetchpriority="high"></div></div>
+  <div class="stage__top">
+    <p class="stage__kicker">Audio-first adaptive walking</p>
+    <h1 class="stage__title" id="page-title">Waykin</h1>
+    <p class="stage__claim">You move. Lira moves with you. The world responds. Bond grows.</p>
     <p class="dossier__status" data-load="3">Active development · iOS reference app · Snap Spectacles target</p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-waykin"></use></svg></span>
-  </figure>
+  <div class="stage__low">
+    <div class="try" role="group" aria-label="Meet Lira">
+      <button class="try__play" type="button" data-play aria-label="Play every pose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div aria-live="polite"><p class="try__name"><b>4/7</b><span>Sanctuary</span></p><p class="try__note">Settled. Nothing here is asking you to hurry.</p></div>
+      <div class="try__steps"><button class="try__step" type="button" data-prev aria-label="Previous pose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="try__step" type="button" data-next aria-label="Next pose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="try__bar"></div>
+    </div>
+    <div class="forms"><span id="form-label">Lira’s form</span><div class="views" role="group" aria-labelledby="form-label"><button type="button" data-view="dawn" aria-pressed="false">Dawn</button><button type="button" data-view="veil" aria-pressed="true">Veil</button><button type="button" data-view="rupture" aria-pressed="false">Rupture</button></div></div>
+    <div class="stage__actions"><a class="cta cta--solid" href="#stands">See where it stands</a><a class="cta" href="#walk">How a walk goes</a></div>
+    <p class="stage__specs">Session art from the iPhone app <i></i> Seven poses, three forms</p>
+  </div>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-waykin.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/waykin-hero-720.avif"><source srcset="../assets/products/waykin-hero.webp" type="image/webp"><img src="../assets/products/waykin-hero.png" alt="Waykin concept: walker and luminous companion Lira in a mountain valley at dawn" width="1024" height="1024" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Waykin is an audio-first walking companion for iPhone, with a standalone Snap Spectacles Lens approved as a second target. You move; a companion moves with you; the world and the bond respond.</p>
+
+<section class="band band--ruled" aria-labelledby="walk">
+  <p class="band__label">One walk</p><h2 class="band__title" id="walk">Built for presence on the path.</h2>
+  <p class="band__lede">You move; a companion moves with you; the world and the bond respond. It is not another map-and-metric fitness tracker.</p>
+  <div class="route"><svg class="route__thread" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path class="route__ghost" d="M0 88C110 88 130 26 240 30S380 104 500 84 640 14 760 34 900 104 1010 80 1130 30 1200 36"/><path class="route__lit" pathLength="1" d="M0 88C110 88 130 26 240 30S380 104 500 84 640 14 760 34 900 104 1010 80 1130 30 1200 36"/></svg>
+  <ol role="list"><li><b>Home</b><span>Lira is waiting.</span></li><li><b>Begin Walk</b><span>A real one, or a Demo Walk that needs no movement and no location permission.</span></li><li><b>Active Session</b><span>Lira walks with you. Sound carries the cues.</span></li><li><b>Session Summary</b><span>What happened on the way.</span></li><li><b>Memory</b><span>The walk is kept, on your device.</span></li></ol></div>
+</section>
+
+<section class="band facing" aria-labelledby="bond">
+  <img class="facing__art" src="../stage/waykin/bond-veil.webp" alt="Lira in its Veil form, face on, an ember in its chest" width="900" height="900" loading="lazy">
+  <div><p class="band__label">Bond</p><h2 class="band__title" id="bond">One companion. One bond.</h2><p class="band__lede">Lira is the single companion, and Bond is the one measure that carries over from walk to walk.</p></div>
+</section>
+
+<section class="band band--ruled notes" aria-labelledby="stands">
+  <h2 class="sr-only" id="stands">Where Waykin stands</h2>
+  <section aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Waykin is an audio-first walking companion for iPhone, with a standalone Snap Spectacles Lens approved as a second target. You move; a companion moves with you; the world and the bond respond.</p>
         <p>Built for presence on the path — not another map-and-metric fitness tracker.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Home → Begin Walk (real) or Demo Walk → Active Session → Session Summary → Memory. Demo Mode runs the same deterministic loop without physical movement or location permission.</p>
+  <section aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Home → Begin Walk (real) or Demo Walk → Active Session → Session Summary → Memory. Demo Mode runs the same deterministic loop without physical movement or location permission.</p>
         <p>Walking, Lira runtime, Bond progression, semantic audio cues, and local session memories are implemented and package-tested. Device audio acceptance remains direct evidence, not assumed.</p>
         <p>The iOS app stays the reference implementation. The Spectacles Lens is in progress and still needs work in the Lens Studio editor.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Swift and SwiftUI</b><span>the iPhone app and its screens</span></li><li><b>ARKit and RealityKit</b><span>AR companion view inside the audio-first iPhone app; a device evidence pass is still pending</span></li><li><b>Core Location and MapKit</b><span>real walks and the session map</span></li><li><b>AVFoundation</b><span>plays the companion&#x27;s audio cues</span></li><li><b>SwiftData</b><span>keeps memories and Bond on the phone</span></li><li><b>HealthKit</b><span>optional, read-only step context</span></li><li><b>TypeScript and Lens Studio</b><span>the Snap Spectacles Lens in progress</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Swift and SwiftUI</b><span>the iPhone app and its screens</span></li><li><b>ARKit and RealityKit</b><span>AR companion view inside the audio-first iPhone app; a device evidence pass is still pending</span></li><li><b>Core Location and MapKit</b><span>real walks and the session map</span></li><li><b>AVFoundation</b><span>plays the companion&#x27;s audio cues</span></li><li><b>SwiftData</b><span>keeps memories and Bond on the phone</span></li><li><b>HealthKit</b><span>optional, read-only step context</span></li><li><b>TypeScript and Lens Studio</b><span>the Snap Spectacles Lens in progress</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-10">October 2026</time></h3><ul role="list"><li>Snap Spectacles approved as a second target; the iPhone app stays the reference version.</li><li>Waykin&#x27;s core ported to TypeScript for the Lens, with automatic checks that it matches the iPhone.</li></ul></div>
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>Added a release-grade privacy policy and documented rights for all of the app&#x27;s own audio.</li></ul></div>
           <div><h3><time datetime="2026-07">July 2026</time></h3><ul role="list"><li>First walking loop on iPhone: begin a walk or demo walk, then see a summary and memory.</li><li>Walks gained an AR companion view, path progress and optional HealthKit step context. AR continuity on a real device is still an evidence pass.</li><li>Added a full session map with your walked path, plus first-run onboarding.</li><li>A packaged companion can be placed in AR in the build, with a fallback if loading fails. That is not a finished device-evidence claim.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Run a device evidence pass covering real walks, outdoor audio, AR continuity and HealthKit.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Finish the Snap Spectacles Lens, starting with a demo walk that runs in Lens Studio&#x27;s preview.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Tune audio loudness and Lira&#x27;s presentation using evidence from real outdoor walks.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Run a device evidence pass covering real walks, outdoor audio, AR continuity and HealthKit.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Finish the Snap Spectacles Lens, starting with a demo walk that runs in Lens Studio&#x27;s preview.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Tune audio loudness and Lira&#x27;s presentation using evidence from real outdoor walks.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -84,5 +111,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/waykin/waykin.js" defer></script>
 </body>
 </html>

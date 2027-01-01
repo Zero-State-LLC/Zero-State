@@ -789,6 +789,26 @@ Audio-first adaptive walking
 ## Waykin
 You move. Lira moves with you. The world responds. Bond grows.
 Active development · iOS reference app · Snap Spectacles target
+4/7 Sanctuary
+Settled. Nothing here is asking you to hurry.
+Lira’s form Dawn Veil Rupture
+See where it standsHow a walk goes
+Session art from the iPhone app Seven poses, three forms
+One walk
+
+### Built for presence on the path.
+You move; a companion moves with you; the world and the bond respond. It is not another map-and-metric fitness tracker.
+- Home Lira is waiting.
+- Begin Walk A real one, or a Demo Walk that needs no movement and no location permission.
+- Active Session Lira walks with you. Sound carries the cues.
+- Session Summary What happened on the way.
+- Memory The walk is kept, on your device.
+Bond
+
+### One companion. One bond.
+Lira is the single companion, and Bond is the one measure that carries over from walk to walk.
+
+### Where Waykin stands
 
 ### What it is
 Waykin is an audio-first walking companion for iPhone, with a standalone Snap Spectacles Lens approved as a second target. You move; a companion moves with you; the world and the bond respond.
@@ -829,7 +849,6 @@ What comes next. Plans, not promises, and no dates.
 - In progress Run a device evidence pass covering real walks, outdoor audio, AR continuity and HealthKit.
 - In progress Finish the Snap Spectacles Lens, starting with a demo walk that runs in Lens Studio's preview.
 - Planned Tune audio loudness and Lira's presentation using evidence from real outdoor walks.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## PatchHive — Zero State
@@ -838,12 +857,72 @@ URL: https://zer0state.com/products/patchhive.html
 Eurorack rig intelligence
 
 ## PatchHive
-A deterministic Eurorack rig-intelligence and patch-book publishing system — without synthesizing audio or controlling hardware.
+Your rig, turned into a book of patches.
 v0.3.0-alpha.2 · not production · payments test-mode only
+Patches written by PatchHive’s own generator for this ten-module sample rig, seed 13371337. The rack drawing is illustrative.
+1/6 Swing Gate-Choir
+Sequencer sequences Oscillator A
+Read this patchSee the app
+Patch to page
 
-### What it is
-PatchHive turns a verified modular rig into clear, publishable patch libraries.
-Every published patch is complete and readable on a single page — a compiler and publishing system, not a synth or hardware controller.
+### Complete on one page.
+PatchHive turns a verified modular rig into clear, publishable patch libraries. Every published patch is complete and readable on a single page. The same rig always gives the same library, and a patch that leaves something unplugged says so.
+It is a compiler and publishing system, not a synth or a hardware controller. It makes no sound.
+Voice
+
+#### Swing Gate-Choir
+Sequencer sequences Oscillator A
+- Sequencer CV Out → Oscillator A V/Oct control
+- Sequencer Gate Out → Envelope Gate In gate
+- Oscillator A Audio Out → Filter Audio In audio
+- Filter Audio Out → Amplifier Audio In audio
+- Envelope Envelope Out → Amplifier CV In control
+Voice
+
+#### Clean Drift Engine
+Subtractive synthesis voice using Oscillator A. No gate is patched into Envelope.
+- Oscillator A Audio Out → Filter Audio In audio
+- Filter Audio Out → Amplifier Audio In audio
+- Envelope Envelope Out → Amplifier CV In control
+- Slow Wave LFO Out → Oscillator A CV In control
+Voice
+
+#### Plain Filter Pluck
+Plucked voice: Envelope shapes filter and level. No gate is patched into Envelope.
+- Oscillator B Audio Out → Filter Audio In audio
+- Filter Audio Out → Amplifier Audio In audio
+- Envelope Envelope Out → Filter Cutoff CV control
+- Envelope Envelope Out → Amplifier CV In control
+Voice
+
+#### Basic Filter Sweep
+Drone: Slow Wave sweeps Filter. No CV is patched into Amplifier.
+- Oscillator B Audio Out → Filter Audio In audio
+- Filter Audio Out → Amplifier Audio In audio
+- Slow Wave LFO Out → Filter Cutoff CV control
+Clock-Rhythm
+
+#### First Gate-Choir
+Sequencer clocks noise hits
+- Sequencer Gate Out → Envelope Gate In gate
+- Noise Noise Out → Filter Audio In audio
+- Filter Audio Out → Amplifier Audio In audio
+- Envelope Envelope Out → Amplifier CV In control
+Utility
+
+#### Basic Signal Blend
+Oscillator A and Oscillator B mixed
+- Oscillator A Audio Out → Mixer In 1 audio
+- Oscillator B Audio Out → Mixer In 2 audio
+The app, in alpha
+
+### Photo in. Modules confirmed by you.
+
+#### Start from a photo.
+Upload rig photos, review the suggested matches, and confirm each module yourself.
+
+#### Keep every run.
+A rig’s revisions and runs are preserved.
 
 ### In short
 Turn a verified modular rig into clear, publishable patch books — complete on one page, without pretending to be a synth or hardware controller.
@@ -897,7 +976,6 @@ What comes next. Plans, not promises, and no dates.
 - Planned Freeze a release candidate on one version and prove every export format and performance budget.
 - Planned Harden for public use with monitoring, recovery drills, abuse controls and customer-facing help.
 - Planned Reach a first production-supported 1.0 release once every readiness gate passes; live payments stay off until reviewed.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## PsyFi — Zero State
@@ -906,12 +984,32 @@ URL: https://zer0state.com/products/psyfi.html
 Consciousness-field simulation
 
 ## PsyFi
-Deterministic consciousness-field simulation and phenomenology visualization. The field is expressive. The instrument is precise.
+The field is expressive. The instrument is precise.
 Web ship gates complete · native iOS deferred · research instrument — not medical advice
+1/6 Luminous Stillness Field
+Void mode. A bright ring around a quiet middle.
+Compare two fieldsWhere it stands
+Recorded from PsyFi’s own renderer Modeled output, not a medical finding
+Hold and compare
 
-### What it is
-PsyFi is a research instrument for consciousness-field simulation and phenomenology visualization.
-The field is expressive; the controls are precise. Research and visualization only — not medical advice.
+### Pin one field. Wipe to another.
+PsyFi can hold a field still and set it against the next by wipe, blink or split view. Drag the line to try the wipe on two stills.
+The instrument
+
+### Same seed, same field.
+Fixed seeds
+The same settings always reproduce the same result.
+Safety pass
+Every live view goes through a mandatory flash and brightness check.
+Neutral lever
+One press brings any field back to a calm view.
+Journeys
+Save a sequence of views and come back to it.
+Research and visualization only
+Not medical advice.
+PsyFi is a research instrument for consciousness-field simulation and phenomenology visualization. The art here is PsyFi’s own field plate; the fields above are what it draws.
+
+### Where PsyFi stands
 
 ### In short
 A research instrument for consciousness-field simulation and phenomenology visualization. Expressive field, precise controls — not medical advice.
@@ -957,17 +1055,40 @@ What comes next. Plans, not promises, and no dates.
 - Planned Lock full WebGPU still-image checks if a graphics-card test runner becomes available.
 - Planned Prepare the graphics view for VR and AR headsets in the browser.
 - Planned A native iPhone app remains a separate, deferred track for later.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## Surveillance Survivor — Zero State
 URL: https://zer0state.com/products/surveillance-survivor.html
 
-Satirical survivor roguelite
+Exposure
+Cross the street without being seen. Drag, or use the arrow keys.
+Go again
+Start Illustrative, not the game Extraction
 
 ## Surveillance Survivor
+Satirical survivor roguelite
 Stay untrackable. Break the grid.
 Active pre-alpha · simulator-ready · not release-ready
+What a run isWhere it stands
+One San Francisco level
+
+### Paranoid slapstick, not horror realism.
+Three upgrades that last for the run. Runs aimed at five to eight minutes. A Daily Run where everyone gets the same seed.
+
+#### Manage Exposure.
+Dodge the privatized cameras, or break them.
+
+#### Survive the escalation.
+Some cameras call in reinforcements.
+
+#### Beat the Algorithmic Moderate.
+It stands between you and the way out.
+
+#### Reach Extraction.
+Leave through a temporary Blind Spot.
+Pictures are details of the title art.
+
+### Where Surveillance Survivor stands
 
 ### What it is
 A satirical survivor roguelite about staying untrackable in a surveilled world.
@@ -1018,7 +1139,6 @@ What comes next. Plans, not promises, and no dates.
 - In progress Testing on a real iPhone and recorded playtests are still needed before the level is called finished.
 - In progress Finishing the player character's art and animation comes first, then the enemy art.
 - Planned More cities would only be considered after this first level passes its quality gates.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## HexWire — Zero State
@@ -1117,22 +1237,75 @@ Media kit ↗ (https://zer0state.com/media/hexwire.html)All projects ↖ (https:
 ## Hollersports — Zero State
 URL: https://zer0state.com/products/hollersports.html
 
-Deterministic sports analysis
-
 ## Hollersports
-A deterministic, provenance-tracked sports analytics engine that prevents slate leakage and produces reproducible outputs.
+Deterministic sports analysis
+Same games in. Same answers out.
 On hold · v0.5.0 advisory beta
+Change an inputHow a slate stays clean
+Provenance
+
+### Change one input. The fingerprint changes.
+Hollersports fingerprints what goes into every slate, so a result can be traced and repeated. Here is the idea with three inputs: change one, then change it back.
+Games Basketball Football Soccer Baseball
+Dataset Set A Set B
+Calibration Discard Opt in
+- 02
+- 62
+- 01
+- ad
+- 2a
+- 25
+- 05
+- 48
+- f4
+- 44
+- 56
+- 68
+- 3c
+- 96
+- db
+- 7d
+- 42
+- 04
+- 77
+- c1
+- b4
+- a5
+- 85
+- 92
+- 79
+- 80
+- 55
+- b6
+- 22
+- 06
+- 61
+- a8
+{"calibration":"discard","dataset":"A","sport":"basketball"}
+026201ad2a250548f44456683c96db7d420477c1b4a58592798055b6220661a8
+Run 1. This is the starting fingerprint.
+- Run 1 Basketball, Set A, Discard 026201ad2a
+Illustrative: a plain SHA-256 of the line shown, worked out in your browser. It is not the engine, and it makes no predictions.
+No silent bleed between runs
+
+### How a slate stays clean.
+
+#### State isolation
+Every slate starts from init_new_slate_state with no artifacts from previous runs.
+
+#### Provenance
+Inputs and intermediate artifacts are fingerprinted, so analysis can be audited end to end.
+
+#### Input validation
+State is checked against the current games, datasets and provider before processing, so stale state cannot be reused by accident.
+
+#### Controlled calibration
+Cross-slate calibration is opt-in and explicit. The default is discard, not silent merge.
+A companion feedback loop can ingest expected outcomes and game results, compute residuals, and update model priors with append-only ledgers. Engine architecture and validation live in the product repository.
 
 ### What it is
 Hollersports is a deterministic sports analysis engine that isolates every slate and fingerprints its inputs.
 Same games and inputs produce the same outputs — no silent bleed between runs.
-
-### In short
-State isolation. Every slate starts from init_new_slate_state with no artifacts from previous runs.
-Provenance. Inputs and intermediate artifacts are fingerprinted—source games and datasets, category, game context, and calibration—so analysis can be audited end to end.
-Input validation. Before processing, state is asserted against the current games, datasets, and provider so stale state cannot be reused by accident.
-Controlled calibration. Cross-slate calibration is opt-in and explicit; the default is discard, not silent merge.
-A companion feedback loop can ingest expected outcomes and game results, compute residuals, and update model priors with append-only ledgers. Engine architecture and validation live in the product repository.
 
 ### Built with
 - Python the analysis engine and command-line tools
@@ -1160,7 +1333,6 @@ Milestones in plain English, newest first, to Nov 7, 2026
 ### Roadmap
 What comes next. Plans, not promises, and no dates.
 - Planned Publish the analysis engine as an installable Python package.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## Marigold Market — Zero State
@@ -1547,16 +1719,70 @@ URL: https://zer0state.com/products/blackdog.html
 Compiler-verified Faust DSP coding model
 
 ## BlackDog
-A coding model for Faust audio code, built so that what it writes has to pass a compiler and signal tests before anyone trusts it.
+Compiling is not proof. Listen to the signal.
 Specification-first · spec 0.3.11 · no tagged release yet · formerly FaustCoder
+process = *(gain);
+Pass signal checks
+1/8 Half volume
+A volume slider set to half, so the output is half the height.
+Feed it A sine One click
+See what gets caughtWhere it stands
+Hand-written test programs from the project, not model output Drawn in your browser
+Generate, compile, test the signal
 
-### What it is
-BlackDog is a locally deployable model specialized in generating, repairing, explaining and optimizing programs in Faust, a language for audio signal processing. Correctness is meant to rest on evidence, not on the model’s confidence: output is checked by a pinned compiler and independent signal tests, and a successful compile is not treated as proof the audio is right.
-It was called FaustCoder until October 17, 2026 (Pacific time). The Python package and the specification folder still use the faustcoder name.
+### Five of these compile and still fail.
+BlackDog’s output has to pass a pinned compiler and then independent signal tests. These are eight of the small programs its signal tests are checked against, with the verdict each one has to get.
+-
+
+#### Half volume
+process = *(gain); A volume slider set to half, so the output is half the height.
+Pass
+-
+
+#### One-sample delay
+process = @(1); The same wave, one sample later.
+Pass
+-
+
+#### Feedback
+process = + ~ *(0.5); Half of each output is fed back in, and it stays in bounds.
+Pass
+-
+
+#### Too loud
+process = *(4); It compiles. The peaks go past full scale.
+Caught: clipping
+-
+
+#### Stuck
+process = 0.2; It compiles. The output never moves.
+Caught: dc
+-
+
+#### Silence
+process = 0; It compiles. Nothing comes out.
+Caught: silence
+-
+
+#### Zero over zero
+process = _ / _; It compiles. Some samples are not numbers at all.
+Caught: nan
+-
+
+#### Overflow
+process = *(1.0e39); It compiles. The samples are too large to store.
+Caught: inf
+Each picture: 256 samples of a 440 Hz sine going in (faint) and the program’s output (bright). The dashed lines are full scale.
+
+### Where BlackDog stands
 
 ### Where it stands
 The project is specification-first. What exists so far is infrastructure: a content-addressed artifact store, a sandboxed Faust compiler harness (faustwasm 0.19.0), a sandboxed signal-testing harness, dataset rights transitions, and a normalization and de-duplication snapshot. The first milestone is infrastructure, contracts, provenance and baseline evaluation, not a trained model.
 No model-quality claim is established. A Qwen smoke run on an NVIDIA DGX Spark has recorded bounded training, prefill and decode throughput; repeated throughput qualification, data and split gates and baseline gates are still pending. There is no tagged release yet: the first, v0.1.0, waits for the foundation milestone in the spec.
+
+### What it is
+BlackDog is a locally deployable model specialized in generating, repairing, explaining and optimizing programs in Faust, a language for audio signal processing. Correctness is meant to rest on evidence, not on the model’s confidence: output is checked by a pinned compiler and independent signal tests, and a successful compile is not treated as proof the audio is right.
+It was called FaustCoder until October 17, 2026 (Pacific time). The Python package and the specification folder still use the faustcoder name.
 
 ### How it is kept honest
 Training data is tracked with its source rights, evaluation holdouts are kept apart from training and model selection, and every dataset, run and receipt carries an immutable content digest. Release needs explicit human approval. The specification and docs are Apache-2.0; the code, data and model weights are under the Zero State Proprietary License 1.0.
@@ -1584,7 +1810,6 @@ What comes next. Plans, not promises, and no dates.
 - Planned First full specialist training on the DGX Spark waits until the data and baseline checks pass.
 - Planned Turn generated Faust code into audio plugins (CLAP, VST3, LV2) and code for small embedded audio boards.
 - Planned Serve the model locally through a programming interface and connect it to code editors.
-Return to the portfolio
 All projects ↖ (https://zer0state.com/work.html#products)
 
 ## Autonomously Giving Incorporated — Autogive.app — Zero State

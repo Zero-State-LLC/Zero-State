@@ -2,6 +2,16 @@
 
 The current hand-off: latest review verdict and the next work order. Whoever finishes a slice or a review overwrites this file. Read it at the start of a session.
 
+## 2027-01-01 · Product stages for all twelve products (three stacked PRs)
+
+**State.** The owner accepted `intent/2027-01-01-product-stages.md` ("Build all twelve"). Three branches, each on top of the one before: `feat/product-stages` (shared layout, HexWire, Slosh), `feat/product-stages-live` (Marigold Market, Noema, Pawl, J-Chain), `feat/product-stages-six` (Waykin, PatchHive, PsyFi, Surveillance Survivor, Hollersports, BlackDog). Not merged, not deployed. Merge in that order. Each one changes the generated `workers/ask/knowledge.md`, so each merge needs the owner's yes.
+
+**How a stage is made.** `design.md`, section Product stage. Shared code is `stage/stage.css` and `stage/stage.js`; each product has its own folder under `stage/`. `node scripts/stage-pages.js` checks them and is part of `npm test`. Where each picture came from is in `assets/PROVENANCE.md`.
+
+**Checks (2027-01-01, Chromium).** `npm test` passes for each branch in a clean LF checkout (a Windows CRLF checkout fails on line endings, on `main` too). All twelve pages at 320, 390, 834, 1440 and 2560 px: no sideways scrolling, main button on the first screen, no target under 24 px. axe clean at 390 and 1440 px. Pages read without JavaScript and hold still under reduced motion. Largest picture on a throttled phone profile (1.6 Mbps, 150 ms, 4x CPU, gzip, local server): 1.2 to 2.0 s. Not done: Lighthouse, a physical phone, Safari, Firefox, production.
+
+**For the owner.** Waykin has no sound: its audio rights are not cleared. PsyFi's recipe names that refer to substances are left out. Slosh shows clips, not its shader.
+
 ## 2026-12-05 · Live: the reference field (#98) and dynamism without live data (#99)
 
 **State.** Both merged by the owner and deployed by GitHub Pages: #98 as `9a7cadf`, #99 as `e882304`; CI, `pawl` and Pages green on `main` each time. Checked on https://zer0state.com the same day: the hero's live field, drift, status rail, map field, closing bookend, the struck ripple (clicked live), `field-signatures.js`, the 720 w catalogue images and the deferred analytics tag are all served.

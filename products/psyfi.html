@@ -30,8 +30,10 @@
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/psyfi/psyfi.css">
 </head>
-<body class="obs">
+<body class="obs stage-page psyfi">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -44,37 +46,70 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-psyfi.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="psyfi" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-psyfi.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Consciousness-field simulation</p>
-    <h1 class="page-title" id="page-title" data-load="1">PsyFi</h1>
-    <p class="dossier__lede" data-load="2">Deterministic consciousness-field simulation and phenomenology visualization. The field is expressive. The instrument is precise.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__device"><div class="field-view"><img src="../stage/psyfi/still-stillness.webp" alt="A PsyFi field: a bright lavender ring around a dark, quiet middle" width="1440" height="892" fetchpriority="high"></div></div>
+  <div class="stage__top">
+    <p class="stage__kicker">Consciousness-field simulation</p>
+    <h1 class="stage__title" id="page-title">PsyFi</h1>
+    <p class="stage__claim">The field is expressive. The instrument is precise.</p>
     <p class="dossier__status" data-load="3">Web ship gates complete · native iOS deferred · research instrument — not medical advice</p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-psyfi"></use></svg></span>
+  <div class="stage__low">
+    <div class="try" role="group" aria-label="Switch fields">
+      <button class="try__play" type="button" data-play aria-label="Play every field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div aria-live="polite"><p class="try__name"><b>1/6</b><span>Luminous Stillness Field</span></p><p class="try__note">Void mode. A bright ring around a quiet middle.</p></div>
+      <div class="try__steps"><button class="try__step" type="button" data-prev aria-label="Previous field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="try__step" type="button" data-next aria-label="Next field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="try__bar"></div>
+    </div>
+    <div class="stage__actions"><a class="cta cta--solid" href="#compare">Compare two fields</a><a class="cta" href="#stands">Where it stands</a></div>
+    <p class="stage__specs">Recorded from PsyFi’s own renderer <i></i> Modeled output, not a medical finding</p>
+  </div>
+</section>
+
+<section class="band band--ruled" aria-labelledby="compare">
+  <p class="band__label">Hold and compare</p><h2 class="band__title" id="compare">Pin one field. Wipe to another.</h2>
+  <p class="band__lede">PsyFi can hold a field still and set it against the next by wipe, blink or split view. Drag the line to try the wipe on two stills.</p>
+  <figure class="wipe">
+    <img src="../stage/psyfi/still-golden.webp" alt="Golden Ornamental Clarity: amber strands pouring into a single line" width="1440" height="892" loading="lazy">
+    <img class="wipe__over" src="../stage/psyfi/still-cosmic.webp" alt="Physics-Edge Cosmic Geometry: teal lattices sliding over each other" width="1440" height="892" loading="lazy">
+    <span class="wipe__line" aria-hidden="true"></span>
+    <input class="needs-js" type="range" min="0" max="100" value="50" aria-label="Wipe position, in percent">
+    <figcaption><span>Physics-Edge Cosmic Geometry</span><span>Golden Ornamental Clarity</span></figcaption>
   </figure>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-psyfi.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/psyfi-hero-720.avif"><source srcset="../assets/products/psyfi-hero.webp" type="image/webp"><img src="../assets/products/psyfi-hero.jpg" alt="PsyFi consciousness field visualization hero" width="1400" height="933" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>PsyFi is a research instrument for consciousness-field simulation and phenomenology visualization.</p>
-        <p>The field is expressive; the controls are precise. Research and visualization only — not medical advice.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>A research instrument for consciousness-field simulation and phenomenology visualization. Expressive field, precise controls — not medical advice.</p>
+
+<section class="band band--ruled" aria-labelledby="precise">
+  <p class="band__label">The instrument</p><h2 class="band__title" id="precise">Same seed, same field.</h2>
+  <div class="precise"><img src="../stage/psyfi/controls.webp" alt="PsyFi’s controls: a phase slider at peak, an Advance switch, a speed menu and the Load Experience button" width="744" height="490" loading="lazy">
+  <dl><div><dt>Fixed seeds</dt><dd>The same settings always reproduce the same result.</dd></div><div><dt>Safety pass</dt><dd>Every live view goes through a mandatory flash and brightness check.</dd></div><div><dt>Neutral lever</dt><dd>One press brings any field back to a calm view.</dd></div><div><dt>Journeys</dt><dd>Save a sequence of views and come back to it.</dd></div></dl></div>
+</section>
+
+<section class="band band--ruled get" aria-label="PsyFi’s field plate">
+  <img class="get__art" src="../stage/psyfi/mandala.webp" alt="" width="1200" height="800" loading="lazy">
+  <div><p class="band__label">Research and visualization only</p><p class="band__title">Not medical advice.</p><p class="band__lede">PsyFi is a research instrument for consciousness-field simulation and phenomenology visualization. The art here is PsyFi’s own field plate; the fields above are what it draws.</p></div>
+</section>
+
+<section class="band band--ruled notes" aria-labelledby="stands">
+  <h2 class="sr-only" id="stands">Where PsyFi stands</h2>
+  <section aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>A research instrument for consciousness-field simulation and phenomenology visualization. Expressive field, precise controls — not medical advice.</p>
         <p>API freezes, readiness boards, and contracts remain part of the product’s internal development surface. This page is a controlled parent-brand summary and does not expand product claims beyond the current product posture.</p>
         <p>The repository's readiness board lists the web, PWA, API and Docker ship gates as complete; native iOS is deferred. This page does not link a hosted instance.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Python with NumPy and SciPy</b><span>the repeatable simulation engine</span></li><li><b>FastAPI</b><span>the web service the browser talks to</span></li><li><b>HTML Canvas and WebGL</b><span>the main in-browser field visuals</span></li><li><b>WebGPU with Three.js</b><span>the optional high-end graphics view</span></li><li><b>Progressive Web App</b><span>installs from the browser, loads offline</span></li><li><b>IndexedDB</b><span>keeps session history on your device</span></li><li><b>MIDI (mido)</b><span>optional hardware controller input</span></li><li><b>Docker</b><span>packages the app for deployment</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Python with NumPy and SciPy</b><span>the repeatable simulation engine</span></li><li><b>FastAPI</b><span>the web service the browser talks to</span></li><li><b>HTML Canvas and WebGL</b><span>the main in-browser field visuals</span></li><li><b>WebGPU with Three.js</b><span>the optional high-end graphics view</span></li><li><b>Progressive Web App</b><span>installs from the browser, loads offline</span></li><li><b>IndexedDB</b><span>keeps session history on your device</span></li><li><b>MIDI (mido)</b><span>optional hardware controller input</span></li><li><b>Docker</b><span>packages the app for deployment</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>Added an instrument-style intensity control with a one-press Neutral lever back to a calm view.</li><li>Hold-and-compare: pin one field and compare it with another by wipe, blink or split view.</li><li>Added optional anchors, a planner and saved journeys for revisiting a sequence of views.</li><li>Changes between phases and views now cross-fade gently, within the built-in visual safety limits.</li></ul></div>
           <div><h3><time datetime="2026-07">July 2026</time></h3><ul role="list"><li>Adopted a web-first plan; the native iPhone app was parked as a separate, later track.</li><li>Live Experience launched: real-time field visuals with a mandatory flash and brightness safety pass.</li><li>Installable web app with an offline shell, on-device session history and cancellable simulation runs.</li><li>Optional high-end WebGPU graphics view, checked across major browsers and phones.</li></ul></div>
           <div><h3><time datetime="2025-12">December 2025</time></h3><ul role="list"><li>Simulations now run from fixed seeds, so the same settings always reproduce the same result.</li></ul></div>
           <div><h3><time datetime="2025-11">November 2025</time></h3><ul role="list"><li>First consciousness-field simulation engine, with a web service and a dark-mode browser interface.</li><li>Added installable mobile web support and a preset selector.</li><li>Added optional MIDI controller input for live control of the field.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Collect performance evidence for the graphics view on real high-end graphics hardware.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Lock full WebGPU still-image checks if a graphics-card test runner becomes available.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Prepare the graphics view for VR and AR headsets in the browser.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>A native iPhone app remains a separate, deferred track for later.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Collect performance evidence for the graphics view on real high-end graphics hardware.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Lock full WebGPU still-image checks if a graphics-card test runner becomes available.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Prepare the graphics view for VR and AR headsets in the browser.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>A native iPhone app remains a separate, deferred track for later.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -85,5 +120,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/psyfi/psyfi.js" defer></script>
 </body>
 </html>
