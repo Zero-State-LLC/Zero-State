@@ -10,7 +10,7 @@
     [['yarn', 'pin', 0], ['buttons', 'yarn', 'pin'], ['pin', 0, 'buttons'], ['buttons', 'yarn', 0]],
     [['towels', 'spool', 'scissors'], [0, 'scissors', 'towels'], ['spool', 'towels', 0], ['scissors', 0, 'spool']],
   ];
-  let round = -1, shelf = [], held = null, cleared = 0, drag = null, moved = false, busy = false;
+  let round = -1, shelf = [], held = null, cleared = 0, drag = null, moved = false, busy = false, clearing = 0;
 
   const set = tabs($('.views'), (key) => { board.hidden = true; shots.forEach((i) => i.classList.toggle('is-on', i.dataset.shot === key)); });
   const say = (title, text) => { $('b', name).textContent = `${cleared}/3`; $('span', name).textContent = title; note.textContent = text; fills.forEach((f, i) => f.style.setProperty('--fill', i < cleared ? '100%' : '0%')); };
@@ -31,9 +31,10 @@
     if (!three[0] || three.some((g) => g !== three[0])) return;
     busy = true; cleared += 1; slots.slice(row, row + 3).forEach((b) => b.classList.add('is-cleared'));
     say(cleared === 3 ? 'Spotless.' : 'Cleared', cleared === 3 ? 'Three shelves, no clock. Press play for another.' : `Three of ${GOODS[three[0]]}. ${3 - cleared} to go.`);
-    setTimeout(() => { for (let k = row; k < row + 3; k++) { shelf[k] = 0; slots[k].classList.remove('is-cleared'); } busy = false; draw(); }, still() ? 0 : 480);
+    clearing = setTimeout(() => { for (let k = row; k < row + 3; k++) { shelf[k] = 0; slots[k].classList.remove('is-cleared'); } busy = false; draw(); }, still() ? 0 : 480);
   };
   const open = () => {
+    clearTimeout(clearing); slots.forEach((b) => b.classList.remove('is-cleared'));
     round = (round + 1) % ROUNDS.length; shelf = ROUNDS[round].flat(); held = null; cleared = 0; busy = false;
     shots.forEach((i) => i.classList.toggle('is-on', i.dataset.shot === 'play')); set('play'); board.hidden = false; draw();
     say('Sort a shelf', 'Drag goods, or tap one and then an empty place.');
