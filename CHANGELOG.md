@@ -7,6 +7,7 @@ All notable changes to the Zero State public website are documented here.
 ### Product stages: HexWire and Slosh (2027-01-01)
 
 - Product pages move from the dossier to a product stage: the product's own title art, colours and a large real picture come first, with one thing to try. HexWire has a five-step tour of a real combat screen. Slosh plays its fifteen waters on a watch, recorded from the app's own water. Built with, Changelog and Roadmap are word for word as before.
+- Marigold Market, Noema, Pawl and J-Chain follow. Marigold Market has a small shelf to sort, made from the game's own goods. Noema opens on the live station and turns it through 360°, recorded from its WATCH page. Pawl shows four changes to a sample project and what Pawl 0.5.0 printed for each. J-Chain pages through its four published examples and shows eight of its homepage cast.
 - `npm test` now also checks product stages: status line on the first screen, a provenance row for each product's art, a 1,000 KB limit before the visitor does anything, no unused files, and scripts that make no requests and store nothing.
 
 ### Marigold Market is live (2026-12-26)

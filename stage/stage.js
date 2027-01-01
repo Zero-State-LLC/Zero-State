@@ -46,10 +46,11 @@ window.Stage = (() => {
   };
 
   const PLAY = 'M7 4v16l13-8z', PAUSE = 'M6 4h4v16H6zM14 4h4v16h-4z';
-  /* the .try control: step through items, and optionally play them in order */
+  /* the .try control: step through items, and optionally play them in order.
+     Playing stops when motion is paused, and waits while the stage is off screen. */
   const tour = (root, { items, show, seconds = 4, noun = 'step', start = 0 }) => {
     const bar = $('.try__bar', root), name = $('.try__name', root), note = $('.try__note', root), play = $('[data-play]', root), icon = play && $('path', play);
-    let at = start, playing = false, from = 0;
+    let at = start, playing = false, spent = 0, last = 0, shown = true, id = 0;
     if (bar) {
       bar.append(...items.map((it, i) => {
         const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', it.name);
@@ -61,17 +62,21 @@ window.Stage = (() => {
     const go = (i) => {
       at = (i + items.length) % items.length; const it = items[at];
       $('b', name).textContent = `${at + 1}/${items.length}`; $('span', name).textContent = it.name; note.textContent = it.note;
-      from = performance.now(); paint(0); show(at, it);
+      spent = 0; paint(0); show(at, it);
     };
     const label = () => { if (!play) return; play.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} every ${noun}`); icon.setAttribute('d', playing ? PAUSE : PLAY); };
     const stop = () => { playing = false; label(); paint(1); };
     const tick = (now) => {
-      if (!playing) return;
-      const k = Math.max(0, (now - from) / (seconds * 1000));
+      id = 0; if (!playing || !shown) return;
+      spent += Math.max(0, Math.min(100, now - last)); last = now;
+      const k = spent / (seconds * 1000);
       if (k >= 1) { if (at === items.length - 1) { stop(); return; } go(at + 1); } else paint(k);
-      requestAnimationFrame(tick);
+      wake();
     };
-    if (play) play.addEventListener('click', () => { if (playing) { stop(); return; } playing = true; label(); go(at === items.length - 1 ? 0 : at); requestAnimationFrame(tick); });
+    const wake = () => { if (!id && playing && shown) id = requestAnimationFrame(tick); };
+    if (play) play.addEventListener('click', () => { if (playing) { stop(); return; } playing = true; label(); go(at === items.length - 1 ? 0 : at); last = performance.now(); wake(); });
+    seen(root.closest('.stage') || root, (v) => { shown = v; last = performance.now(); wake(); });
+    onMotion(() => { if (playing && still()) stop(); });
     $('[data-prev]', root).addEventListener('click', () => { stop(); go(at - 1); });
     $('[data-next]', root).addEventListener('click', () => { stop(); go(at + 1); });
     label(); go(start);

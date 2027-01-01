@@ -1,0 +1,35 @@
+.marigold { --color-paper: #1d110b; --color-paper-2: #2a1910; --color-paper-3: #382317; --color-ink: #fff3df; --color-ink-2: #e3ccb0; --color-muted: #b79d82; --color-rule: #58402c; --color-rule-2: #36241a; --color-accent: #ffa63d; --color-accent-ink: #2a1200; --color-focus: #ffc069;
+  --p-signal: #ffa63d; --p-on-signal: #2a1200; --p-panel: #2c1b11; --p-radius: 18px; }
+.marigold .stage__backdrop { mask-image: linear-gradient(#000 70%, transparent); }
+.market { position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 40% 45%; opacity: 0.8; mask-image: linear-gradient(90deg, transparent, #000 55%); }
+.marigold .stage__title { margin: 0 0 var(--space-md) -1.5%; } .marigold .stage__title img { width: auto; height: clamp(11rem, 38svh, 21rem); }
+.marigold .stage__claim { font-weight: 500; max-width: 26ch; } .marigold .band__title { font-weight: 600; }
+.marigold .phone { background: linear-gradient(150deg, #8a6a4d, #2c1d13 30%, #1a100a 70%, #6b4f38); }
+.marigold .phone__screen { background: #c9c3ae; }
+.marigold .try__bar { grid-template-columns: repeat(3, 1fr); } .marigold .try__note { min-height: 1.35em; }
+.marigold .try__name b { color: #ffc27a; }
+
+/* the small shelf you can sort */
+.shelves { position: absolute; inset: 0; display: grid; grid-template-rows: auto repeat(4, minmax(0, 1fr)); padding: 13% 5% 9%; background: linear-gradient(#dcd0da, #cfcab8 34%, #c6c0a9); animation: shelves-in 320ms var(--ease-out); }
+.shelves[hidden] { display: none; }
+@keyframes shelves-in { from { opacity: 0; } }
+.shelves__tag { justify-self: center; align-self: center; display: grid; justify-items: center; padding: 0.35rem 1.1rem 0.45rem; border-radius: 99px; background: #fffaf1; color: #3a2416; font: 700 0.95rem/1.15 var(--font-body); text-align: center; }
+.shelves__tag span { color: #6d5544; font: 500 0.68rem/1.2 var(--font-body); }
+.shelf { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; padding: 0 2% 12px; }
+.shelf::after { content: ""; position: absolute; inset: auto 0 0; height: 11px; border: 1px solid #9c6d47; border-radius: 6px; background: #b98a61; box-shadow: 0 5px 0 rgb(122 84 56 / 0.42); }
+.slot { position: relative; display: grid; place-items: end center; height: 100%; min-height: 44px; padding: 0 4% 2px; border: 0; border-radius: 10px 10px 0 0; background: none; cursor: default; }
+.slot:has(img) { cursor: grab; touch-action: none; }
+.slot img { width: auto; max-width: 100%; height: auto; max-height: 88%; filter: drop-shadow(0 3px 2px rgb(60 36 20 / 0.28)); transition: translate 200ms var(--ease-out), scale 160ms var(--ease-out); user-select: none; }
+.slot.is-held img { translate: 0 -8px; scale: 1.1; } .slot img.is-dragged { position: relative; z-index: 5; transition: scale 160ms; cursor: grabbing; }
+.slot:has(.is-dragged) { z-index: 5; }
+.slot.is-open { cursor: pointer; } .slot.is-open::before { content: ""; position: absolute; inset: auto 14% 6px; aspect-ratio: 1; border: 2px dashed rgb(90 58 34 / 0.5); border-radius: 12px; }
+.slot:focus-visible { outline: 3px solid #7a3c00; outline-offset: -3px; }
+.slot.is-cleared img { animation: cleared 480ms var(--ease-out) both; }
+@keyframes cleared { 35% { scale: 1.28; opacity: 1; } 100% { scale: 0.3; opacity: 0; translate: 0 -22px; } }
+@media (prefers-reduced-motion: reduce) { .slot.is-cleared img, .shelves { animation: none; } } [data-motion="still"] :is(.slot.is-cleared img, .shelves) { animation: none; }
+
+/* one daylight band between the evening ones */
+.band--cream { --color-ink: #33200f; --color-ink-2: #5d4430; --color-rule: #dcc3a1; --p-signal: #98500a; background: #fbf0dd; color: var(--color-ink); }
+.marigold .trio__art { background: #e9d8bd; }
+.marigold .get { background: linear-gradient(90deg, var(--color-paper) 40%, #3a2012); }
+@media (max-width: 47.99rem) { .market { width: 100%; height: 62%; top: 20%; opacity: 0.5; mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent); } .marigold .stage__title { margin-left: 0; } .marigold .stage__title img { height: 11.5rem; } }

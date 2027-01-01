@@ -48,6 +48,9 @@
   const weigh = () => { pc.drawImage(glow, 0, 0, 16, 16); const d = pc.getImageData(0, 0, 16, 16).data; let s = 0; for (let i = 0; i < d.length; i += 16) s += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; const avg = s / (d.length / 16) / 255; veil = Math.max(0.26, Math.min(0.62, 0.66 - avg * 0.8)); };
 
   const use = (s) => { source = s; paint(); weigh(); paint(); };
+  /* the watch's clip runs only on screen; if it cannot play, the still of the chosen water shows instead */
+  const lost = (v) => { if (live !== v) { v.remove(); return; } live = null; $$('video', glass).forEach((x) => x.remove()); if (poster.complete) use(poster); };
+  const run = (v) => { if (onScreen && !still()) v.play().catch((e) => { if (e.name !== 'AbortError') lost(v); }); };
   const show = (i, m) => {
     mode = m; m.c.forEach((v, n) => root.style.setProperty(VARS[n], v)); root.style.setProperty('--color-accent', m.c[6]);
     $$('.water').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
@@ -58,7 +61,8 @@
     if (still()) { if (old) old.remove(); return; }
     const v = clip(m.id); v.className = 'is-coming'; glass.append(v); live = v;
     v.addEventListener('playing', () => { if (live !== v) return; v.className = ''; use(v); if (old) setTimeout(() => old.remove(), 450); }, { once: true });
-    play(v);
+    v.addEventListener('error', () => lost(v), { once: true });
+    run(v);
     /* a fast visitor can leave several clips behind; keep only the one fading out and the one coming in */
     $$('video', glass).forEach((x) => { if (x !== v && x !== old) x.remove(); });
   };
@@ -85,7 +89,7 @@
   });
   const wake = (a) => { if (!a.v) return; if (a.on && !still()) play(a.v); else a.v.pause(); };
 
-  const all = () => { acts.forEach((a) => { if (a.on && !a.v && !still()) { a.v = clip('act-' + a.box.dataset.act); a.box.append(a.v); } wake(a); }); if (!live) { if (!still()) show(MODES.indexOf(mode), mode); } else if (onScreen && !still()) play(live); else live.pause(); };
-  seen(hero, (v) => { onScreen = v; if (live) { if (v && !still()) play(live); else live.pause(); } });
+  const all = () => { acts.forEach((a) => { if (a.on && !a.v && !still()) { a.v = clip('act-' + a.box.dataset.act); a.box.append(a.v); } wake(a); }); if (!live) { if (!still()) show(MODES.indexOf(mode), mode); } else if (onScreen && !still()) run(live); else live.pause(); };
+  seen(hero, (v) => { onScreen = v; if (live) { if (v && !still()) run(live); else live.pause(); } });
   onMotion(all);
 })();
