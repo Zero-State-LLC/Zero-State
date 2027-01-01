@@ -2,6 +2,18 @@
 
 The current hand-off: latest review verdict and the next work order. Whoever finishes a slice or a review overwrites this file. Read it at the start of a session.
 
+## 2027-01-01 · Product stages for all twelve products (#123, #124, #125)
+
+**State.** The owner accepted `intent/2027-01-01-product-stages.md` ("Build all twelve"). On 2027-01-01 the owner said to merge them in order: #123 (shared layout, HexWire, Slosh) as `b4a4754`, #124 (Marigold Market, Noema, Pawl, J-Chain) as `e95288a`, then #125 (Waykin, PatchHive, PsyFi, Surveillance Survivor, Hollersports, BlackDog), which carries this note. GitHub Pages publishes each merge. A merge does not deploy the Ask worker, so its answers come from the old `workers/ask/knowledge.md` until the owner deploys it.
+
+**How a stage is made.** `design.md`, section Product stage. Shared code is `stage/stage.css` and `stage/stage.js`; each product has its own folder under `stage/`. `node scripts/stage-pages.js` checks them and is part of `npm test`. Where each picture came from is in `assets/PROVENANCE.md`.
+
+**Checks (2027-01-01, Chromium).** `npm test` passes for each branch in a clean LF checkout (a Windows CRLF checkout fails on line endings, on `main` too). All twelve pages at 320, 390, 834, 1440 and 2560 px: no sideways scrolling, main button on the first screen, no target under 24 px. axe clean at 390 and 1440 px. Pages read without JavaScript and hold still under reduced motion. Largest picture on a throttled phone profile (1.6 Mbps, 150 ms, 4x CPU, gzip, local server): 1.2 to 2.0 s. Not done: Lighthouse, a physical phone, Safari, Firefox, production.
+
+**Review.** Codex found six playback and round bugs after #123 merged; all six were reproduced in a browser and fixed, five in #124 (covering #123's pages too) and PsyFi's in #125. The browser tests for them are not in the repo.
+
+**For the owner.** Waykin has no sound: its audio rights are not cleared. PsyFi's recipe names that refer to substances are left out. Slosh shows clips, not its shader.
+
 ## 2026-12-05 · Live: the reference field (#98) and dynamism without live data (#99)
 
 **State.** Both merged by the owner and deployed by GitHub Pages: #98 as `9a7cadf`, #99 as `e882304`; CI, `pawl` and Pages green on `main` each time. Checked on https://zer0state.com the same day: the hero's live field, drift, status rail, map field, closing bookend, the struck ripple (clicked live), `field-signatures.js`, the 720 w catalogue images and the deferred analytics tag are all served.

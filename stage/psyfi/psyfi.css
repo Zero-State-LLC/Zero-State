@@ -1,0 +1,23 @@
+.psyfi { --color-paper: #060810; --color-paper-2: #0d111b; --color-paper-3: #161b28; --color-ink: #f5f3f8; --color-ink-2: #cdcad6; --color-muted: #a09eac; --color-rule: #383c4c; --color-rule-2: #1e2230; --color-accent: #f1c8ee; --color-accent-ink: #0c0812; --color-focus: #8fecf5;
+  --p-signal: #f1c8ee; --p-on-signal: #0c0812; --p-panel: rgb(8 10 18 / 0.72); --p-radius: 10px; --p-play-radius: 50%; }
+.psyfi :is(.cta--solid, .try__play) { transition: background-color 900ms, border-color 900ms; }
+/* the field is the first screen */
+.psyfi .stage { grid-template: "top" 1fr "low" auto / minmax(0, 1fr); align-content: end; justify-items: start; }
+.psyfi .stage__device { position: absolute; inset: 0; z-index: -1; display: block; grid-area: auto; align-self: auto; }
+.psyfi .stage__top { align-self: end; }
+.field-view { position: absolute; inset: 0; overflow: hidden; } .field-view :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 950ms linear; } .field-view .is-coming, .field-view video { opacity: 0; } .field-view video.is-on { opacity: 1; }
+.field-view::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(5 7 14 / 0.9), rgb(5 7 14 / 0.74) 34%, transparent 66%), linear-gradient(transparent 70%, var(--color-paper)), linear-gradient(rgb(6 8 16 / 0.6), transparent 16%); }
+.psyfi .stage__title { margin: var(--space-sm) 0 var(--space-md) -0.05em; font-weight: 600; font-size: clamp(4.8rem, 13vw, 12.5rem); line-height: 0.82; letter-spacing: -0.075em; }
+.psyfi .stage__claim { max-width: 21ch; } .psyfi .band__title { font-weight: 500; } .psyfi .try { width: 36rem; max-width: 100%; backdrop-filter: blur(10px); } .psyfi .stage :is(.stage__specs, .dossier__status) { color: var(--color-ink-2); }
+.wipe { --at: 50%; position: relative; margin: var(--space-xl) 0 0; aspect-ratio: 1440 / 780; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 14px; } .wipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .wipe__over { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.wipe__line { position: absolute; inset-block: 0; left: var(--at); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 24px rgb(0 0 0 / 0.7); } .wipe__line::after { content: "↔"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; color: #0a0c14; font-size: 1.1rem; }
+.wipe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .wipe:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.wipe figcaption { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; gap: 1rem; padding: 2.4rem 1.1rem 0.9rem; background: linear-gradient(transparent, rgb(5 7 14 / 0.88)); color: #fff; font: 500 var(--text-2xs)/1.4 var(--font-mono); pointer-events: none; } .wipe figcaption span:last-child { text-align: right; }
+.precise { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; margin-top: var(--space-xl); } .precise img { width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: 14px; } .precise dl { display: grid; } .precise dl div { padding: 1.05rem 0; border-top: 1px solid var(--color-rule-2); } .precise dt { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; } .precise dd { margin: 0.2rem 0 0; color: var(--color-ink-2); }
+@media (scripting: none) { .wipe figcaption { background: rgb(5 7 14 / 0.88); padding-top: 0.9rem; } }
+@media (prefers-reduced-motion: reduce) { .field-view :is(img, video) { transition: none; } }
+@media (max-width: 47.99rem) {
+  .psyfi .stage { grid-template: none; } .psyfi .stage__device { position: relative; z-index: 0; inset: auto; width: 100%; } .field-view { position: relative; inset: auto; width: calc(100% + 2 * var(--gutter)); aspect-ratio: 1 / 0.86; margin-inline: calc(var(--gutter) * -1); }
+  .field-view::after { background: linear-gradient(transparent 82%, var(--color-paper)), linear-gradient(var(--color-paper), transparent 14%); } .psyfi .stage__title { font-size: 5.6rem; } .psyfi .try { width: auto; }
+  .wipe { aspect-ratio: 1 / 1.05; } .precise { grid-template-columns: minmax(0, 1fr); }
+}

@@ -30,8 +30,10 @@
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/surveillance-survivor/surveillance-survivor.css">
 </head>
-<body class="obs">
+<body class="obs stage-page surveillance-survivor">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -44,37 +46,55 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-surveillance.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="surveillance" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-surveillance.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Satirical survivor roguelite</p>
-    <h1 class="page-title" id="page-title" data-load="1">Surveillance Survivor</h1>
-    <p class="dossier__lede" data-load="2">Stay untrackable. Break the grid.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__device" data-illustrative>
+    <img class="street" src="../stage/surveillance-survivor/street.webp" alt="Title art: a fog-bound San Francisco street of Victorian storefronts, trolley rails and camera masts, with the words Surveillance Survivor" width="1600" height="800" fetchpriority="high">
+    <canvas class="beams" aria-hidden="true"></canvas>
+    <div class="cross needs-js">
+      <div class="cross__hud"><p class="cross__meter"><span id="exposure">Exposure</span><span class="meter" role="meter" aria-labelledby="exposure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></span></p><p class="cross__note" aria-live="polite">Cross the street without being seen. Drag, or use the arrow keys.</p><button class="cross__again" type="button" hidden>Go again</button></div>
+      <input type="range" min="0" max="100" step="1" value="0" aria-label="Where you are heading, from the start to Extraction">
+      <p class="cross__ends"><span>Start</span><span>Illustrative, not the game</span><span>Extraction</span></p>
+    </div>
+  </div>
+  <div class="stage__top">
+    <h1 class="sr-only" id="page-title">Surveillance Survivor</h1>
+    <p class="stage__kicker">Satirical survivor roguelite</p>
+    <p class="stage__claim">Stay untrackable. Break the grid.</p>
     <p class="dossier__status" data-load="3">Active pre-alpha · simulator-ready · not release-ready</p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-surveillance"></use></svg></span>
-  </figure>
+  <div class="stage__low"><div class="stage__actions"><a class="cta cta--solid" href="#run">What a run is</a><a class="cta" href="#stands">Where it stands</a></div></div>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-surveillance.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/surveillance-survivor-hero-720.avif"><source srcset="../assets/products/surveillance-survivor-hero.webp" type="image/webp"><img src="../assets/products/surveillance-survivor-hero.png" alt="Surveillance Survivor title screen: a fog-bound San Francisco street of Victorian storefronts, trolley rails, and surveillance masts" width="1280" height="640" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>A satirical survivor roguelite about staying untrackable in a surveilled world.</p>
+
+<section class="band band--ruled" aria-labelledby="run">
+  <p class="band__label">One San Francisco level</p><h2 class="band__title" id="run">Paranoid slapstick, not horror realism.</h2>
+  <p class="band__lede">Three upgrades that last for the run. Runs aimed at five to eight minutes. A Daily Run where everyone gets the same seed.</p>
+  <div class="feeds"><article><div class="feed feed--mast" aria-hidden="true"></div><h3>Manage Exposure.</h3><p>Dodge the privatized cameras, or break them.</p></article><article><div class="feed feed--signals" aria-hidden="true"></div><h3>Survive the escalation.</h3><p>Some cameras call in reinforcements.</p></article><article><div class="feed feed--mural" aria-hidden="true"></div><h3>Beat the Algorithmic Moderate.</h3><p>It stands between you and the way out.</p></article><article><div class="feed feed--rails" aria-hidden="true"></div><h3>Reach Extraction.</h3><p>Leave through a temporary Blind Spot.</p></article></div>
+  <p class="feeds__note">Pictures are details of the title art.</p>
+</section>
+
+<section class="band band--ruled notes" aria-labelledby="stands">
+  <h2 class="sr-only" id="stands">Where Surveillance Survivor stands</h2>
+  <section aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>A satirical survivor roguelite about staying untrackable in a surveilled world.</p>
         <p>Pre-alpha: playable in simulator, not a public release yet.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Tone is paranoid slapstick, not horror realism. The game is being rebuilt as a single polished San Francisco level: manage Exposure, survive escalating enforcement, defeat the Algorithmic Moderate, and reach Extraction, with three run-local upgrades. It runs on iPhone (iOS 18+, landscape) with a deterministic 60 Hz Swift core that owns game truth; SpriteKit projects state; SwiftUI supplies the shell.</p>
+  <section aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Tone is paranoid slapstick, not horror realism. The game is being rebuilt as a single polished San Francisco level: manage Exposure, survive escalating enforcement, defeat the Algorithmic Moderate, and reach Extraction, with three run-local upgrades. It runs on iPhone (iOS 18+, landscape) with a deterministic 60 Hz Swift core that owns game truth; SpriteKit projects state; SwiftUI supplies the shell.</p>
         <p>Physical-device acceptance and App Store owner fields remain open—do not describe the project as release-ready.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Swift</b><span>language for the game rules and the app</span></li><li><b>SpriteKit</b><span>draws the city, characters and effects</span></li><li><b>SwiftUI</b><span>title screen, settings and results screens</span></li><li><b>iOS on iPhone</b><span>iOS 18 or later, played in landscape</span></li><li><b>Core Haptics</b><span>vibration feedback for hits and warnings</span></li><li><b>VoiceOver</b><span>reads results, tutorial and captions aloud</span></li><li><b>GitHub Spec Kit</b><span>method for writing the specifications before code</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Swift</b><span>language for the game rules and the app</span></li><li><b>SpriteKit</b><span>draws the city, characters and effects</span></li><li><b>SwiftUI</b><span>title screen, settings and results screens</span></li><li><b>iOS on iPhone</b><span>iOS 18 or later, played in landscape</span></li><li><b>Core Haptics</b><span>vibration feedback for hits and warnings</span></li><li><b>VoiceOver</b><span>reads results, tutorial and captions aloud</span></li><li><b>GitHub Spec Kit</b><span>method for writing the specifications before code</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-11">November 2026</time></h3><ul role="list"><li>The final boss now finds its way around buildings instead of getting caught on corners.</li><li>A LETHAL THREAT warning now flags incoming attacks that would end your run.</li><li>One enemy&#x27;s mines are now drawn as a clear ring that is easier to spot.</li></ul></div>
           <div><h3><time datetime="2026-10">October 2026</time></h3><ul role="list"><li>Stealth pass finished with a Captain Court climax, medals and a reward for a quiet approach.</li><li>Fixed touch controls in release builds and repaired combat feedback so hits read clearly.</li><li>New Court rehearsal lets players practise the final boss fight directly.</li><li>VoiceOver now reads results, tutorial and captions, and results fit larger text sizes.</li></ul></div>
           <div><h3><time datetime="2026-09">September 2026</time></h3><ul role="list"><li>The iPhone app ran for the first time, with original art, music, a title screen and settings.</li><li>Game-feel pass added hit-stop, screen shake and clearer impact effects.</li><li>Enemies can start unaware and be struck first, and chosen Cameras now call in reinforcements.</li><li>Runs retargeted to five to eight minutes, plus a Daily Run with a shared seed, ghost and run card.</li></ul></div>
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>Reboot began: the game was narrowed to one polished San Francisco level, specified before coding.</li><li>New game core built with Exposure, destructible Cameras, three upgrades, the boss fight and Extraction.</li></ul></div>
           <div><h3><time datetime="2026-07">July 2026</time></h3><ul role="list"><li>First prototype on iPhone: an on-screen thumbstick, a steady game clock and a SpriteKit scene.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Testing on a real iPhone and recorded playtests are still needed before the level is called finished.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Finishing the player character&#x27;s art and animation comes first, then the enemy art.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>More cities would only be considered after this first level passes its quality gates.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Testing on a real iPhone and recorded playtests are still needed before the level is called finished.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Finishing the player character&#x27;s art and animation comes first, then the enemy art.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>More cities would only be considered after this first level passes its quality gates.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -85,5 +105,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/surveillance-survivor/surveillance-survivor.js" defer></script>
 </body>
 </html>

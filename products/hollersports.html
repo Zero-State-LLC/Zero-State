@@ -30,8 +30,10 @@
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/hollersports/hollersports.css">
 </head>
-<body class="obs">
+<body class="obs stage-page hollersports">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -44,37 +46,51 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-hollersports.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="hollersports" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-hollersports.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Deterministic sports analysis</p>
-    <h1 class="page-title" id="page-title" data-load="1">Hollersports</h1>
-    <p class="dossier__lede" data-load="2">A deterministic, provenance-tracked sports analytics engine that prevents slate leakage and produces reproducible outputs.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__device"><img class="stadium" src="../stage/hollersports/stadium.webp" alt="HollerSports brand art: a basketball, a football, a soccer ball and a baseball around the HollerSports wordmark on a floodlit field" width="1600" height="900" fetchpriority="high"></div>
+  <div class="stage__top">
+    <h1 class="sr-only" id="page-title">Hollersports</h1>
+    <p class="stage__kicker">Deterministic sports analysis</p>
+    <p class="stage__claim">Same games in. Same answers out.</p>
     <p class="dossier__status" data-load="3">On hold · v0.5.0 advisory beta</p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-hollersports"></use></svg></span>
-  </figure>
+  <div class="stage__low"><div class="stage__actions"><a class="cta cta--solid" href="#print">Change an input</a><a class="cta" href="#rules">How a slate stays clean</a></div></div>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-hollersports.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/hollersports-hero-720.avif"><source srcset="../assets/products/hollersports-hero.webp" type="image/webp"><img src="../assets/products/hollersports-hero.jpg" alt="HollerSports brand art — stadium floor with basketball, football, soccer, and baseball" width="1672" height="941" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Hollersports is a deterministic sports analysis engine that isolates every slate and fingerprints its inputs.</p>
+
+<section class="band band--ruled" aria-labelledby="print">
+  <p class="band__label">Provenance</p><h2 class="band__title" id="print">Change one input. The fingerprint changes.</h2>
+  <p class="band__lede">Hollersports fingerprints what goes into every slate, so a result can be traced and repeated. Here is the idea with three inputs: change one, then change it back.</p>
+  <div class="lab" data-illustrative>
+    <div class="lab__in needs-js"><div class="pick"><span id="pick-sport">Games</span><div class="views" data-key="sport" role="group" aria-labelledby="pick-sport"><button type="button" data-view="basketball" aria-pressed="true">Basketball</button><button type="button" data-view="football" aria-pressed="false">Football</button><button type="button" data-view="soccer" aria-pressed="false">Soccer</button><button type="button" data-view="baseball" aria-pressed="false">Baseball</button></div></div><div class="pick"><span id="pick-dataset">Dataset</span><div class="views" data-key="dataset" role="group" aria-labelledby="pick-dataset"><button type="button" data-view="A" aria-pressed="true">Set A</button><button type="button" data-view="B" aria-pressed="false">Set B</button></div></div><div class="pick"><span id="pick-calibration">Calibration</span><div class="views" data-key="calibration" role="group" aria-labelledby="pick-calibration"><button type="button" data-view="discard" aria-pressed="true">Discard</button><button type="button" data-view="opt-in" aria-pressed="false">Opt in</button></div></div></div>
+    <div class="lab__out"><ol class="tiles" role="list" aria-hidden="true"><li style="--v:0.008">02</li><li style="--v:0.384">62</li><li style="--v:0.004">01</li><li style="--v:0.678">ad</li><li style="--v:0.165">2a</li><li style="--v:0.145">25</li><li style="--v:0.020">05</li><li style="--v:0.282">48</li><li style="--v:0.957">f4</li><li style="--v:0.267">44</li><li style="--v:0.337">56</li><li style="--v:0.408">68</li><li style="--v:0.235">3c</li><li style="--v:0.588">96</li><li style="--v:0.859">db</li><li style="--v:0.490">7d</li><li style="--v:0.259">42</li><li style="--v:0.016">04</li><li style="--v:0.467">77</li><li style="--v:0.757">c1</li><li style="--v:0.706">b4</li><li style="--v:0.647">a5</li><li style="--v:0.522">85</li><li style="--v:0.573">92</li><li style="--v:0.475">79</li><li style="--v:0.502">80</li><li style="--v:0.333">55</li><li style="--v:0.714">b6</li><li style="--v:0.133">22</li><li style="--v:0.024">06</li><li style="--v:0.380">61</li><li style="--v:0.659">a8</li></ol><p class="lab__input"><code>{&quot;calibration&quot;:&quot;discard&quot;,&quot;dataset&quot;:&quot;A&quot;,&quot;sport&quot;:&quot;basketball&quot;}</code></p><p class="lab__hash"><code>026201ad2a250548f44456683c96db7d420477c1b4a58592798055b6220661a8</code></p></div>
+    <div class="lab__log"><p class="lab__say" aria-live="polite">Run 1. This is the starting fingerprint.</p><ol role="list"><li><b>Run 1</b><span>Basketball, Set A, Discard</span><code>026201ad2a</code></li></ol></div>
+  </div>
+  <p class="lab__note">Illustrative: a plain SHA-256 of the line shown, worked out in your browser. It is not the engine, and it makes no predictions.</p>
+</section>
+
+<section class="band band--ruled" aria-labelledby="rules">
+  <p class="band__label">No silent bleed between runs</p><h2 class="band__title" id="rules">How a slate stays clean.</h2>
+  <div class="balls"><article><div class="ball ball--basketball" aria-hidden="true"></div><h3>State isolation</h3><p>Every slate starts from <code>init_new_slate_state</code> with no artifacts from previous runs.</p></article><article><div class="ball ball--football" aria-hidden="true"></div><h3>Provenance</h3><p>Inputs and intermediate artifacts are fingerprinted, so analysis can be audited end to end.</p></article><article><div class="ball ball--soccer" aria-hidden="true"></div><h3>Input validation</h3><p>State is checked against the current games, datasets and provider before processing, so stale state cannot be reused by accident.</p></article><article><div class="ball ball--baseball" aria-hidden="true"></div><h3>Controlled calibration</h3><p>Cross-slate calibration is opt-in and explicit. The default is discard, not silent merge.</p></article></div>
+  <p class="band__lede">A companion feedback loop can ingest expected outcomes and game results, compute residuals, and update model priors with append-only ledgers. Engine architecture and validation live in the product repository.</p>
+</section>
+
+<section class="band band--ruled notes" aria-label="What Hollersports is">
+  <section aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Hollersports is a deterministic sports analysis engine that isolates every slate and fingerprints its inputs.</p>
         <p>Same games and inputs produce the same outputs — no silent bleed between runs.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p><strong>State isolation.</strong> Every slate starts from <code>init_new_slate_state</code> with no artifacts from previous runs.</p>
-        <p><strong>Provenance.</strong> Inputs and intermediate artifacts are fingerprinted—source games and datasets, category, game context, and calibration—so analysis can be audited end to end.</p>
-        <p><strong>Input validation.</strong> Before processing, state is asserted against the current games, datasets, and provider so stale state cannot be reused by accident.</p>
-        <p><strong>Controlled calibration.</strong> Cross-slate calibration is opt-in and explicit; the default is discard, not silent merge.</p>
-        <p>A companion feedback loop can ingest expected outcomes and game results, compute residuals, and update model priors with append-only ledgers. Engine architecture and validation live in the product repository.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Python</b><span>the analysis engine and command-line tools</span></li><li><b>FastAPI</b><span>the local web service behind the workbench</span></li><li><b>Pydantic</b><span>checks that every data record is well-formed</span></li><li><b>JSON Schema</b><span>published formats for every data record</span></li><li><b>Next.js and React</b><span>the local operator workbench in the browser</span></li><li><b>TypeScript</b><span>the workbench interface code</span></li><li><b>ESPN public scoreboards</b><span>free game schedules and final scores</span></li><li><b>pytest</b><span>the automated test suite</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Python</b><span>the analysis engine and command-line tools</span></li><li><b>FastAPI</b><span>the local web service behind the workbench</span></li><li><b>Pydantic</b><span>checks that every data record is well-formed</span></li><li><b>JSON Schema</b><span>published formats for every data record</span></li><li><b>Next.js and React</b><span>the local operator workbench in the browser</span></li><li><b>TypeScript</b><span>the workbench interface code</span></li><li><b>ESPN public scoreboards</b><span>free game schedules and final scores</span></li><li><b>pytest</b><span>the automated test suite</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>Added a first-run age and paper-only acknowledgment, plus privacy, terms and responsible-gambling pages.</li><li>Redesigned the local workbench around Today, Paper book and Health views.</li><li>Froze v0.5.0 advisory beta for field testing, with a repeatable field-test check and receipt.</li><li>Released the v0.3.0 advisory beta: replayable sample game days, free public scores and paper-only simulation.</li></ul></div>
           <div><h3><time datetime="2025-12">December 2025</time></h3><ul role="list"><li>Added a feedback loop that compares expected outcomes with game results and keeps append-only records.</li><li>Every game day now starts from a clean state, so nothing carries over between runs.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Publish the analysis engine as an installable Python package.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Publish the analysis engine as an installable Python package.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -85,5 +101,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/hollersports/hollersports.js" defer></script>
 </body>
 </html>
