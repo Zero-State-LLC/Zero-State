@@ -51,8 +51,10 @@
 }
 </script>
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/hexwire/hexwire.css">
 </head>
-<body class="obs">
+<body class="obs stage-page hexwire">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -65,42 +67,92 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-hexwire.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="hexwire" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-hexwire.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Tactical cyberpunk hex-grid RPG</p>
-    <h1 class="page-title" id="page-title" data-load="1">HexWire</h1>
-    <p class="dossier__lede" data-load="2">Every action trades power for exposure.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__backdrop" aria-hidden="true"><img class="city" src="../stage/hexwire/city-dim.webp" alt="" width="560" height="902" fetchpriority="high"><canvas class="hexfloor"></canvas></div>
+  <div class="stage__top">
+    <p class="stage__kicker">Tactical cyberpunk RPG <i></i> iPhone and iPad</p>
+    <h1 class="stage__title" id="page-title"><img src="../stage/hexwire/logo.webp" alt="HexWire. Four runners, one wire, no witnesses." width="825" height="368" fetchpriority="high"></h1>
+    <p class="stage__claim">Every action trades power for exposure.</p>
+    <p class="stage__lede">HexWire is a tactical cyberpunk hex-grid RPG for iPhone and iPad.</p>
     <p class="dossier__status" data-load="3"><span class="live-tag">LIVE</span> Out now on the App Store · iPhone and iPad · $3.99</p>
-    <p data-load="3"><a class="appstore-badge" href="https://apps.apple.com/us/app/hexwire/id6800604898" target="_blank" rel="noopener noreferrer"><img src="../assets/brand/app-store-badge-black-us.svg" alt="Download on the App Store" width="143" height="48"></a></p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-hexwire"></use></svg></span>
-  </figure>
+  <div class="stage__device">
+    <div class="phones">
+      <button class="peek peek--l" type="button" data-view="roster" aria-label="Show the runner roster"><img src="../stage/hexwire/roster-660.webp" alt="" width="660" height="1434" loading="lazy"></button>
+      <button class="peek peek--r" type="button" data-view="market" aria-label="Show the black market"><img src="../stage/hexwire/market-660.webp" alt="" width="660" height="1434" loading="lazy"></button>
+      <div class="phone"><div class="phone__screen"><div class="phone__world">
+        <img class="is-on" data-shot="combat" src="../stage/hexwire/combat-660.webp" srcset="../stage/hexwire/combat-660.webp 660w, ../stage/hexwire/combat-1320.webp 1320w" sizes="(max-width: 47.99rem) 300px, 640px" alt="HexWire combat: four runners face drones and a guard outside a locked AI core vault" width="1320" height="2868">
+        <img data-shot="roster" src="../stage/hexwire/roster-660.webp" alt="Runner roster: Raze, Sable, Cipher and Lyra" width="660" height="1434" loading="lazy">
+        <img data-shot="runs" src="../stage/hexwire/runs-660.webp" alt="Mission select with heat, pay and risk" width="660" height="1434" loading="lazy">
+        <img data-shot="market" src="../stage/hexwire/market-660.webp" alt="Black market cyberware for sale in nuyen" width="660" height="1434" loading="lazy">
+        <img data-shot="gauntlet" src="../stage/hexwire/gauntlet-660.webp" alt="Endless Gauntlet and side contracts" width="660" height="1434" loading="lazy">
+        <span class="phone__ring" aria-hidden="true"></span>
+      </div></div></div>
+    </div>
+    <div class="views" role="group" aria-label="Game screens"><button type="button" data-view="combat" aria-pressed="true">Combat</button><button type="button" data-view="roster" aria-pressed="false">Runners</button><button type="button" data-view="runs" aria-pressed="false">Runs</button><button type="button" data-view="market" aria-pressed="false">Market</button><button type="button" data-view="gauntlet" aria-pressed="false">Gauntlet</button></div>
+  </div>
+  <div class="stage__low">
+    <div class="try" role="group" aria-label="Board tour">
+      <button class="try__play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div aria-live="polite"><p class="try__name"><b>0:21</b><span>Read the board</span></p><p class="try__note">Five parts of one turn, on the real combat screen.</p></div>
+      <div class="try__steps"><button class="try__step" type="button" data-prev aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="try__step" type="button" data-next aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="try__bar"><button type="button" aria-label="Part 1"><span></span></button><button type="button" aria-label="Part 2"><span></span></button><button type="button" aria-label="Part 3"><span></span></button><button type="button" aria-label="Part 4"><span></span></button><button type="button" aria-label="Part 5"><span></span></button></div>
+    </div>
+    <div class="stage__actions"><a class="appstore-badge" href="https://apps.apple.com/us/app/hexwire/id6800604898" target="_blank" rel="noopener noreferrer"><img src="../assets/brand/app-store-badge-black-us.svg" alt="Download on the App Store" width="143" height="48"></a><a class="cta" href="#runners">Meet the runners</a></div>
+    <p class="stage__specs">Single-player <i></i> Fully offline <i></i> No ads, no accounts</p>
+  </div>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-hexwire.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/hexwire-hero-720.avif"><source srcset="../assets/products/hexwire-hero.webp" type="image/webp"><img src="../assets/products/hexwire-hero.png" alt="HexWire title splash art" width="853" height="1844" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>HexWire is a tactical cyberpunk hex-grid RPG for iPhone and iPad.</p>
-        <p>Power costs exposure. Four runner roles, authored missions, and a pressure-driven combat loop.</p>
-        <p class="product-loop"><strong>Signal → Power → Trace → Escalation → Lay Low → Tempo Tradeoff.</strong></p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Tactical cyberpunk hex-grid RPG for iPhone and iPad. Power costs exposure; four runner roles, authored missions, and a pressure-driven combat loop.</p>
+
+<section class="band band--ruled" aria-labelledby="loop">
+  <p class="band__label">The loop</p><h2 class="band__title" id="loop">Power costs exposure.</h2>
+  <ol class="loop" role="list" aria-label="Signal → Power → Trace → Escalation → Lay Low → Tempo Tradeoff"><li style="--c:var(--p-signal)">Signal</li><li style="--c:var(--lyra)">Power</li><li style="--c:var(--cipher)">Trace</li><li style="--c:var(--raze)">Escalation</li><li style="--c:var(--sable)">Lay low</li><li style="--c:var(--p-signal)">Tempo tradeoff</li></ol>
+</section>
+
+<section class="band band--ruled" aria-labelledby="runners">
+  <p class="band__label">The crew</p><h2 class="band__title" id="runners">Four runners. One wire.</h2>
+  <div class="runners">
+    <article class="runner" style="--c:var(--raze)"><img src="../stage/hexwire/runner-raze.webp" alt="" width="420" height="420" loading="lazy"><div><h3>Raze</h3><p>Street samurai</p><p>Katana</p></div></article>
+    <article class="runner" style="--c:var(--sable)"><img src="../stage/hexwire/runner-sable.webp" alt="" width="420" height="420" loading="lazy"><div><h3>Sable</h3><p>Combat mage</p><p>Stunball</p></div></article>
+    <article class="runner" style="--c:var(--cipher)"><img src="../stage/hexwire/runner-cipher.webp" alt="" width="420" height="420" loading="lazy"><div><h3>Cipher</h3><p>Decker</p><p>Monoblade</p></div></article>
+    <article class="runner" style="--c:var(--lyra)"><img src="../stage/hexwire/runner-lyra.webp" alt="" width="420" height="420" loading="lazy"><div><h3>Lyra</h3><p>Face</p><p>SMG</p></div></article>
+  </div>
+</section>
+
+<section class="band band--ruled" aria-labelledby="inside">
+  <p class="band__label">Between fights</p><h2 class="band__title" id="inside">The city keeps score.</h2>
+  <div class="trio">
+    <article><div class="trio__art"><img src="../stage/hexwire/card-runs.webp" alt="Mission list with rank, pay and difficulty" width="900" height="798" loading="lazy"></div><h3>Pick the run.</h3><p>A four-fight prologue, six story missions, side contracts and an arena. Faction heat follows you from one to the next.</p></article>
+    <article><div class="trio__art"><img src="../stage/hexwire/card-market.webp" alt="Cyberware list with prices in nuyen" width="900" height="798" loading="lazy"></div><h3>Spend the nuyen.</h3><p>Your money persists. Buy black-market access and cyberware, and carry both into the next mission.</p></article>
+    <article><div class="trio__art"><img src="../stage/hexwire/card-gauntlet.webp" alt="Endless Gauntlet entry above side contracts" width="900" height="798" loading="lazy"></div><h3>Go again.</h3><p>An Endless Gauntlet, seeded replay rerolls and New Game+ scaling keep the board changing after the story ends.</p></article>
+  </div>
+</section>
+
+<section class="band band--ruled get" aria-labelledby="get">
+  <img class="get__art" src="../stage/hexwire/city.webp" alt="" width="853" height="1374" loading="lazy">
+  <div><p class="band__label">Out now on the App Store</p><h2 class="band__title" id="get">Play HexWire.</h2><p class="band__lede">$3.99, once. Single-player and fully offline, with no ads and no accounts.</p>
+  <div class="stage__actions"><a class="appstore-badge" href="https://apps.apple.com/us/app/hexwire/id6800604898" target="_blank" rel="noopener noreferrer"><img src="../assets/brand/app-store-badge-black-us.svg" alt="Download on the App Store" width="143" height="48"></a><a class="cta" href="../media/hexwire.html">Media kit</a></div></div>
+</section>
+
+<section class="band band--ruled notes" aria-label="More about HexWire">
+  <section aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Tactical cyberpunk hex-grid RPG for iPhone and iPad. Power costs exposure; four runner roles, authored missions, and a pressure-driven combat loop.</p>
         <p>The campaign includes a persistent economy with nuyen, black-market access, and cyberware; faction heat between missions; seeded replay rerolls; an endless gauntlet; and New Game+ scaling.</p>
         <p>Live on the App Store as a one-time $3.99 purchase. Single-player and fully offline, with no ads and no accounts. The launch build includes a four-fight prologue, six story missions, side contracts, an arena, an Endless Gauntlet, and a Codex that shows the dice math.</p>
         <p>GameState is the single gameplay authority. UI and SpriteKit layers emit intents and render from state.</p></div></section>
+</section>
 
-<section class="dossier__section" aria-labelledby="s-get"><h2 id="s-get">Where to get it</h2><div class="dossier__body"><p>HexWire is live now. It is a one-time $3.99 purchase on the App Store for iPhone and iPad. It is single-player and fully offline, with no ads and no accounts.</p>
-        <p>The launch build is single-player and fully offline. Buy it here: <a href="https://apps.apple.com/us/app/hexwire/id6800604898" target="_blank" rel="noopener noreferrer">apps.apple.com/us/app/hexwire/id6800604898</a>.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Swift</b><span>language the whole game is written in</span></li><li><b>SwiftUI</b><span>menus, roster and mission screens</span></li><li><b>SpriteKit</b><span>draws the hex-grid battles and characters</span></li><li><b>iOS</b><span>the page lists iPhone and iPad; live on the App Store</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Swift</b><span>language the whole game is written in</span></li><li><b>SwiftUI</b><span>menus, roster and mission screens</span></li><li><b>SpriteKit</b><span>draws the hex-grid battles and characters</span></li><li><b>iOS</b><span>the page lists iPhone and iPad; live on the App Store</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-10">October 2026</time></h3><ul role="list"><li>HexWire 1.0.0 released on the App Store as a one-time purchase.</li><li>Version 1.0.0 prepared, with the final release checks written down.</li></ul></div>
           <div><h3><time datetime="2026-09">September 2026</time></h3><ul role="list"><li>The roster now shows each runner&#x27;s role and portrait.</li></ul></div>
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>Added a playable prologue with a guided tutorial and a Codex that shows the dice math.</li></ul></div>
           <div><h3><time datetime="2026-07">July 2026</time></h3><ul role="list"><li>Side-contract board and a pool of twenty arenas added for replay runs.</li><li>All six story missions verified playable from start to finish.</li><li>Endless Gauntlet, seeded replays and faction heat between missions added.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p>No public roadmap yet.</p></div></section>
-<nav class="dossier__back" aria-label="Return"><p><a href="../media/hexwire.html">Media kit ↗</a> · <a href="../index.html#evidence">All projects ↖</a></p></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p>No public roadmap yet.</p></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../media/hexwire.html">Media kit ↗</a><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -112,5 +164,6 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/hexwire/hexwire.js" defer></script>
 </body>
 </html>

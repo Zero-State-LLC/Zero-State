@@ -1,0 +1,34 @@
+.slosh { --color-paper: #030c19; --color-paper-2: #061628; --color-paper-3: #091f35; --color-ink: #f3faff; --color-ink-2: #bdd0dd; --color-muted: #93a9b8; --color-rule: #2b3f52; --color-rule-2: #142638; --color-accent: #acd6f5; --color-accent-ink: #02101d; --color-focus: #bfe4ff;
+  --p-signal: #acd6f5; --p-on-signal: #02101d; --p-panel: #071a2e; --p-radius: 16px; }
+.slosh .stage__backdrop { mask-image: linear-gradient(#000 60%, transparent); }
+.glow { opacity: 0.62; filter: blur(46px) saturate(1.25); scale: 1.2; }
+.stage__backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-paper) 8%, color-mix(in srgb, var(--color-paper) 82%, transparent) 46%, color-mix(in srgb, var(--color-paper) 25%, transparent) 100%); transition: background 700ms; }
+.lettering { position: relative; display: block; width: min(100%, 36rem); aspect-ratio: 1 / 0.34; color: var(--p-signal); font: 800 clamp(5rem, 13vw, 11rem)/1 var(--font-display); letter-spacing: -0.055em; }
+.lettering canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .is-wet .lettering { color: transparent; }
+.slosh .stage__title { margin-block: var(--space-sm) var(--space-md); }
+.slosh .band__title { font-weight: 700; } .slosh .stage__claim { font-weight: 500; }
+.slosh .try__note { min-height: 1.35em; } .slosh .try__play svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; width: 1.5rem; height: 1.5rem; }
+.try__bar { gap: 3px; }
+
+.watch { position: relative; display: grid; justify-items: center; width: min(74%, 47svh, 25rem); }
+.watch__band { width: 66%; height: clamp(2.2rem, 8svh, 5rem); background: linear-gradient(90deg, #0b0e12, #262c34 22%, #1b2026 78%, #090b0e); } .watch__band:first-child { border-radius: 14px 14px 0 0; mask-image: linear-gradient(transparent, #000 70%); } .watch__band:last-child { border-radius: 0 0 14px 14px; mask-image: linear-gradient(#000 30%, transparent); }
+.watch__case { position: relative; width: 100%; aspect-ratio: 416 / 496; padding: 5.2%; border-radius: 25%/21%; background: linear-gradient(145deg, #7d8791, #2a3037 22%, #14181c 62%, #565f69); box-shadow: 0 0 0 1px #000, 0 40px 90px -30px #000, 0 0 120px -10px color-mix(in srgb, var(--p-signal) 42%, transparent); }
+.watch__case::after { content: ""; position: absolute; right: -3.4%; top: 24%; width: 4%; height: 15%; border-radius: 0 5px 5px 0; background: repeating-linear-gradient(#59616a 0 2px, #1b2025 2px 4px); }
+.watch__glass { position: relative; overflow: hidden; width: 100%; height: 100%; border: 5px solid #000; border-radius: 22%/18.5%; background: #000; }
+.watch__glass img, .watch__glass video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 400ms; } .watch__glass .is-coming, .water .is-coming { opacity: 0; }
+.watch__glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgb(255 255 255 / 0.13), transparent 34%); }
+
+.waters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.6rem, 1.3vw, 1rem); margin-top: var(--space-xl); }
+.water { position: relative; display: block; overflow: hidden; padding: 0; border: 1px solid var(--color-rule-2); border-radius: 16px; background: var(--color-paper-2); color: var(--color-ink); text-align: left; cursor: pointer; transition: border-color var(--dur-short), translate var(--dur-long) var(--ease-out); }
+.water:hover { translate: 0 -4px; } .water[aria-pressed="true"] { border-color: var(--p-signal); }
+.water video, .water img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.78; object-fit: cover; } .water video { position: absolute; inset: 0 0 auto; transition: opacity 250ms; }
+.water span { display: block; padding: 0.7rem 0.85rem 0.8rem; font-weight: 600; font-size: 0.95rem; line-height: 1.25; } .water small { display: block; margin-top: 0.15rem; color: var(--color-ink-2); font: 400 0.8rem/1.3 var(--font-body); }
+.slosh .trio__art { border-radius: 24px; } .slosh .trio__art { position: relative; } .slosh .trio__art video { position: absolute; inset: 0; object-position: center; }
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.places li { padding: 1.1rem 1rem 1.2rem 0; font-size: clamp(1.15rem, 0.9rem + 1vw, 1.7rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; } .places li + li { padding-left: 1.2rem; border-left: 1px solid var(--color-rule); }
+@media (max-width: 61.99rem) { .waters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 74.99rem) { .slosh .try__bar { display: none; } }
+@media (max-width: 47.99rem) { .waters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .water:last-child { grid-column: 1 / -1; } .water:last-child :is(video, img) { aspect-ratio: 1 / 0.42; } .watch { width: min(66%, 17rem); } .watch__band { height: 2.4rem; } .places { grid-template-columns: minmax(0, 1fr); } .places li, .places li + li { padding: 0.8rem 0; border-left: 0; border-bottom: 1px solid var(--color-rule); } }
+
+/* claims about live water only appear once the water is actually running */
+.slosh:not(.is-wet) .when-wet { display: none; }

@@ -448,6 +448,8 @@ for (const file of officialFiles) {
 // Collaborators: data file is valid, generated cards are in sync, and every page links the section.
 for (const message of require('./collaborators.js').verify(root)) fail('collaborators.html', message.replace(/^collaborators\.html: /, ''));
 for (const message of require('./collaborators.test.js').run()) fail('scripts/collaborators.test.js', message);
+// Product stages: shared layout, status line first, first-load budget, provenance, scripts that stay local.
+for (const message of require('./stage-pages.js').verify(root)) { const i = message.indexOf(': '); fail(message.slice(0, i), message.slice(i + 2)); }
 // Ask Zero State: knowledge file is current, covers every home-page project, and carries nothing private.
 for (const message of require('./ask-knowledge.js').verify(root)) fail('workers/ask/knowledge.md', message.replace(/^workers\/ask\/knowledge\.md: /, ''));
 // Ask Zero State: Worker unit tests (node:test): spend ledger, per-visitor limits, products-only scope.

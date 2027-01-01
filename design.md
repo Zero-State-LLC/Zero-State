@@ -24,7 +24,8 @@ Graphics are symbolic, never literal. `assets/glyphs.svg` holds one symbol per p
 ## Macrostructure family
 
 - **Home**: Map / Diagram. Hero: the field *is* the hero — full-bleed, origin on the headline's full stop, a soft paper veil under the lede and doors, a vignette and a fade into the next section; the mark stands in the world, in 3D where the device allows; nav N10 floating-on-scroll morph; footer Ft5 statement. Rhythm: field (intense) → method, a pinned three-beat chapter on wide screens (calm → turbulent → settled) → orbital map (dense) → local intelligence (practical) → supported by (quiet) → principles (a static field frame, still) → closing (quiet).
-- **Product, skill, client, community, media kit**: a dossier — the entry's signature field around its glyph beside the title, the evidence image framed by rules beneath, then the story.
+- **Product**: a product stage (see § Product stage): the product's own title art, colours and a real picture of it first, one thing to try, short sections from real material, then the record.
+- **Skill, client, community, media kit**: a dossier — the entry's signature field around its glyph beside the title, the evidence image framed by rules beneath, then the story.
 - **Work**: the field index (every entry as its field, built from the catalogue by `work-index.js`), then the plain catalogue (symbol, posture, evidence for every entry, grouped with a sticky group head on desktop). Products, clients, community and skills stay in separate groups; inside a group every entry has the same tile size (no featured claim).
 - **Local intelligence**: an illustrative walkthrough of one request (diagram + stepper), then a Long Document with a quiet rail.
 - **Philosophy, about, contact, legal**: Long Document with a quiet rail (an on-this-page list when a page has four or more sections).
@@ -48,7 +49,21 @@ Neutrals are tinted toward the anchor hue; no pure black or white. The accent st
 
 **Portfolio group colours** (owner decision, 2026-12-04): products `--color-group-products` oklch(72% 0.14 50) (the ember), clients `--color-group-clients` oklch(77% 0.08 185), community `--color-group-community` oklch(83% 0.12 92), agent skills `--color-group-skills` oklch(76% 0.085 265). Teal and yellow descend from `brand-tokens.json` (deepTeal, transitionYellow), lifted for the dark ground. They are category marks only: glyph strokes, legend swatches and thin rings on the home map, the readout's group label, and the field index. Never text blocks, fills or backgrounds. Every group keeps its hue at full strength on the map (the self-walk always has an active entry, so stepping the others back read as one orange family, review round 7); the active entry carries the ring and glow. At most one bloom per page (home hero: ember; dossiers: bone). The field draws in ink at 15 % (minor contours) and 32 % (every fifth, the index contour) on paper, never brighter.
 
-Shapes: frames are near-square (`--radius-card: 4px`, `--radius-tag: 2px`); the pill radius is kept for the CTA voice only. No frosted glass, no drop shadows, no glow filters; chrome is opaque paper with hairline rules.
+Shapes: frames are near-square (`--radius-card: 4px`, `--radius-tag: 2px`); the pill radius is kept for the CTA voice only. No frosted glass, no drop shadows, no glow filters; chrome is opaque paper with hairline rules. The one exception is inside `<main>` on a product stage, where a device may carry a shadow or a glow in the product's own colour.
+
+## Product stage
+
+Owner decision, 2027-01-01 (`intent/2027-01-01-product-stages.md`): every page in `products/` shows the product first. `stage/stage.css` and `stage/stage.js` hold what the pages share; `stage/<product>/` holds one product's look, art and script.
+
+- **First screen**: title art or wordmark, one line of claim, the status line (same words and LIVE tag as before), the way to get it, and the real product shown large. On phones the way to get it comes before the picture.
+- **One thing to try**, in the `.try` control, always reachable by keyboard and touch. It uses real screens, art or recorded output. Anything made up to explain an idea carries `data-illustrative` and says "Illustrative" on the page.
+- **Two or three short sections**, then the record: Built with, Changelog and Roadmap word for word, set quieter.
+- **Colour**: a product sets its own `--color-*` ground, ink and accent on `<body>`, plus `--p-signal`, `--p-on-signal` and `--p-panel`. The 5 % accent limit and the studio palette above do not apply there. Text keeps WCAG AA contrast and the LIVE tag keeps its green.
+- **What stays with the studio**: nav, footer, type (Geist and Geist Mono), spacing and motion tokens, the pause control, focus rings.
+- **Motion**: everything follows the pause control and `prefers-reduced-motion`, and stops off screen. A line that says something is running shows only while it is.
+- **Weight**: at most 1,000 KB of stage files before the visitor does anything (`scripts/stage-pages.js`, part of `npm test`). Clips load when asked for, apart from Slosh's first water.
+- **Without JavaScript** the page reads in full and controls that need it are not shown.
+- **Scripts** make no request beyond the page's own files and store nothing.
 
 ## Typography
 
