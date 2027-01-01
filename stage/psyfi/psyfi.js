@@ -1,7 +1,7 @@
 /* PsyFi: six fields recorded from the product's own renderer. A field's clip loads when it is shown; paused or reduced motion shows its still. */
 (() => {
   'use strict';
-  const { $, still, seen, tour, onMotion } = window.Stage;
+  const { $, $$, still, seen, tour, onMotion } = window.Stage;
   const FIELDS = [
     { id: 'stillness', name: 'Luminous Stillness Field', note: 'Void mode. A bright ring around a quiet middle.', c: '#f1c8ee' },
     { id: 'floral', name: 'Floral Geometric Lattice', note: 'Attractor mode. Petals folding toward one point.', c: '#7be3cc' },
@@ -18,18 +18,20 @@
     v.addEventListener('playing', () => { if (vid === v) v.classList.add('is-on'); }, { once: true });
     view.append(v); play();
   };
-  const drop = (el, ms) => { if (el) setTimeout(() => el.remove(), still() ? 0 : ms); };
+  const drop = (el, ms) => setTimeout(() => el.remove(), still() ? 0 : ms);
+  /* every picture and clip in the frame: a quick visitor can leave several behind, and the newest field clears them all */
+  const layers = () => $$('img, video', view), clips = () => $$('video', view);
   const show = (i, f) => {
     if (now === f) return; const first = !now; now = f;
     document.body.style.setProperty('--p-signal', f.c); document.body.style.setProperty('--color-accent', f.c);
     if (first) return;
-    const oldImg = img, oldVid = vid; vid = null;
+    vid = null;
     const next = new Image(1440, 892); next.alt = `A PsyFi field. ${f.name}: ${f.note}`; next.className = 'is-coming'; next.src = PATH + 'still-' + f.id + '.webp'; img = next;
-    next.decode().catch(() => {}).then(() => { if (img !== next) return; view.append(next); void next.offsetWidth; next.classList.remove('is-coming'); drop(oldImg, 1000); drop(oldVid, 1000); setTimeout(() => { if (now === f) film(); }, still() ? 0 : 950); });
+    next.decode().catch(() => {}).then(() => { if (img !== next) return; const old = layers().filter((x) => x !== vid); if (vid) vid.before(next); else view.append(next); void next.offsetWidth; next.classList.remove('is-coming'); old.forEach((x) => drop(x, 1000)); setTimeout(() => { if (img === next) film(); }, still() ? 0 : 950); });
   };
   tour($('.try'), { items: FIELDS, seconds: 7, noun: 'field', show });
-  seen($('.stage'), (v) => { onScreen = v; if (!vid && v && !still()) film(); else if (v) play(); else if (vid) vid.pause(); });
-  onMotion(() => { if (still()) { if (vid) { vid.remove(); vid = null; } } else film(); });
+  seen($('.stage'), (v) => { onScreen = v; if (!vid && v && !still()) film(); else if (v) play(); else clips().forEach((x) => x.pause()); });
+  onMotion(() => { if (still()) { clips().forEach((x) => x.remove()); vid = null; } else film(); });
 
   const wipe = $('.wipe'), range = $('input', wipe), set = () => wipe.style.setProperty('--at', range.value + '%');
   range.addEventListener('input', set); set();
