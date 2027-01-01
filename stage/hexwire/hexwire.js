@@ -15,7 +15,7 @@
   const phones = $('.phones'), world = $('.phone__world'), ring = $('.phone__ring'), play = $('.try__play');
   const shots = $$('.phone__world img'), tabs = $$('.views button'), bars = $$('.try__bar span');
   const SECONDS = 4.2;
-  let step = -1, playing = false, from = 0, raf = 0;
+  let step = -1, playing = false, spent = 0, before = 0, shown = true, raf = 0;
 
   const focus = (s) => {
     const z = s.zoom, cx = (s.box[0] + s.box[2] / 2) / W, cy = (s.box[1] + s.box[3] / 2) / H;
@@ -35,24 +35,31 @@
     $('.try__name b').textContent = `${step + 1}/${STEPS.length}`;
     $('.try__name span').textContent = s.name; $('.try__note').textContent = s.note;
     bars.forEach((b, n) => b.style.setProperty('--fill', n < step || (n === step && !playing) ? '100%' : '0%'));
-    from = performance.now();
+    spent = 0;
   };
   const tick = (now) => {
-    if (!playing) return;
-    const k = (now - from) / (SECONDS * 1000);
+    raf = 0; if (!playing || !shown) return;
+    spent += Math.max(0, Math.min(100, now - before)); before = now;
+    const k = spent / (SECONDS * 1000);
     bars[step].style.setProperty('--fill', Math.min(100, k * 100) + '%');
     if (k >= 1) { if (step === STEPS.length - 1) { stop(); rest(); return; } go(step + 1); }
-    raf = requestAnimationFrame(tick);
+    wake();
   };
+  const wake = () => { if (!raf && playing && shown) raf = requestAnimationFrame(tick); };
   const label = () => { play.setAttribute('aria-label', playing ? 'Pause the board tour' : 'Play the board tour'); play.firstElementChild.firstElementChild.setAttribute('d', playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z'); };
-  const stop = () => { playing = false; cancelAnimationFrame(raf); label(); };
+  const stop = () => { playing = false; cancelAnimationFrame(raf); raf = 0; label(); };
   const rest = () => {
     step = -1; world.style.transform = 'none'; phones.classList.remove('is-touring');
     $('.try__name b').textContent = '0:21'; $('.try__name span').textContent = 'Read the board';
     $('.try__note').textContent = 'Five parts of one turn, on the real combat screen.';
     bars.forEach((b) => b.style.setProperty('--fill', '0%'));
   };
-  play.addEventListener('click', () => { if (playing) return stop(); playing = true; label(); go(step < 0 ? 0 : step); raf = requestAnimationFrame(tick); });
+  play.addEventListener('click', () => { if (playing) return stop(); playing = true; label(); go(step < 0 ? 0 : step); before = performance.now(); wake(); });
+  /* pausing motion stops the tour; scrolling away holds it */
+  const hush = () => { if (playing && still()) { stop(); bars[step].style.setProperty('--fill', '100%'); } };
+  new MutationObserver(hush).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', hush);
+  new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting; before = performance.now(); wake(); }).observe($('.stage'));
   $('[data-prev]').addEventListener('click', () => { stop(); go(step < 0 ? STEPS.length - 1 : step - 1); });
   $('[data-next]').addEventListener('click', () => { stop(); go(step + 1); });
   $$('.try__bar button').forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
