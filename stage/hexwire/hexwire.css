@@ -1,0 +1,41 @@
+.hexwire { --color-paper: #04070b; --color-paper-2: #080d13; --color-paper-3: #0d151d; --color-ink: #e9fff6; --color-ink-2: #a9c3bd; --color-muted: #7f9a95;
+  --color-rule: #1d3a3a; --color-rule-2: #10201f; --color-accent: #1dffa5; --color-accent-ink: #00150d; --color-focus: #1dffa5;
+  --p-signal: #1dffa5; --p-on-signal: #00150d; --p-panel: #071016; --p-radius: 6px; --p-play-radius: 6px;
+  --raze: #ff6a3d; --sable: #b45cff; --cipher: #25e6ff; --lyra: #ffd02e; }
+.hexwire .band__title, .hexwire .trio h3, .hexwire .stage__claim { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.05em; }
+.hexwire .stage__claim { font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.75rem); max-width: 30ch; }
+.hexwire .stage__title { margin: 0.35rem 0 0.2rem -2.2%; }
+.hexwire .stage__title img { width: min(100%, 37rem); }
+.hexwire .stage__backdrop { mask-image: linear-gradient(#000 72%, transparent); }
+.city { position: absolute; right: -4%; bottom: 0; height: 112%; width: 62%; object-fit: cover; object-position: 50% 30%; opacity: 0.5; mask-image: radial-gradient(65% 62% at 55% 52%, #000 25%, transparent 100%); }
+
+.phone__ring { position: absolute; border: 2px solid var(--p-signal); border-radius: 8px; box-shadow: 0 0 0 200vmax rgb(2 6 10 / 0.62), 0 0 22px -2px var(--p-signal); opacity: 0; transition: opacity 500ms 350ms, left 900ms var(--ease-in-out), top 900ms var(--ease-in-out), width 900ms var(--ease-in-out), height 900ms var(--ease-in-out); }
+.phones.is-touring .phone__ring { opacity: 1; }
+.peek { position: absolute; z-index: 1; height: 82%; aspect-ratio: 1320 / 2868; overflow: hidden; padding: 0; border: 1px solid #2a3b42; border-radius: 1.8rem; background: #05080c; cursor: pointer; filter: brightness(0.5) saturate(0.85); transition: filter var(--dur-short), translate var(--dur-long) var(--ease-out); }
+.peek img { width: 100%; height: 100%; }
+.peek:hover { filter: brightness(0.85); }
+.peek--l { left: 50%; translate: -112% 0; rotate: -5deg; } .peek--r { right: 50%; translate: 112% 0; rotate: 5deg; }
+.peek--l:hover { translate: -118% 0; } .peek--r:hover { translate: 118% 0; }
+
+.loop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: var(--space-xl); }
+.loop li { position: relative; display: grid; justify-items: center; gap: 0.7rem; color: var(--color-ink); font: 600 clamp(0.72rem, 0.55rem + 0.5vw, 0.92rem)/1.25 var(--font-mono); text-align: center; }
+.loop li::before { content: ""; width: clamp(3rem, 7vw, 5.2rem); aspect-ratio: 1 / 0.866; background: color-mix(in srgb, var(--c) calc(30% + 65% * var(--lit, 0)), transparent); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); transition: background-color 600ms; }
+.loop li::after { content: ""; position: absolute; left: calc(50% + clamp(1.5rem, 3.5vw, 2.6rem) + 6px); right: calc(-50% + clamp(1.5rem, 3.5vw, 2.6rem) + 6px); top: calc(clamp(3rem, 7vw, 5.2rem) * 0.433); height: 1px; background: linear-gradient(90deg, var(--c), transparent); }
+.loop li:last-child::after { display: none; }
+
+.runners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); margin-top: var(--space-xl); }
+.runner { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 6px; background: var(--color-paper-2); }
+.runner img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: scale 700ms var(--ease-out); }
+.runner:hover img { scale: 1.07; }
+.runner div { position: relative; padding: 0.85rem 1rem 1rem; border-top: 2px solid var(--c); background: var(--color-paper-2); }
+.runner h3 { font: 700 1.25rem/1.1 var(--font-mono); letter-spacing: -0.03em; }
+.runner p { margin-top: 0.3rem; color: var(--c); font: 500 var(--text-2xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+.runner p + p { color: var(--color-muted); text-transform: none; letter-spacing: 0; }
+
+.hexwire .get { background: linear-gradient(90deg, var(--color-paper) 40%, #06231f); }
+@media (max-width: 47.99rem) {
+  .peek { height: 78%; }
+  .city { width: 130%; right: -15%; height: 70%; top: 18%; }
+  .loop { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-lg); } .loop li:nth-child(3)::after { display: none; }
+  .runners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

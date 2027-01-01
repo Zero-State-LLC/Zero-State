@@ -4,6 +4,11 @@ All notable changes to the Zero State public website are documented here.
 
 ## Unreleased
 
+### Product stages: HexWire and Slosh (2027-01-01)
+
+- Product pages move from the dossier to a product stage: the product's own title art, colours and a large real picture come first, with one thing to try. HexWire has a five-step tour of a real combat screen. Slosh plays its fifteen waters on a watch, recorded from the app's own water. Built with, Changelog and Roadmap are word for word as before.
+- `npm test` now also checks product stages: status line on the first screen, a provenance row for each product's art, a 1,000 KB limit before the visitor does anything, no unused files, and scripts that make no requests and store nothing.
+
 ### Marigold Market is live (2026-12-26)
 
 - Marigold Market 1.0 is on the App Store. Its product, home, work and products entries carry the LIVE tag, the product and media kit pages carry the App Store badge, and `llms.txt`, `site-manifest.json`, the About page and the one-pager list it as live. The one-pager also stops saying HexWire is only submitted. The TestFlight links are gone from the product and media kit pages.

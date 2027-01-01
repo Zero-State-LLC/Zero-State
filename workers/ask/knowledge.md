@@ -1024,26 +1024,67 @@ All projects ↖ (https://zer0state.com/index.html#evidence)
 ## HexWire — Zero State
 URL: https://zer0state.com/products/hexwire.html
 
-Tactical cyberpunk hex-grid RPG
-
-## HexWire
+Tactical cyberpunk RPG iPhone and iPad
+##
 Every action trades power for exposure.
-LIVE Out now on the App Store · iPhone and iPad · $3.99
-
-### What it is
 HexWire is a tactical cyberpunk hex-grid RPG for iPhone and iPad.
-Power costs exposure. Four runner roles, authored missions, and a pressure-driven combat loop.
-Signal → Power → Trace → Escalation → Lay Low → Tempo Tradeoff.
+LIVE Out now on the App Store · iPhone and iPad · $3.99
+Combat Runners Runs Market Gauntlet
+0:21 Read the board
+Five parts of one turn, on the real combat screen.
+Meet the runners
+Single-player Fully offline No ads, no accounts
+The loop
+
+### Power costs exposure.
+- Signal
+- Power
+- Trace
+- Escalation
+- Lay low
+- Tempo tradeoff
+The crew
+
+### Four runners. One wire.
+
+#### Raze
+Street samurai
+Katana
+
+#### Sable
+Combat mage
+Stunball
+
+#### Cipher
+Decker
+Monoblade
+
+#### Lyra
+Face
+SMG
+Between fights
+
+### The city keeps score.
+
+#### Pick the run.
+A four-fight prologue, six story missions, side contracts and an arena. Faction heat follows you from one to the next.
+
+#### Spend the nuyen.
+Your money persists. Buy black-market access and cyberware, and carry both into the next mission.
+
+#### Go again.
+An Endless Gauntlet, seeded replay rerolls and New Game+ scaling keep the board changing after the story ends.
+Out now on the App Store
+
+### Play HexWire.
+$3.99, once. Single-player and fully offline, with no ads and no accounts.
+Media kit (https://zer0state.com/media/hexwire.html)
 
 ### In short
 Tactical cyberpunk hex-grid RPG for iPhone and iPad. Power costs exposure; four runner roles, authored missions, and a pressure-driven combat loop.
 The campaign includes a persistent economy with nuyen, black-market access, and cyberware; faction heat between missions; seeded replay rerolls; an endless gauntlet; and New Game+ scaling.
 Live on the App Store as a one-time $3.99 purchase. Single-player and fully offline, with no ads and no accounts. The launch build includes a four-fight prologue, six story missions, side contracts, an arena, an Endless Gauntlet, and a Codex that shows the dice math.
 GameState is the single gameplay authority. UI and SpriteKit layers emit intents and render from state.
-
-### Where to get it
-HexWire is live now. It is a one-time $3.99 purchase on the App Store for iPhone and iPad. It is single-player and fully offline, with no ads and no accounts.
-The launch build is single-player and fully offline. Buy it here: apps.apple.com/us/app/hexwire/id6800604898 (https://apps.apple.com/us/app/hexwire/id6800604898).
 
 ### Built with
 - Swift language the whole game is written in
@@ -1071,7 +1112,7 @@ Milestones in plain English, newest first, to Nov 7, 2026
 
 ### Roadmap
 No public roadmap yet.
-Media kit ↗ (https://zer0state.com/media/hexwire.html) · All projects ↖ (https://zer0state.com/index.html#evidence)
+Media kit ↗ (https://zer0state.com/media/hexwire.html)All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## Hollersports — Zero State
 URL: https://zer0state.com/products/hollersports.html
@@ -1178,19 +1219,45 @@ Media kit ↗ (https://zer0state.com/media/marigold.html) · All projects ↖ (h
 ## Slosh — Zero State
 URL: https://zer0state.com/products/slosh.html
 
-Interactive water for Apple Watch
+Interactive water Apple Watch and iPhone
 
 ## Slosh
-Wear water on your wrist. Discover it on iPhone. Fifteen living water modes respond to motion, touch, and place.
+Wear water on your wrist.
+Fifteen living water modes respond to motion, touch, and place. What you see here is recorded from the app’s own water.
 Active development · watchOS + iOS · physical-device validation remains
+1/15 Calm ocean
+Deep and slow.
+See all fifteenWhere it stands
+Not on the App Store yet
+The modes
 
-### What it is
-Slosh is a watchOS water instrument: look straight down into an ocean, tide pool, rain shower, or other authored water experience and let the wrist become the control surface.
-Tilt the watch and the swell rolls with you. Shake it and the surface stirs. Tap it and a ripple spreads. SpriteKit fragment shaders provide the per-pixel water while SwiftUI carries the app shell.
+### Fifteen waters.
+Each one moves differently as well as looking different. Choose one and the whole page changes with it.
+Calm ocean Deep and slow Rain shower Endless quiet drops Tide pool Shallow over sand Koi pond Something moves below Under ice Frozen and cracked Aurora The sky, reflected Midnight glow Lights up when stirred Deep drift Snow falling in the dark Zero gravity No up, no down Tropical lagoon Bright and shallow Molten Slow and glowing Mercury Heavy and metallic Storm swell Grey and heaving Breaking surf Crashing and wild Storm at night Lightning on black water
+On the wrist
 
-### Water, with provenance
-The iPhone companion is the discovery and configuration surface. Reviewed places can carry live hydro conditions from NOAA and USGS while keeping the worn experience quiet, immediate, and free of telemetry.
-All fifteen authored modes render in the simulator. Physical-watch tilt behavior, frame rate, battery impact, and App Store readiness remain open validation gates.
+### Your wrist is the control.
+
+#### Tilt it.
+The swell rolls with you and the water pools toward the low side.
+
+#### Shake it.
+The surface stirs. In rough water the crests break and throw spray.
+
+#### Tap it.
+A ripple spreads from your finger and bends the light on the bottom.
+Clips recorded from the app’s own water code with each motion applied, not filmed on a watch.
+On the phone
+
+### Real places, real readings.
+The iPhone companion is where you find water and send it to the watch. Reviewed places can carry live conditions from NOAA and USGS, while the watch itself stays quiet and free of telemetry.
+- San Francisco Bay
+- Monterey Bay
+- Lake Tahoe
+Where it stands
+
+### It runs in the simulator. The wrist comes next.
+All fifteen authored modes render in the simulator. Tilt on a physical watch, frame rate, battery impact and App Store readiness are still open.
 
 ### Built with
 - Swift the language the whole app is written in
@@ -1216,7 +1283,6 @@ What comes next. Plans, not promises, and no dates.
 - Planned Bring the water itself to iPhone and iPad, including a bedside charging view.
 - In progress Find trustworthy real-water places beyond the three reviewed ones.
 - Planned Replay past water conditions and show clearly labeled forecasts.
-Return to the evidence
 All projects ↖ (https://zer0state.com/index.html#evidence)
 
 ## Noema — Zero State

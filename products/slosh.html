@@ -30,8 +30,10 @@
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/slosh/slosh.css">
 </head>
-<body class="obs">
+<body class="obs stage-page slosh">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -44,33 +46,65 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-slosh.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="slosh" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-slosh.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Interactive water for Apple Watch</p>
-    <h1 class="page-title" id="page-title" data-load="1">Slosh</h1>
-    <p class="dossier__lede" data-load="2">Wear water on your wrist. Discover it on iPhone. Fifteen living water modes respond to motion, touch, and place.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__backdrop" aria-hidden="true"><canvas class="glow"></canvas></div>
+  <div class="stage__top">
+    <p class="stage__kicker">Interactive water <i></i> Apple Watch and iPhone</p>
+    <h1 class="stage__title" id="page-title"><span class="lettering">Slosh<canvas aria-hidden="true"></canvas></span></h1>
+    <p class="stage__claim">Wear water on your wrist.</p>
+    <p class="stage__lede">Fifteen living water modes respond to motion, touch, and place. <span class="when-wet">What you see here is recorded from the app’s own water.</span></p>
     <p class="dossier__status" data-load="3">Active development · watchOS + iOS · physical-device validation remains</p>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-slosh"></use></svg></span>
-  </figure>
+  <div class="stage__device">
+    <div class="watch"><div class="watch__band"></div><div class="watch__case"><div class="watch__glass"><img src="../stage/slosh/still.webp" alt="Slosh running as calm ocean water on a watch" width="416" height="496" fetchpriority="high"></div></div><div class="watch__band"></div></div>
+  </div>
+  <div class="stage__low">
+    <div class="try" role="group" aria-label="Water modes">
+      <button class="try__play" type="button" data-play aria-label="Play every water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div aria-live="polite"><p class="try__name"><b>1/15</b><span>Calm ocean</span></p><p class="try__note">Deep and slow.</p></div>
+      <div class="try__steps"><button class="try__step" type="button" data-prev aria-label="Previous water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="try__step" type="button" data-next aria-label="Next water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="try__bar"></div>
+    </div>
+    <div class="stage__actions"><a class="cta cta--solid" href="#waters">See all fifteen</a><a class="cta" href="#status">Where it stands</a></div>
+    <p class="stage__specs">Not on the App Store yet</p>
+  </div>
 </section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-slosh.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><img src="../assets/products/slosh-hero.gif" alt="Slosh calm ocean water experience" width="416" height="496" decoding="async"></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Slosh is a watchOS water instrument: look straight down into an ocean, tide pool, rain shower, or other authored water experience and let the wrist become the control surface.</p>
-        <p>Tilt the watch and the swell rolls with you. Shake it and the surface stirs. Tap it and a ripple spreads. SpriteKit fragment shaders provide the per-pixel water while SwiftUI carries the app shell.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">Water, with provenance</h2><div class="dossier__body"><p>The iPhone companion is the discovery and configuration surface. Reviewed places can carry live hydro conditions from NOAA and USGS while keeping the worn experience quiet, immediate, and free of telemetry.</p>
-        <p>All fifteen authored modes render in the simulator. Physical-watch tilt behavior, frame rate, battery impact, and App Store readiness remain open validation gates.</p></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Swift</b><span>the language the whole app is written in</span></li><li><b>SpriteKit</b><span>shader that draws the moving water pixel by pixel</span></li><li><b>SwiftUI</b><span>app screens and mode picker on watch and phone</span></li><li><b>Core Motion</b><span>reads wrist tilt and shake to move water</span></li><li><b>MapKit</b><span>map of reviewed water places on iPhone</span></li><li><b>WatchConnectivity</b><span>sends the water you choose from phone to watch</span></li><li><b>NOAA and USGS public data</b><span>reviewed-place readings in test builds, not a general live feed</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+
+<section class="band band--ruled" aria-labelledby="waters">
+  <p class="band__label">The modes</p><h2 class="band__title" id="waters">Fifteen waters.</h2><p class="band__lede">Each one moves differently as well as looking different. <span class="when-wet">Choose one and the whole page changes with it.</span></p>
+  <div class="waters"><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-calm.webp" alt="" width="480" height="374" loading="lazy"><span>Calm ocean<small>Deep and slow</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-rain.webp" alt="" width="480" height="374" loading="lazy"><span>Rain shower<small>Endless quiet drops</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-tidepool.webp" alt="" width="480" height="374" loading="lazy"><span>Tide pool<small>Shallow over sand</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-koi.webp" alt="" width="480" height="374" loading="lazy"><span>Koi pond<small>Something moves below</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-ice.webp" alt="" width="480" height="374" loading="lazy"><span>Under ice<small>Frozen and cracked</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-aurora.webp" alt="" width="480" height="374" loading="lazy"><span>Aurora<small>The sky, reflected</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-midnight.webp" alt="" width="480" height="374" loading="lazy"><span>Midnight glow<small>Lights up when stirred</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-deep.webp" alt="" width="480" height="374" loading="lazy"><span>Deep drift<small>Snow falling in the dark</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-zerog.webp" alt="" width="480" height="374" loading="lazy"><span>Zero gravity<small>No up, no down</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-lagoon.webp" alt="" width="480" height="374" loading="lazy"><span>Tropical lagoon<small>Bright and shallow</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-molten.webp" alt="" width="480" height="374" loading="lazy"><span>Molten<small>Slow and glowing</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-mercury.webp" alt="" width="480" height="374" loading="lazy"><span>Mercury<small>Heavy and metallic</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-storm.webp" alt="" width="480" height="374" loading="lazy"><span>Storm swell<small>Grey and heaving</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-surf.webp" alt="" width="480" height="374" loading="lazy"><span>Breaking surf<small>Crashing and wild</small></span></button><button class="water" type="button" aria-pressed="false"><img src="../stage/slosh/still-nightstorm.webp" alt="" width="480" height="374" loading="lazy"><span>Storm at night<small>Lightning on black water</small></span></button></div>
+</section>
+
+<section class="band band--ruled" aria-labelledby="answers">
+  <p class="band__label">On the wrist</p><h2 class="band__title" id="answers">Your wrist is the control.</h2>
+  <div class="trio">
+    <article><div class="trio__art" data-act="tilt"><img src="../stage/slosh/still-calm.webp" alt="" width="480" height="374" loading="lazy"></div><h3>Tilt it.</h3><p>The swell rolls with you and the water pools toward the low side.</p></article>
+    <article><div class="trio__art" data-act="shake"><img src="../stage/slosh/still-surf.webp" alt="" width="480" height="374" loading="lazy"></div><h3>Shake it.</h3><p>The surface stirs. In rough water the crests break and throw spray.</p></article>
+    <article><div class="trio__art" data-act="tap"><img src="../stage/slosh/still-lagoon.webp" alt="" width="480" height="374" loading="lazy"></div><h3>Tap it.</h3><p>A ripple spreads from your finger and bends the light on the bottom.</p></article>
+  </div>
+  <p class="record__note when-wet">Clips recorded from the app’s own water code with each motion applied, not filmed on a watch.</p>
+</section>
+
+<section class="band band--ruled" aria-labelledby="places">
+  <p class="band__label">On the phone</p><h2 class="band__title" id="places">Real places, real readings.</h2><p class="band__lede">The iPhone companion is where you find water and send it to the watch. Reviewed places can carry live conditions from NOAA and USGS, while the watch itself stays quiet and free of telemetry.</p>
+  <ul class="places" role="list"><li>San Francisco Bay</li><li>Monterey Bay</li><li>Lake Tahoe</li></ul>
+</section>
+
+<section class="band band--ruled" aria-labelledby="status">
+  <p class="band__label">Where it stands</p><h2 class="band__title" id="status">It runs in the simulator. The wrist comes next.</h2><p class="band__lede">All fifteen authored modes render in the simulator. Tilt on a physical watch, frame rate, battery impact and App Store readiness are still open.</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Swift</b><span>the language the whole app is written in</span></li><li><b>SpriteKit</b><span>shader that draws the moving water pixel by pixel</span></li><li><b>SwiftUI</b><span>app screens and mode picker on watch and phone</span></li><li><b>Core Motion</b><span>reads wrist tilt and shake to move water</span></li><li><b>MapKit</b><span>map of reviewed water places on iPhone</span></li><li><b>WatchConnectivity</b><span>sends the water you choose from phone to watch</span></li><li><b>NOAA and USGS public data</b><span>reviewed-place readings in test builds, not a general live feed</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-08">August 2026</time></h3><ul role="list"><li>First build: fifteen distinct water modes for Apple Watch, each answering tilt, shake and tap.</li><li>In test builds, live NOAA readings for San Francisco Bay now shape how the water moves.</li><li>Added Monterey Bay and Lake Tahoe as reviewed places, each showing which readings it supports.</li><li>New iPhone companion browses places as a list or map and sends the chosen water to the watch.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Test on a real Apple Watch for tilt direction, frame rate, battery use and haptics.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Bring the water itself to iPhone and iPad, including a bedside charging view.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Find trustworthy real-water places beyond the three reviewed ones.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Replay past water conditions and show clearly labeled forecasts.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Test on a real Apple Watch for tilt direction, frame rate, battery use and haptics.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Bring the water itself to iPhone and iPad, including a bedside charging view.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>Find trustworthy real-water places beyond the three reviewed ones.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Replay past water conditions and show clearly labeled forecasts.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -81,5 +115,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/slosh/slosh.js" defer></script>
 </body>
 </html>
