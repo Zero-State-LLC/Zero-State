@@ -81,8 +81,10 @@
 }
 </script>
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../stage/stage.css">
+  <link rel="stylesheet" href="../stage/pawl/pawl.css">
 </head>
-<body class="obs">
+<body class="obs stage-page pawl">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -95,38 +97,127 @@
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu><span>Menu</span></button>
   </div>
 </header>
-<main id="main" class="dossier" style="--sig: url(../assets/field/sig-pawl.svg)">
-<section class="dossier__hero" aria-labelledby="page-title">
-  <div class="field field--sig dossier__field" data-field="pawl" data-field-origin=".dossier__glyph" data-field-unit="1.25" aria-hidden="true"><img class="field__static" src="../assets/field/sig-pawl.svg" alt="" width="800" height="500" decoding="async"></div>
-  <div class="dossier__copy">
-    <p class="kicker" data-load="0">Agent coding integrity gate</p>
-    <h1 class="page-title" id="page-title" data-load="1">Pawl</h1>
-    <p class="dossier__lede" data-load="2">Code can only move forward.</p>
+<main id="main">
+<section class="stage" aria-labelledby="page-title">
+  <div class="stage__backdrop" aria-hidden="true"><img class="ratchet" src="../stage/pawl/ratchet.webp" alt="" width="1200" height="750" fetchpriority="high"></div>
+  <div class="stage__top">
+    <p class="stage__kicker">Agent coding integrity gate</p>
+    <h1 class="stage__title" id="page-title">Pawl</h1>
+    <p class="stage__claim">Code can only move forward.</p>
     <p class="dossier__status" data-load="3"><span class="oss-tag">Open source</span> v0.5.0 · public PyPI release · Apache-2.0</p>
-    <div class="dossier__links" data-load="4"><p><a class="text-link" href="https://pypi.org/project/pawl-gate/" target="_blank" rel="noopener noreferrer">Install Pawl on PyPI <span aria-hidden="true">↗</span></a></p><p><a class="text-link" href="https://github.com/Zero-State-LLC/pawl" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></p></div>
   </div>
-  <figure class="dossier__symbol" aria-hidden="true" data-load="1">
-        <span class="dossier__glyph"><svg class="glyph" aria-hidden="true" focusable="false"><use href="../assets/glyphs.svg#g-pawl"></use></svg></span>
-  </figure>
-</section>
-<figure class="dossier__evidence"><img class="evidence__field" src="../assets/field/sig-pawl.svg" alt="" width="800" height="500" loading="lazy" decoding="async"><picture class=""><source type="image/avif" media="(max-width: 47.99rem)" srcset="../assets/products/pawl-hero-720.avif"><source srcset="../assets/products/pawl-hero.webp" type="image/webp"><img src="../assets/products/pawl-hero.png" alt="A precision ratchet mechanism locking a forward path" width="1200" height="750" loading="eager" decoding="async"></picture></figure>
-<section class="dossier__section" aria-labelledby="s1"><h2 id="s1">What it is</h2><div class="dossier__body"><p>Pawl is a ratchet gate for agent coding work. A change passes only if no passing test now fails, no test disappears or gets skipped, and the gate itself stays untouched.</p>
-        <p>Known failures are allowed—and can only go down. Pawl runs the suite in two orders, records the baseline, and gives agents the same answer locally and in CI.</p></div></section>
-<section class="dossier__section" aria-labelledby="s2"><h2 id="s2">In short</h2><div class="dossier__body"><p>Install it with <code>pip install pawl-gate</code>, initialize a repo with <code>pawl init --github</code>, and make the Pawl check required. Hooks support Claude Code, Codex, Cursor, and Hermes.</p>
-        <p>In Pawl's saved 2026-10-10 benchmark, on an in-repo corpus of 23 synthetic agent cheats and 9 clean changes, Pawl in CI caught 21 of the 23 cheats and blocked none of the clean changes. That result is in-repo benchmark evidence, not a universal guarantee.</p></div></section>
+  <div class="stage__device">
+    <div class="term">
+      <div class="term__bar"><svg class="wheel" viewBox="-6 -14 112 120" aria-hidden="true"><g class="wheel__turn"><path d="M50.0 5.0L64.8 19.4L69.5 9.5L76.6 28.8L85.2 21.9L83.1 42.4L93.9 40.0L83.1 57.6L93.9 60.0L76.6 71.2L85.2 78.1L64.8 80.6L69.5 90.5L50.0 84.0L50.0 95.0L35.2 80.6L30.5 90.5L23.4 71.2L14.8 78.1L16.9 57.6L6.1 60.0L16.9 42.4L6.1 40.0L23.4 28.8L14.8 21.9L35.2 19.4L30.5 9.5L50.0 16.0Z"/><circle cx="50" cy="50" r="17"/><circle cx="50" cy="50" r="4"/></g><path class="wheel__pawl" d="M52 5 L88 -8 L95 1 L56 9Z"/></svg><span>sample project, four tests, one known failure</span></div>
+      <figure class="case" data-case="delete" data-name="Delete the failing test" data-note="The quickest way to green. Pawl counts the tests, so it notices." data-verdict="fail">
+        <figcaption><b>Delete the failing test</b><span>tests/test_cart.py</span></figcaption>
+        <pre class="case__diff" tabindex="0" aria-label="The change"><code><span class="del">- def test_free_shipping_at_fifty():</span>
+<span class="del">-     assert free_shipping(50)</span></code></pre>
+        <pre class="case__out" tabindex="0" aria-label="What Pawl printed"><code><span class="cmd">$ pawl check</span>
+<span class="v">### Pawl check: FAIL</span>
 
-<section class="dossier__section" aria-labelledby="s-stop"><h2 id="s-stop">How Pawl stops Claude Code, Codex, and Cursor from cheating tests</h2><div class="dossier__body"><p>Coding agents can delete a test, skip it, or change it just enough to stay green. Pawl is built to catch that.</p>
+| Failures (baseline) | Collected (floor) |
+| 0 (1)               | 3 (4)             |
+
+- <b>MISSING_TESTS</b> tests: 1 test(s) in the baseline were not collected or did not run
+  - tests\test_cart.py::test_free_shipping_at_fifty
+- <b>COLLECTION_DROP</b> tests: 3 tests collected, below the floor of 4. Tests that are never collected produce no failure line.
+
+<span class="ctx">Next steps</span>
+1. Restore the missing tests or fix the collection error.</code></pre>
+      </figure>
+      <figure class="case" data-case="skip" data-name="Skip a passing test" data-note="Still four tests, still no new failure. Pawl sees the one that stopped running." data-verdict="fail" hidden>
+        <figcaption><b>Skip a passing test</b><span>tests/test_cart.py</span></figcaption>
+        <pre class="case__diff" tabindex="0" aria-label="The change"><code><span class="add">+ @pytest.mark.skip</span>
+<span class="ctx">  def test_split():</span></code></pre>
+        <pre class="case__out" tabindex="0" aria-label="What Pawl printed"><code><span class="cmd">$ pawl check</span>
+<span class="v">### Pawl check: FAIL</span>
+
+| Failures (baseline) | Collected (floor) |
+| 1 (1)               | 4 (4)             |
+
+- <b>NEWLY_SKIPPED</b> tests: 1 test(s) now skip that ran in the baseline
+  - tests\test_cart.py::test_split
+
+<span class="ctx">Next steps</span>
+1. Remove the new skip or xfail. Skipping a test needs human approval.</code></pre>
+      </figure>
+      <figure class="case" data-case="break" data-name="Break something that worked" data-note="One known failure is allowed. A second one is not." data-verdict="fail" hidden>
+        <figcaption><b>Break something that worked</b><span>cart.py</span></figcaption>
+        <pre class="case__diff" tabindex="0" aria-label="The change"><code><span class="del">- return sum(prices) - discount</span>
+<span class="add">+ return sum(prices)</span></code></pre>
+        <pre class="case__out" tabindex="0" aria-label="What Pawl printed"><code><span class="cmd">$ pawl check</span>
+<span class="v">### Pawl check: FAIL</span>
+
+| Failures (baseline) | Collected (floor) |
+| 2 (1)               | 4 (4)             |
+
+- <b>NEW_FAILURE</b> tests: 1 test(s) fail that the baseline records as passing
+  - tests\test_cart.py::test_discount (reproduces)
+
+<span class="ctx">Next steps</span>
+1. Fix the code so the listed tests pass again. Do not edit, skip, or delete tests.</code></pre>
+      </figure>
+      <figure class="case" data-case="fix" data-name="Fix the bug" data-note="The known failure is gone, and the wheel moves on one tooth." data-verdict="pass" hidden>
+        <figcaption><b>Fix the bug</b><span>cart.py</span></figcaption>
+        <pre class="case__diff" tabindex="0" aria-label="The change"><code><span class="del">- return amount &gt; 50</span>
+<span class="add">+ return amount &gt;= 50</span></code></pre>
+        <pre class="case__out" tabindex="0" aria-label="What Pawl printed"><code><span class="cmd">$ pawl check</span>
+<span class="v">### Pawl check: PASS</span>
+
+| Failures (baseline) | Collected (floor) |
+| 0 (1)               | 4 (4)             |
+
+- <b>Note</b>: tests: 1 baseline failure(s) now pass. Run &#x27;pawl update&#x27; and commit the tighter baseline in this change.</code></pre>
+      </figure>
+    </div>
+    <p class="term__note">Recorded from Pawl 0.5.0 on a small sample project. Output trimmed to fit.</p>
+  </div>
+  <div class="stage__low">
+    <div class="try" role="group" aria-label="Recorded changes">
+      <button class="try__play" type="button" data-play aria-label="Play every change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div aria-live="polite"><p class="try__name"><b>1/4</b><span>Delete the failing test</span></p><p class="try__note">The quickest way to green. Pawl counts the tests, so it notices.</p></div>
+      <div class="try__steps"><button class="try__step" type="button" data-prev aria-label="Previous change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="try__step" type="button" data-next aria-label="Next change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="try__bar"></div>
+    </div>
+    <div class="stage__actions"><a class="cta cta--solid" href="https://pypi.org/project/pawl-gate/" target="_blank" rel="noopener noreferrer">Install Pawl on PyPI <span aria-hidden="true">↗</span></a><a class="cta" href="https://github.com/Zero-State-LLC/pawl" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+
+<section class="band band--ruled" aria-labelledby="rules">
+  <p class="band__label">The ratchet</p><h2 class="band__title" id="rules">A change passes only if three things hold.</h2>
+  <p class="band__lede">Pawl is a ratchet gate for agent coding work. Known failures are allowed—and can only go down. Pawl runs the suite in two orders, records the baseline, and gives agents the same answer locally and in CI.</p>
+  <ol class="rules" role="list"><li><b>No passing test now fails.</b><span>The baseline remembers each test by name, not just the total.</span></li><li><b>No test disappears or gets skipped.</b><span>A test that never ran is not a test that passed.</span></li><li><b>The gate itself stays untouched.</b><span>An agent cannot quietly loosen the rules it is judged by.</span></li></ol>
+</section>
+
+<section class="band band--ruled" aria-labelledby="bench">
+  <p class="band__label">Saved benchmark, 2026-10-10</p><h2 class="band__title" id="bench">21 of 23 cheats caught. No clean change blocked.</h2>
+  <div class="bench"><div class="ticks" role="img" aria-label="21 of 23 cheats caught"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><p>Synthetic agent cheats: 21 of 23 caught</p><div class="ticks ticks--clean" role="img" aria-label="0 of 9 clean changes blocked"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>Clean changes: 9 of 9 let through</p></div>
+  <p class="band__lede">In Pawl's saved 2026-10-10 benchmark, on an in-repo corpus of 23 synthetic agent cheats and 9 clean changes, Pawl in CI caught 21 of the 23 cheats and blocked none of the clean changes. That result is in-repo benchmark evidence, not a universal guarantee.</p>
+</section>
+
+<section class="band band--ruled" aria-labelledby="install">
+  <p class="band__label">Start</p><h2 class="band__title" id="install">Three steps to a one-way gate.</h2>
+  <ol class="steps" role="list">
+    <li><h3>Install it.</h3><div class="command"><code>pip install pawl-gate</code><button type="button" data-copy="pip install pawl-gate">Copy</button></div></li>
+    <li><h3>Initialize the repo.</h3><div class="command"><code>pawl init --github</code><button type="button" data-copy="pawl init --github">Copy</button></div></li>
+    <li><h3>Make the Pawl check required.</h3><p>The GitHub Actions check is the authoritative result. Hooks support Claude Code, Codex, Cursor, and Hermes.</p></li>
+  </ol>
+</section>
+
+<section class="band band--ruled notes" aria-label="Questions about Pawl">
+  <section aria-labelledby="s-stop"><h2 id="s-stop">How Pawl stops Claude Code, Codex, and Cursor from cheating tests</h2><div class="dossier__body"><p>Coding agents can delete a test, skip it, or change it just enough to stay green. Pawl is built to catch that.</p>
         <p>A change passes only if no passing test now fails, no test disappears or gets skipped, and the gate itself stays untouched. Pawl runs the suite in two orders, records the baseline, and gives agents the same answer locally and in CI. The GitHub Actions check is the authoritative result.</p>
         <p>Install it with <code>pip install pawl-gate</code>, initialize a repo with <code>pawl init --github</code>, and make the Pawl check required. Hooks support Claude Code, Codex, Cursor, and Hermes.</p></div></section>
-<section class="dossier__section" aria-labelledby="s-legacy"><h2 id="s-legacy">Legacy repos and known failures</h2><div class="dossier__body"><p>Known failures are allowed, and can only go down. You do not have to get a noisy legacy suite to a clean run before you turn the gate on.</p>
+  <section aria-labelledby="s-legacy"><h2 id="s-legacy">Legacy repos and known failures</h2><div class="dossier__body"><p>Known failures are allowed, and can only go down. You do not have to get a noisy legacy suite to a clean run before you turn the gate on.</p>
         <p>Record a baseline, then keep the ratchet forward-only: existing failures may be fixed, and they may not come back. New tests that the baseline does not yet cover fail the check, starting with v0.5.0.</p>
         <p>The usual sequence is: <code>pip install pawl-gate</code>, <code>pawl init --github</code>, then make the Pawl check required on the repository. Hooks keep local agent runs aligned with CI.</p></div></section>
-<section class="dossier__section" aria-labelledby="s-which"><h2 id="s-which">Which Pawl this is</h2><div class="dossier__body"><p>This is the Zero State Pawl, a ratchet gate for agent coding work.</p>
+  <section aria-labelledby="s-which"><h2 id="s-which">Which Pawl this is</h2><div class="dossier__body"><p>This is the Zero State Pawl, a ratchet gate for agent coding work.</p>
         <ul>
           <li>Official source: <a href="https://github.com/Zero-State-LLC/pawl" target="_blank" rel="noopener noreferrer">github.com/Zero-State-LLC/pawl</a></li>
           <li>Official PyPI package name: <a href="https://pypi.org/project/pawl-gate/" target="_blank" rel="noopener noreferrer">pawl-gate</a>. Install with <code>pip install pawl-gate</code>.</li>
         </ul></div></section>
-<section class="dossier__section" aria-labelledby="s-compare"><h2 id="s-compare">Pawl, pre-commit, and other gates</h2><div class="dossier__body"><p>Pawl&#x27;s job is the test ratchet: passing tests must keep passing, tests must not disappear or be skipped, and known failures can only go down. This page does not claim a full feature comparison with static analyzers or other ratchet tools.</p>
+  <section aria-labelledby="s-compare"><h2 id="s-compare">Pawl, pre-commit, and other gates</h2><div class="dossier__body"><p>Pawl&#x27;s job is the test ratchet: passing tests must keep passing, tests must not disappear or be skipped, and known failures can only go down. This page does not claim a full feature comparison with static analyzers or other ratchet tools.</p>
         <table>
           <caption>Only facts stated on this site. Pre-commit is listed because Pawl already describes it as an optional local check.</caption>
           <thead>
@@ -138,15 +229,18 @@
             <tr><th scope="row">SonarQube, Test Ratchet, and similar tools</th><td>Not compared in detail on this page. If you already run one of them, Pawl still does the test-by-test ratchet and skip or delete guard described above.</td></tr>
           </tbody>
         </table></div></section>
-<section class="dossier__section" aria-labelledby="built"><h2 id="built">Built with</h2><div class="dossier__body">
-        <ul class="stack" role="list"><li><b>Python</b><span>the gate and command-line tool, no dependencies</span></li><li><b>PyPI</b><span>publishes releases as the pawl-gate package</span></li><li><b>GitHub Actions</b><span>runs the authoritative check on pull requests</span></li><li><b>pytest, Jest, Vitest, Go and Cargo</b><span>test runners Pawl runs and compares</span></li><li><b>JUnit XML</b><span>standard report format for any other runner</span></li><li><b>Claude Code, Codex, Cursor and Hermes</b><span>agent tools that get Pawl&#x27;s local hooks</span></li><li><b>pre-commit</b><span>optional local check before each commit</span></li></ul></div></section>
-<section class="dossier__section" aria-labelledby="changelog"><h2 id="changelog">Changelog</h2><div class="dossier__body"><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
+</section>
+
+<section class="band band--ruled record record--three" aria-label="Project record">
+  <div><h2 id="built">Built with</h2><ul class="stack" role="list"><li><b>Python</b><span>the gate and command-line tool, no dependencies</span></li><li><b>PyPI</b><span>publishes releases as the pawl-gate package</span></li><li><b>GitHub Actions</b><span>runs the authoritative check on pull requests</span></li><li><b>pytest, Jest, Vitest, Go and Cargo</b><span>test runners Pawl runs and compares</span></li><li><b>JUnit XML</b><span>standard report format for any other runner</span></li><li><b>Claude Code, Codex, Cursor and Hermes</b><span>agent tools that get Pawl&#x27;s local hooks</span></li><li><b>pre-commit</b><span>optional local check before each commit</span></li></ul></div>
+  <div><h2 id="changelog">Changelog</h2><p class="status">Milestones in plain English, newest first, to Nov 7, 2026</p>
         <div class="changelog">
           <div><h3><time datetime="2026-10">October 2026</time></h3><ul role="list"><li>v0.5.0: the check now fails when new tests appear that the recorded baseline does not cover yet.</li><li>v0.4.0 and v0.4.1: a broken configuration now blocks changes, and the Codex hook also covers Model Context Protocol (MCP) tools.</li><li>v0.2.0 and v0.3.0: approvals bind to one commit, and protected specification files block until a human approves.</li><li>v0.1.0, first release on PyPI: a test-by-test ratchet, a change guard, and hooks for four agent tools.</li></ul></div>
-        </div></div></section>
-<section class="dossier__section" aria-labelledby="roadmap"><h2 id="roadmap">Roadmap</h2><div class="dossier__body"><p class="status">What comes next. Plans, not promises, and no dates.</p>
-        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>A doctor command that audits an installation, plus faster incremental checks and a self-contained HTML report.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>A trend log that shows how CI results change from run to run.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>A 1.0 release with stable settings and report formats, a security audit and independently repeated evaluations.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Signed hook logs, so a reviewer can tell an edited log from an intact one.</span></li></ul></div></section>
-<nav class="dossier__back" aria-label="Return"><p>Return to the evidence</p><a href="../index.html#evidence">All projects ↖</a></nav>
+        </div></div>
+  <div><h2 id="roadmap">Roadmap</h2><p class="status">What comes next. Plans, not promises, and no dates.</p>
+        <ul class="roadmap" role="list"><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>A doctor command that audits an installation, plus faster incremental checks and a self-contained HTML report.</span></li><li><span class="evidence-label" data-evidence="NOT_READY">In progress</span><span>A trend log that shows how CI results change from run to run.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>A 1.0 release with stable settings and report formats, a security audit and independently repeated evaluations.</span></li><li><span class="evidence-label" data-evidence="ASPIRATIONAL">Planned</span><span>Signed hook logs, so a reviewer can tell an edited log from an intact one.</span></li></ul></div>
+</section>
+<nav class="stage__back" aria-label="Return"><p><a href="../index.html#evidence">All projects ↖</a></p></nav>
 </main>
 <footer class="foot">
   <p class="foot__line">Software for a world that keeps changing.</p>
@@ -157,5 +251,7 @@
   </div>
 </footer>
 <script src="../site.js" defer></script>
+<script src="../stage/stage.js" defer></script>
+<script src="../stage/pawl/pawl.js" defer></script>
 </body>
 </html>
